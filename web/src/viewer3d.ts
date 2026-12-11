@@ -5,8 +5,7 @@
  * The machine is illustrative (a small downdraft unit); its dimensions are not those of a real product.
  */
 import * as THREE from "three";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+import { loadGasifier } from "./gasifier-asset";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
@@ -168,9 +167,7 @@ export async function mountViewer(host: HTMLElement, ui: { caption: HTMLElement;
   scene.add(bulb);
 
   /* ---- machine ---- */
-  const draco = new DRACOLoader().setDecoderPath("/draco/");   // decoder served locally from public/draco
-  const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync("/models/gasifier.glb");
-  draco.dispose();
+  const gltf = await loadGasifier(); // shared with the intro screen: one download per page
   const parts = new Map<string, THREE.Mesh>();
   gltf.scene.traverse((o) => {
     if (!(o as THREE.Mesh).isMesh) return;
@@ -184,6 +181,28 @@ export async function mountViewer(host: HTMLElement, ui: { caption: HTMLElement;
     parts.set(name, m);
   });
   scene.add(gltf.scene);
+  // pieces of lab_props that sit on a wall (floor cove, wall box, conduit) are split off so they hide with that wall
+  const splitOff = (src: THREE.Mesh | undefined, keep: (x: number, y: number, z: number) => boolean) => {
+    if (!src) return undefined;
+    const g = src.geometry, pos = g.attributes.position, idx = g.index;
+    const n = idx ? idx.count : pos.count, a: number[] = [], b: number[] = [];
+    const p = new THREE.Vector3();
+    for (let i = 0; i < n; i += 3) {
+      let all = true;
+      for (let k = 0; k < 3; k++) { const vi = idx ? idx.getX(i + k) : i + k; p.fromBufferAttribute(pos, vi).applyMatrix4(src.matrixWorld); if (!keep(p.x, p.y, p.z)) { all = false; break; } }
+      for (let k = 0; k < 3; k++) (all ? b : a).push(idx ? idx.getX(i + k) : i + k);
+    }
+    if (!b.length) return undefined;
+    const g2 = g.clone(); g2.setIndex(b); g.setIndex(a);
+    const m = new THREE.Mesh(g2, src.material); m.applyMatrix4(src.matrixWorld); scene.add(m);
+    return m;
+  };
+  const props = parts.get("lab_props"); props?.updateWorldMatrix(true, false);
+  const onBack = splitOff(props, (_x, _y, z) => z < -1.3), onLeft = splitOff(props, (x) => x < -1.7);
+  const wb = parts.get("lab_wall_back"), wl = parts.get("lab_wall_left");
+  const wallBack = { set visible(v: boolean) { if (wb) wb.visible = v; if (onBack) onBack.visible = v; } };
+  const wallLeft = { set visible(v: boolean) { if (wl) wl.visible = v; if (onLeft) onLeft.visible = v; } };
+  if (location.hostname === "localhost") Object.assign(window, { __v3d: { camera, controls, parts } });
   // shells that turn see-through in the gas-cleaning step, so the flow inside the boxes is visible
   const XRAY: Record<string, number> = { side_box: 0.35, pipe_ab: 0.35, washer: 0.28, washer_trough: 0.45, pipe_bc: 0.35, filter_box: 0.28,
     pipe_cd: 0.35, fine_filter: 0.45, fine_boxes: 0.55 };
@@ -336,6 +355,8 @@ export async function mountViewer(host: HTMLElement, ui: { caption: HTMLElement;
   const clock = new THREE.Clock();
   let t = 0;
   function frame() {
+    // preloaded in a hidden tab: keep the loop alive but skip the work until the 3D tab is shown
+    if (!host.offsetParent) { clock.getDelta(); requestAnimationFrame(frame); return; }
     const dt = Math.min(clock.getDelta(), 0.05);
     t += dt;
     if (tour) { tourT += dt; if (tourT > 8) { tourT = 0; goStep(step + 1); } }
@@ -345,6 +366,9 @@ export async function mountViewer(host: HTMLElement, ui: { caption: HTMLElement;
       if (camera.position.distanceTo(camGoal) < 0.01) flying = false;
     }
     controls.update();
+    // lab walls hide when the camera is behind them (back wall at three z=-1.5, left wall at x=-1.9)
+    if (wallBack) wallBack.visible = camera.position.z > -1.45;
+    if (wallLeft) wallLeft.visible = camera.position.x > -1.85;
     if (Math.abs(xray - xrayGoal) > 0.001) { xray += (xrayGoal - xray) * (1 - Math.exp(-dt * 4)); if (Math.abs(xray - xrayGoal) < 0.01) xray = xrayGoal; applyXray(); }
 
     // feed: hopper -> auger -> down through the zones (cut-open quarter) -> ash

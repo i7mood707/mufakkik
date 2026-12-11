@@ -445,16 +445,27 @@ document.querySelectorAll<HTMLButtonElement>(".tab").forEach((b) =>
 /* ---------------- 3D tab ---------------- */
 let viewer: Viewer | undefined;
 let viewerLoading: Promise<void> | undefined;
-function open3d() {
+let autoRan = false;
+// the 3D device starts loading with the page (behind the intro screen), not when its tab is opened
+function load3d() {
   viewerLoading ??= (async () => {
     const { mountViewer } = await import("./viewer3d");
     viewer = await mountViewer($("viewer"), { caption: $("v-caption"), steps: $("v-steps"), legend: $("v-legend"), labels: $("v-labels") });
     $("v-loading").remove();
     if (lastSnap) viewer.setData(lastSnap);
-    else if (proc === "gas") ($("form") as HTMLFormElement).requestSubmit(); // first visit: run the model with the current choices
   })().catch((e) => { $("v-loading").textContent = `تعذّر تحميل العرض ثلاثي الأبعاد: ${e.message ?? e}`; });
+  return viewerLoading;
+}
+function open3d() {
+  load3d().then(() => {
+    viewer?.resize();
+    // first visit with no run yet: run the model with the current choices so the 3D has gas numbers
+    if (!lastSnap && !autoRan && proc === "gas" && !$("tab-d3").classList.contains("hidden")) { autoRan = true; ($("form") as HTMLFormElement).requestSubmit(); }
+  });
   viewer?.resize();
 }
+if (document.documentElement.classList.contains("i3-pending")) import("./intro3d").then((m) => m.playIntro()).catch(() => document.documentElement.classList.remove("i3-pending"));
+load3d();
 $("v-play").addEventListener("click", () => {
   const on = viewer?.toggleTour();
   $("v-play").textContent = on ? "⏸ إيقاف الجولة" : "▶ جولة تلقائية";

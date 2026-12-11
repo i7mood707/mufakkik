@@ -1,4 +1,6 @@
 /** Landing page: reveal-on-scroll, count-up stats, sticky nav state, active section link, mobile menu. */
+// 3D loading screen (once per tab); it also downloads the device model so the lab's 3D opens instantly
+if (document.documentElement.classList.contains("i3-pending")) import("./intro3d").then((m) => m.playIntro()).catch(() => document.documentElement.classList.remove("i3-pending"));
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const toAr = (n: number) => n.toLocaleString("ar-SA", { useGrouping: false });
 
