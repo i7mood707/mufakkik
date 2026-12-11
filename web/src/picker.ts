@@ -5,6 +5,16 @@
  */
 export interface PickerGroup { label: string; test: RegExp }
 
+/** Material groups, matched on the English feedstock name (the option value). */
+export const MATERIAL_GROUPS: PickerGroup[] = [
+  { label: "النخيل", test: /palm|empty fruit bunch/ },
+  { label: "الخشب والنشارة", test: /wood|sawdust|torrefied/ },
+  { label: "اللحاء", test: /bark/ },
+  { label: "مخلفات الفاكهة", test: /peel|pineapple/ },
+  { label: "القشور والنوى", test: /shell|husk|hull|pit|seed|kernel/ },
+  { label: "مخلفات المحاصيل", test: /straw|stalk|stover|bagasse|grass|bamboo|vine|reed/ },
+];
+
 export function enhanceSelect(sel: HTMLSelectElement, opts: { search?: boolean; groups?: PickerGroup[]; placeholder?: string } = {}) {
   const root = document.createElement("div");
   root.className = "pk";

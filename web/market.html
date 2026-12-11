@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مُفكِّك — سوق المخلفات</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="preload" href="/fonts/RamisArabic.otf" as="font" type="font/otf" crossorigin />
+    <link rel="stylesheet" href="/src/market.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34" /><span>مُفكِّك</span></a>
+        <nav class="links">
+          <a href="/">الرئيسية</a>
+          <a class="on" href="/market.html" aria-current="page">سوق المخلفات</a>
+        </nav>
+        <div class="um-host" id="user"></div>
+      </div>
+    </header>
+
+    <section class="hello">
+      <div class="wrap hello-in">
+        <div>
+          <p class="eyebrow">سوق المخلفات</p>
+          <h1 id="greet">أهلًا بك</h1>
+          <p class="hello-sub">أضف مخلفاتك، واعرف كم تساوي من طاقة، وتواصل مع مشترين قريبين منك.</p>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><b id="k-list">٠</b><span>إعلانات</span></div>
+          <div class="kpi"><b id="k-tons">٠</b><span>طن معروض</span></div>
+          <div class="kpi"><b id="k-req">٠</b><span>طلبات تواصل</span></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="wrap board">
+      <!-- new listing -->
+      <form id="listing" class="panel form" autocomplete="off" novalidate>
+        <div class="panel-head">
+          <span class="ph-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></span>
+          <div><h2>إعلان جديد</h2><p>ثلاث معلومات فقط، ويظهر لك التقدير والمشترون فورًا.</p></div>
+        </div>
+
+        <div class="step">
+          <span class="step-n">١</span>
+          <label class="step-body">نوع المخلفات
+            <select id="m-feed"></select>
+          </label>
+        </div>
+
+        <div class="step">
+          <span class="step-n">٢</span>
+          <div class="step-body">
+            <span class="lbl">الكمية</span>
+            <div class="qty">
+              <button type="button" class="qty-b" data-d="1" aria-label="زيادة">+</button>
+              <input id="m-tons" type="number" min="0.1" step="any" value="5" inputmode="decimal" aria-label="الكمية بالطن" />
+              <span class="qty-u">طن</span>
+              <button type="button" class="qty-b" data-d="-1" aria-label="إنقاص">−</button>
+            </div>
+            <div class="chips" id="qty-chips">
+              <button type="button" data-v="1">١ طن</button><button type="button" data-v="5">٥</button>
+              <button type="button" data-v="10">١٠</button><button type="button" data-v="25">٢٥</button><button type="button" data-v="50">٥٠</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="step-n">٣</span>
+          <label class="step-body">المدينة
+            <select id="m-city"></select>
+          </label>
+        </div>
+
+        <label class="opt">رقم التواصل <small>اختياري، يظهر للمشتري عند قبول طلبك</small>
+          <input id="m-phone" type="tel" inputmode="tel" placeholder="05xxxxxxxx" dir="ltr" />
+        </label>
+
+        <p class="err" id="m-err" role="alert"></p>
+        <button type="submit" class="primary">احسب القيمة واعرض المشترين</button>
+        <p class="demo"><i aria-hidden="true">i</i> نسخة تجريبية: المشترون والأسعار أمثلة توضيحية، ولا يُرسل أي طلب فعليًا.</p>
+      </form>
+
+      <!-- results -->
+      <section class="out" id="m-results" aria-live="polite">
+        <div class="empty">
+          <svg class="empty-art" viewBox="0 0 220 120" aria-hidden="true">
+            <rect x="8" y="34" width="56" height="56" rx="14" class="ea-box" />
+            <path d="M52 44C36 44 28 54 29.4 70.6 45 71.6 53 62 52 44Z" class="ea-leaf" />
+            <path d="M110 62h-26m26 0-8-7m8 7-8 7" class="ea-arrow" />
+            <rect x="126" y="34" width="56" height="56" rx="14" class="ea-box ea-blue" />
+            <path d="M157 44 145 61h8l-3 13 13-18h-8Z" class="ea-bolt" />
+            <circle cx="200" cy="40" r="5" class="ea-dot" /><circle cx="206" cy="62" r="3.5" class="ea-dot" /><circle cx="198" cy="82" r="4" class="ea-dot" />
+          </svg>
+          <h3>مخلفاتك لها قيمة</h3>
+          <p>املأ الإعلان على اليمين، وسنعرض لك:</p>
+          <ol class="empty-steps">
+            <li><b>كم تساوي من طاقة</b><span>كهرباء، ولترات ديزل موفّرة.</span></li>
+            <li><b>مشترين يقبلون مادتك</b><span>مرتّبين من الأقرب إليك.</span></li>
+            <li><b>قيمة تقديرية لكميتك</b><span>حسب سعر كل مشترٍ.</span></li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <section class="wrap mine-wrap" id="mine-wrap" hidden>
+      <div class="sec-title"><h2>إعلاناتي</h2><span id="mine-count"></span></div>
+      <div class="mine" id="mine"></div>
+    </section>
+
+    <footer class="wrap foot">
+      الطاقة محسوبة من التحليل المنشور لكل مادة (القيمة الحرارية والرطوبة). تحويلها إلى كهرباء وديزل تقديري، بافتراض كفاءة
+      مغوّز صغير مع مولّد ٢٠–٣٠٪، ونحو ٣٫٣ كيلوواط ساعة لكل لتر ديزل في مولّد الديزل.
+    </footer>
+    <script type="module" src="/src/market.ts"></script>
+  </body>
+</html>

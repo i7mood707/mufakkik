@@ -5,7 +5,12 @@ export default defineConfig({
   server: { port: 5180 },
   build: {
     rollupOptions: {
-      input: { main: resolve(__dirname, "index.html"), lab: resolve(__dirname, "lab.html") },
+      input: {
+        main: resolve(__dirname, "index.html"),
+        lab: resolve(__dirname, "lab.html"),
+        login: resolve(__dirname, "login.html"),
+        market: resolve(__dirname, "market.html"),
+      },
     },
   },
 });

@@ -1,4 +1,19 @@
-/** Landing page: reveal-on-scroll, count-up stats, sticky nav state, active section link, mobile menu. */
+/** Landing page: reveal-on-scroll, count-up stats, sticky nav state, active section link, mobile menu, signed-in state. */
+import { getSession, mountUserMenu, HOME } from "./session";
+
+// signed in: the nav shows the account menu and a button to the account's side; start buttons go there too
+const session = getSession();
+if (session) {
+  const cta = document.querySelector<HTMLAnchorElement>(".nav .btn-primary")!;
+  cta.href = HOME[session.role];
+  cta.textContent = session.role === "analyst" ? "افتح المختبر" : "سوق المخلفات";
+  const host = document.createElement("div");
+  host.className = "um-host um-light";
+  cta.after(host);
+  mountUserMenu(host, session);
+  document.querySelectorAll<HTMLAnchorElement>('main a[href="/login.html"]').forEach((a) => (a.href = HOME[session.role]));
+}
+
 // 3D loading screen (once per tab); it also downloads the device model so the lab's 3D opens instantly
 if (document.documentElement.classList.contains("i3-pending")) import("./intro3d").then((m) => m.playIntro()).catch(() => document.documentElement.classList.remove("i3-pending"));
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

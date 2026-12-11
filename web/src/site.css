@@ -1,3 +1,4 @@
+@import "./um-light.css";
 @font-face {
   font-family: "Ramis Arabic";
   src: url("/fonts/RamisArabic.otf") format("opentype");
@@ -332,3 +333,4 @@ h4 { font-size: 17px; }
 ::view-transition-new(root) { animation: vt-in .5s cubic-bezier(.2, .7, .2, 1) both; }
 @keyframes vt-out { to { opacity: 0; transform: translateY(-14px); } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(18px); } }
+

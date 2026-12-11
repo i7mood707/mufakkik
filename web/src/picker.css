@@ -1,0 +1,42 @@
+/* ---------- picker (replaces the native dropdowns in the form) ---------- */
+.pk-native { position: absolute !important; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+.pk { position: relative; }
+.pk-btn {
+  width: 100%; display: flex; align-items: center; gap: 10px; text-align: start; cursor: pointer;
+  font: inherit; color: var(--ink); background: #fff; border: 1px solid #d9d7c6; border-radius: 10px; padding: 9px 12px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.pk-btn:hover { border-color: #b9cfe0; }
+.pk-btn:focus-visible, .pk.open .pk-btn { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(70, 136, 189, .15); }
+.pk-val { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 8px; overflow: hidden; }
+.pk-val b { font-weight: 700; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pk-val small { color: #96a0ab; font-size: 12px; direction: ltr; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pk-chev { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
+.pk.open .pk-chev { transform: rotate(180deg); }
+.pk-pop {
+  position: absolute; z-index: 30; top: calc(100% + 6px); inset-inline: 0; background: #fff; border: 1px solid #e3e1d2;
+  border-radius: 14px; box-shadow: 0 24px 48px -20px rgba(23, 40, 58, .35); overflow: hidden;
+  opacity: 0; transform: translateY(-4px) scale(.99); transform-origin: top; transition: opacity .18s, transform .18s;
+}
+.pk.shown .pk-pop { opacity: 1; transform: none; }
+.pk-search { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid #efeee3; }
+.pk-search svg { flex: none; width: 17px; height: 17px; fill: none; stroke: #96a0ab; stroke-width: 2; stroke-linecap: round; }
+.pk-search input { flex: 1; border: 0; padding: 4px 0; font-size: 14px; background: transparent; min-width: 0; }
+.pk-search input:focus { outline: none; }
+.pk-count { font-size: 12px; color: var(--muted); background: var(--brand-2); border-radius: 99px; padding: 0 8px; }
+.pk-count:empty { display: none; }
+.pk-list { max-height: 330px; overflow-y: auto; padding: 6px; overscroll-behavior: contain; outline: none; }
+.pk-list::-webkit-scrollbar { width: 8px; }
+.pk-list::-webkit-scrollbar-thumb { background: #dedccb; border-radius: 8px; border: 2px solid #fff; }
+.pk-group { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: var(--brand); padding: 10px 10px 4px; }
+.pk-group span { color: #a2a9b2; font-weight: 400; }
+.pk-opt { display: flex; align-items: baseline; gap: 8px; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+.pk-ar { font-size: 14px; color: var(--ink); }
+.pk-en { font-size: 12px; color: #a2a9b2; direction: ltr; }
+.pk-tick { width: 16px; height: 16px; margin-inline-start: auto; align-self: center; fill: none; stroke: var(--brand); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.pk-opt.act { background: #f1f5f8; }
+.pk-opt.sel { background: var(--brand-2); }
+.pk-opt.sel .pk-ar { font-weight: 700; color: var(--tick); }
+.pk-opt.sel .pk-tick { opacity: 1; }
+.pk-empty { padding: 22px 10px; text-align: center; color: var(--muted); font-size: 13.5px; }
+@media (prefers-reduced-motion: reduce) { .pk-pop, .pk-chev { transition: none; } }

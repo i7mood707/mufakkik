@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مُفكِّك — تسجيل الدخول</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="preload" href="/fonts/RamisArabic.otf" as="font" type="font/otf" crossorigin />
+    <link rel="stylesheet" href="/src/login.css" />
+  </head>
+  <body>
+    <div class="split">
+      <!-- form side -->
+      <main class="side-form">
+        <a class="brand" href="/"><img src="/favicon.svg" alt="" width="36" height="36" /><span>مُفكِّك</span></a>
+
+        <div class="box">
+          <div class="tabs" role="tablist">
+            <button type="button" role="tab" class="tab on" data-mode="in" aria-selected="true">تسجيل الدخول</button>
+            <button type="button" role="tab" class="tab" data-mode="up" aria-selected="false">إنشاء حساب</button>
+            <span class="tab-ink" aria-hidden="true"></span>
+          </div>
+
+          <!-- sign in -->
+          <form id="f-in" class="pane on" novalidate autocomplete="on">
+            <h1>مرحبًا بعودتك</h1>
+            <p class="lead">سجّل الدخول للمتابعة إلى حسابك.</p>
+
+            <label class="field">البريد الإلكتروني
+              <input name="email" type="email" inputmode="email" autocomplete="username" placeholder="name@example.com" dir="ltr" required />
+            </label>
+            <label class="field">
+              <span class="field-row">كلمة المرور <button type="button" class="link" data-forgot>نسيت كلمة المرور؟</button></span>
+              <span class="pw">
+                <input name="password" type="password" autocomplete="current-password" placeholder="••••••••" dir="ltr" required />
+                <button type="button" class="pw-eye" aria-label="إظهار كلمة المرور"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></svg></button>
+              </span>
+            </label>
+            <label class="check"><input name="remember" type="checkbox" checked /> تذكّرني على هذا الجهاز</label>
+
+            <p class="msg" role="alert"></p>
+            <button class="go" type="submit"><span>تسجيل الدخول</span><i class="spin" aria-hidden="true"></i></button>
+            <p class="switch">ليس لديك حساب؟ <button type="button" class="link" data-to="up">أنشئ حسابًا</button></p>
+          </form>
+
+          <!-- sign up -->
+          <form id="f-up" class="pane" novalidate autocomplete="on">
+            <h1>إنشاء حساب جديد</h1>
+            <p class="lead">اختر نوع حسابك، فلكل نوع تجربة مختلفة في المنصة.</p>
+
+            <fieldset class="roles">
+              <legend class="sr">نوع الحساب</legend>
+              <label class="role">
+                <input type="radio" name="role" value="analyst" checked />
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 4v9L5.5 24.5A2.3 2.3 0 0 0 7.5 28h17a2.3 2.3 0 0 0 2-3.5L20 13V4M10 4h12M9 20h14" /></svg>
+                <b>محلل / باحث</b>
+                <small>تحليل المخلفات ومحاكاة التحويل</small>
+              </label>
+              <label class="role">
+                <input type="radio" name="role" value="seller" />
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V14M16 14c0-6 4-9 10-9 0 6-4 9-10 9ZM16 18c0-5-3-8-9-8 0 5 3 8 9 8ZM8 28h16" /></svg>
+                <b>صاحب مخلفات</b>
+                <small>بيع المخلفات والربط بالمشترين</small>
+              </label>
+            </fieldset>
+
+            <label class="field">الاسم الكامل
+              <input name="name" type="text" autocomplete="name" maxlength="40" placeholder="مثلًا: عبدالله الغامدي" required />
+            </label>
+            <label class="field">البريد الإلكتروني
+              <input name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" dir="ltr" required />
+            </label>
+            <label class="field">كلمة المرور
+              <span class="pw">
+                <input name="password" type="password" autocomplete="new-password" placeholder="٨ أحرف على الأقل" dir="ltr" minlength="8" required />
+                <button type="button" class="pw-eye" aria-label="إظهار كلمة المرور"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></svg></button>
+              </span>
+              <span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="meter-txt"></span>
+            </label>
+            <label class="check"><input name="terms" type="checkbox" /> أوافق على شروط الاستخدام وسياسة الخصوصية</label>
+
+            <p class="msg" role="alert"></p>
+            <button class="go" type="submit"><span>إنشاء الحساب</span><i class="spin" aria-hidden="true"></i></button>
+            <p class="switch">لديك حساب؟ <button type="button" class="link" data-to="in">سجّل الدخول</button></p>
+          </form>
+        </div>
+
+        <p class="demo">نسخة تجريبية: الحسابات محفوظة في هذا المتصفح فقط، ولا تُرسل بياناتك إلى أي خادم.</p>
+      </main>
+
+      <!-- brand side -->
+      <aside class="side-brand" aria-hidden="true">
+        <div class="sb-in">
+          <p class="sb-kicker">منصة تحويل النفايات إلى طاقة</p>
+          <h2>نفاياتك مصدر طاقة،<br />بأرقام يمكن الوثوق بها.</h2>
+          <ul>
+            <li><b>محرّك هجين</b><span>كيمياء وفيزياء مع نموذج XGBoost مدرَّب على تجارب منشورة.</span></li>
+            <li><b>نطاقات ثقة صادقة</b><span>كل رقم يأتي بمدى منخفض ومرجّح ومرتفع.</span></li>
+            <li><b>سوق للمخلفات</b><span>اعرف قيمة مخلفاتك وتواصل مع مشترين قريبين منك.</span></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    <script type="module" src="/src/login.ts"></script>
+  </body>
+</html>

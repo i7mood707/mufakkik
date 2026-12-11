@@ -11,7 +11,10 @@ import { stoichO2PerKg, NORMAL_M3_PER_MOL } from "../lib/equilibrium";
 import { predictPyrolysis, type PyrolysisMeta } from "../lib/pyrolysis";
 import { feedstockAr } from "../lib/feedstock-ar";
 import type { GasSnapshot, Viewer } from "./viewer3d";
-import { enhanceSelect } from "./picker";
+import { enhanceSelect, MATERIAL_GROUPS } from "./picker";
+import { requireSession, mountUserMenu } from "./session";
+
+mountUserMenu(document.getElementById("user")!, requireSession());
 
 // the .wasm binary is resolved by Vite from the onnxruntime-web bundle (dev and build), so it is served locally
 ort.env.wasm.numThreads = 1; // no SharedArrayBuffer needed, works on any static host
@@ -74,17 +77,7 @@ for (const m of MEASURED) groups.set(m.name, [...(groups.get(m.name) ?? []), m])
 const names = [...groups.keys()].sort((a, b) => feedstockAr(a).localeCompare(feedstockAr(b), "ar"));
 feedSel.innerHTML = names.map((n) => `<option value="${n}">${feedstockAr(n)} — ${n}</option>`).join("");
 let current: MeasuredFeedstock = MEASURED[0];
-enhanceSelect(feedSel, {
-  search: true,
-  groups: [
-    { label: "النخيل", test: /palm|empty fruit bunch/ },
-    { label: "الخشب والنشارة", test: /wood|sawdust|torrefied/ },
-    { label: "اللحاء", test: /bark/ },
-    { label: "مخلفات الفاكهة", test: /peel|pineapple/ },
-    { label: "القشور والنوى", test: /shell|husk|hull|pit|seed|kernel/ },
-    { label: "مخلفات المحاصيل", test: /straw|stalk|stover|bagasse|grass|bamboo|vine|reed/ },
-  ],
-});
+enhanceSelect(feedSel, { search: true, groups: MATERIAL_GROUPS });
 enhanceSelect($<HTMLSelectElement>("reactor"));
 enhanceSelect($<HTMLSelectElement>("goal"));
 
