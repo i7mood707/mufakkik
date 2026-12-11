@@ -1,0 +1,65 @@
+{
+  "gasification": {
+    "H2_vol_pct": {
+      "nan_or_inf": 0,
+      "negative": 0,
+      "unordered": 0
+    },
+    "CO_vol_pct": {
+      "nan_or_inf": 0,
+      "negative": 0,
+      "unordered": 0
+    },
+    "CO2_vol_pct": {
+      "nan_or_inf": 0,
+      "negative": 0,
+      "unordered": 0
+    },
+    "CH4_vol_pct": {
+      "nan_or_inf": 0,
+      "negative": 0,
+      "unordered": 0
+    },
+    "gas_yield_m3_per_kg": {
+      "nan_or_inf": 0,
+      "negative": 0,
+      "unordered": 0
+    },
+    "sum_likely_pct": {
+      "p1": 95.9,
+      "median": 102.9,
+      "p99": 118.2
+    },
+    "cold_gas_efficiency_likely": {
+      "rows": 894803,
+      "p1": 0.455,
+      "median": 0.638,
+      "p99": 0.952,
+      "share_above_1": 0.00366,
+      "max": 1.13,
+      "above_1_median_SBR": 1.3,
+      "above_1_median_SR": 0.18,
+      "all_median_SBR": 1.18
+    }
+  },
+  "pyrolysis": {
+    "biochar_wt_pct": {
+      "nan_or_inf": 0,
+      "negative": 0,
+      "unordered": 0,
+      "above_100": 0
+    },
+    "bio_oil_wt_pct": {
+      "nan_or_inf": 0,
+      "negative": 0,
+      "unordered": 0,
+      "above_100": 0
+    },
+    "char_plus_oil_likely": {
+      "median": 61.8,
+      "p99": 86.4,
+      "share_above_100": 0.0
+    }
+  },
+  "n": 1000000
+}

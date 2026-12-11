@@ -1,0 +1,36 @@
+BIOMASS,study,feedstock,SA,SBR,HHVbiom (MJ/kg),T (K),SR,C (%),N (%),H (%),S (%),O (%),ash (%),VM (%),FC (%),MC (%),volCO2 (%),volCO (%),volCH4 (%),volH2 (%),GAS (m3/kg biom),gas_status,gas_basis_source,flags
+p1,Pio 2023 eucalyptus,eucalyptus residual forest biomass,0.0,0.0,20.6407,1073.15,0.25,50.9,0.9,6.1,,38.8,3.3,79.0,17.7,7.7,39.5849,31.5018,7.619,21.2943,0.7035,table,dry,HHV from stated LHV + 2.442*9*H
+p2,Pio 2023 eucalyptus,eucalyptus residual forest biomass,0.205,0.2,20.6407,1073.15,0.25,50.9,0.9,6.1,,38.8,3.3,79.0,17.7,7.7,40.5717,25.9106,6.8695,26.6482,0.7689,table,dry,HHV from stated LHV + 2.442*9*H
+p3,Pio 2023 eucalyptus,eucalyptus residual forest biomass,0.4099,0.4,20.6407,1073.15,0.25,50.9,0.9,6.1,,38.8,3.3,79.0,17.7,7.7,41.3488,22.8656,6.426,29.3597,0.7793,table,dry,HHV from stated LHV + 2.442*9*H
+p4,Pio 2023 eucalyptus,eucalyptus residual forest biomass,0.6149,0.6,20.6407,1073.15,0.25,50.9,0.9,6.1,,38.8,3.3,79.0,17.7,7.7,41.902,19.7926,6.0018,32.3036,0.821,table,dry,HHV from stated LHV + 2.442*9*H
+p5,Pio 2023 eucalyptus,eucalyptus residual forest biomass,0.0,0.0,20.6407,1073.15,0.25,50.9,0.9,6.1,,38.8,3.3,79.0,17.7,7.7,38.9386,32.2789,7.3049,21.4776,0.692,table,dry,HHV from stated LHV + 2.442*9*H; O2-enriched air (25 % O2)
+p6,Pio 2023 eucalyptus,eucalyptus residual forest biomass,0.0,0.0,20.6407,1073.15,0.25,50.9,0.9,6.1,,38.8,3.3,79.0,17.7,7.7,38.3087,33.0053,6.9437,21.7423,0.736,table,dry,HHV from stated LHV + 2.442*9*H; O2-enriched air (30 % O2)
+p7,Pio 2023 eucalyptus,eucalyptus residual forest biomass,0.0,0.0,20.6407,1073.15,0.25,50.9,0.9,6.1,,38.8,3.3,79.0,17.7,7.7,38.0455,34.6322,7.2007,20.1216,0.7363,table,dry,HHV from stated LHV + 2.442*9*H; O2-enriched air (40 % O2)
+w1,Arena 2015 wood,wood (WD),0.0,0.0,20.4286,1143.15,0.25,50.3053,0.2887,6.2063,,42.9666,0.2332,96.3029,3.464,9.93,30.5742,34.7535,10.002,24.6703,,table,dry,analysis as received -> dry; HHV air-dried basis converted with as-received moisture
+a2,McCaffrey 2019 almond,almond residue S2,0.0,0.0,18.9,1023.15,0.25,47.66,0.67,5.61,0.22,40.5,5.33,73.88,20.79,9.96,32.3017,31.9149,6.5764,29.207,,table,dry,
+a4,McCaffrey 2019 almond,almond residue S4,0.0,0.0,19.1,1023.15,0.25,48.07,0.49,5.65,0.24,42.16,3.38,75.93,20.69,12.13,32.874,32.2835,6.6929,28.1496,,table,dry,
+a5,McCaffrey 2019 almond,almond residue S5,0.0,0.0,18.97,1023.15,0.25,47.86,0.4,5.6,0.24,42.11,3.79,75.8,20.41,10.02,30.5263,33.3333,6.3158,29.8246,,table,dry,
+a7,McCaffrey 2019 almond,almond residue S7,0.0,0.0,18.47,1023.15,0.25,46.42,0.65,5.67,0.26,41.58,5.43,73.95,20.62,8.96,31.2849,31.0987,5.5866,32.0298,,table,dry,
+r1,Rohit 2024 coconut-walnut,70:30 coconut husk : walnut shell,0.0,0.0,,1134.15,0.2088,45.0059,0.3048,5.3782,0.0189,44.4825,4.8107,67.3124,27.877,4.857,25.382,33.9918,6.6344,33.9918,,table,dry,analysis as received -> dry
+r2,Rohit 2024 coconut-walnut,70:30 coconut husk : walnut shell,0.0,0.0,,1166.15,0.2292,45.0059,0.3048,5.3782,0.0189,44.4825,4.8107,67.3124,27.877,4.857,21.4686,39.0125,7.1803,32.3386,,table,dry,analysis as received -> dry
+r3,Rohit 2024 coconut-walnut,70:30 coconut husk : walnut shell,0.0,0.0,,1049.15,0.2723,45.0059,0.3048,5.3782,0.0189,44.4825,4.8107,67.3124,27.877,4.857,23.8272,37.3206,7.8032,31.0489,,table,dry,analysis as received -> dry
+r4,Rohit 2024 coconut-walnut,70:30 coconut husk : walnut shell,0.0,0.0,,1032.15,0.3039,45.0059,0.3048,5.3782,0.0189,44.4825,4.8107,67.3124,27.877,4.857,25.2884,36.7771,7.3664,30.568,,table,dry,analysis as received -> dry
+r5,Rohit 2024 coconut-walnut,70:30 coconut husk : walnut shell,0.0,0.0,,1085.15,0.3146,45.0059,0.3048,5.3782,0.0189,44.4825,4.8107,67.3124,27.877,4.857,26.3858,35.9571,7.7421,29.915,,table,dry,analysis as received -> dry
+b1,Abdoulmoumine 2016 pine,loblolly pine,0.0,0.0,20.18,1063.15,0.25,47.14,0.44,6.52,0.1,45.46,0.34,,,,27.655,35.548,14.028,22.769,,table,dry,
+b2,Abdoulmoumine 2016 pine,loblolly pine,0.0,0.0,20.18,1207.15,0.25,47.14,0.44,6.52,0.1,45.46,0.34,,,,23.676,37.467,8.081,30.776,,table,dry,
+b3,Abdoulmoumine 2016 pine,loblolly pine,0.0,0.0,20.18,1351.15,0.25,47.14,0.44,6.52,0.1,45.46,0.34,,,,13.321,43.432,3.422,39.825,,table,dry,
+b4,Abdoulmoumine 2016 pine,loblolly pine,0.0,0.0,20.18,1207.15,0.15,47.14,0.44,6.52,0.1,45.46,0.34,,,,13.422,41.023,6.459,39.096,,table,dry,
+b5,Abdoulmoumine 2016 pine,loblolly pine,0.0,0.0,20.18,1207.15,0.35,47.14,0.44,6.52,0.1,45.46,0.34,,,,29.9733,36.6474,6.8481,26.5313,,table,dry,
+c1,Carmo-Calado 2023 olive pomace fixed bed,olive pomace pellets,0.0,0.0,,973.15,0.2,53.7,2.1,7.1,0.1,28.6,8.796,61.152,30.052,4.5,23.3772,36.4675,6.5128,33.6424,,table,dry,
+c2,Carmo-Calado 2023 olive pomace fixed bed,olive pomace pellets,0.0,0.0,,1023.15,0.21,53.7,2.1,7.1,0.1,28.6,8.796,61.152,30.052,4.5,22.1256,37.2745,5.9335,34.6664,,table,dry,
+c3,Carmo-Calado 2023 olive pomace fixed bed,olive pomace pellets,0.0,0.0,,1073.15,0.21,53.7,2.1,7.1,0.1,28.6,8.796,61.152,30.052,4.5,23.1503,37.7782,4.0492,35.0223,,table,dry,
+t1,Tan 2017 Napier grass pellets,Napier grass pellets,0.0,0.0,,1123.15,0.2,42.254,0.422,5.565,0.0,45.458,6.31,85.52,8.17,30.07,52.2648,26.3474,9.839,11.5488,,table,dry,
+t2,Tan 2017 oil palm frond pellets,oil palm frond pellets,0.0,0.0,,1123.15,0.2,42.87,0.219,5.576,0.038,46.457,4.84,83.28,11.88,9.82,36.714,34.0297,14.226,15.0303,,table,dry,
+k1,Khan 2022 Miscanthus pellets downdraft,Miscanthus OPM12 pellets,0.0,0.0,,1115.15,0.25,43.432,0.448,5.53,0.107,47.94,2.64,81.298,16.062,9.1,36.4618,38.4408,12.4138,12.6837,,table,dry,
+k3,Khan 2022 Miscanthus pellets downdraft,Miscanthus OPM12 pellets,0.0,0.0,,1139.15,0.35,43.432,0.448,5.53,0.107,47.94,2.64,81.298,16.062,9.1,36.9933,37.5839,11.8389,13.5839,,table,dry,
+s1,Silva 2023 almond shell-husk downdraft,almond shell+husk 50/50,0.0,0.0,,1021.15,0.3,49.201,1.737,6.053,0.0,35.697,8.217,64.785,26.998,10.55,24.0618,36.2031,7.947,31.7881,,table,dry,
+s2,Silva 2023 almond shell-husk downdraft,almond shell+husk 50/50,0.0,0.0,,1067.15,0.3,49.201,1.737,6.053,0.0,35.697,8.217,64.785,26.998,10.55,23.4136,38.512,6.3457,31.7287,,table,dry,
+s3,Silva 2023 almond shell-husk downdraft,almond shell+husk 50/50,0.0,0.0,,1124.15,0.3,49.201,1.737,6.053,0.0,35.697,8.217,64.785,26.998,10.55,24.6725,39.083,2.4017,33.8428,,table,dry,
+pl1,Kwapinska 2022 poultry litter FB,poultry litter,0.0,0.0,,973.15,0.18,45.1,5.343,5.302,0.742,25.386,17.55,73.65,8.81,22.1,43.9056,20.7679,7.1593,28.1672,,table,dry,O2-enriched air (10 % O2)
+pl2,Kwapinska 2022 poultry litter FB,poultry litter,0.0,0.0,,973.15,0.22,45.1,5.343,5.302,0.742,25.386,17.55,73.65,8.81,22.1,36.95,23.66,7.09,32.3,,table,dry,O2-enriched air (12 % O2)
+pl3,Kwapinska 2022 poultry litter FB,poultry litter,0.0,0.0,,973.15,0.3,45.1,5.343,5.302,0.742,25.386,17.55,73.65,8.81,22.1,39.3061,24.2776,6.1794,30.237,,table,dry,O2-enriched air (16.7 % O2)

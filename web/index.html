@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مُفكِّك — مختبر الموديل</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="logo">مُفكِّك</span>
+        <span class="sub">مختبر الموديل — كل الحسابات تتم داخل متصفحك</span>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="try" role="tab">جرّب بنفسك</button>
+        <button class="tab" data-tab="exam" role="tab">امتحان على أجهزة لم يرها</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- TRY -->
+      <section id="tab-try" class="panel">
+        <div class="grid">
+          <form id="form" class="card inputs" autocomplete="off">
+            <h2>1. الوقود</h2>
+            <label class="full">اختر كتلة حيوية مقاسة (أو عدّل الأرقام يدويًا)
+              <select id="feed"></select>
+            </label>
+            <p class="ref" id="feed-ref"></p>
+            <div class="fields" id="fuel-fields"></div>
+            <button type="button" class="link" id="hhv-calc">احسب HHV من التحليل العنصري (Channiwala–Parikh)</button>
+            <p class="sum" id="sum-check"></p>
+
+            <h2>2. العملية</h2>
+            <div class="seg" id="proc">
+              <button type="button" data-p="gas" class="on">تغويز</button>
+              <button type="button" data-p="pyro">انحلال حراري</button>
+            </div>
+            <div id="cond-gas" class="fields">
+              <label>درجة الحرارة (°C)<input id="T" type="number" step="10" value="800" /></label>
+              <label>نسبة الأكسجين ER (0–1)<input id="ER" type="number" step="0.01" value="0.30" /></label>
+              <label>بخار / كتلة حيوية SBR (kg/kg)<input id="SBR" type="number" step="0.05" value="0" /></label>
+            </div>
+            <div id="cond-pyro" class="fields hidden">
+              <label>درجة الحرارة (°C)<input id="PT" type="number" step="10" value="500" /></label>
+              <label>معدل التسخين (°C/min) — اختياري<input id="PHR" type="number" step="1" placeholder="غير معروف" /></label>
+              <label>زمن البقاء (min) — اختياري<input id="PRT" type="number" step="1" placeholder="غير معروف" /></label>
+              <label>حجم الحبيبات (mm) — اختياري<input id="PPS" type="number" step="0.1" placeholder="غير معروف" /></label>
+            </div>
+            <button type="submit" class="run" id="run">شغّل الموديل</button>
+            <p class="err" id="form-err"></p>
+          </form>
+
+          <div class="card results" id="results">
+            <div class="empty">اختر الوقود والظروف ثم اضغط «شغّل الموديل»</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXAM -->
+      <section id="tab-exam" class="panel hidden">
+        <div class="card intro">
+          <h2>امتحان صادق: تجارب حقيقية لم يتدرب عليها الموديل أبدًا</h2>
+          <p>
+            هذه التجارب منشورة في أبحاث علمية، لكنها <b>لم تدخل التدريب</b>. الموديل يتوقع لها الآن داخل متصفحك،
+            ونقارن توقعه بالقياس الحقيقي. نقارن أيضًا بـ«التخمين بالمتوسط» (توقع متوسط بيانات التدريب دائمًا):
+            إذا لم يتفوق الموديل عليه، فهو لم يتعلم شيئًا مفيدًا لذلك الغاز.
+          </p>
+        </div>
+        <div class="scores" id="scores"><div class="empty">جاري تشغيل الموديل…</div></div>
+        <div class="card">
+          <div class="filter">
+            <label>الدراسة <select id="study"></select></label>
+            <span class="legend"><i class="lg-band"></i> مدى التوقع <i class="lg-tick"></i> المرجّح <i class="lg-in"></i> الحقيقة داخل المدى <i class="lg-out"></i> خارج المدى</span>
+          </div>
+          <div id="runs"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      الموديل: XGBoost بثلاثة مستويات + معايرة conformal لمدى ثقة ~80٪، مُشغّل بـ onnxruntime-web. لا يوجد خادم ولا أي ذكاء اصطناعي خارجي.
+      التفاصيل والمصادر في <code>ml/MODEL_CARD.md</code>.
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

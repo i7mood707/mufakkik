@@ -1,0 +1,116 @@
+{
+  "summary": {
+    "test_accuracy": 0.9399684044233807,
+    "test_accuracy_by_source": {
+      "garbage": 0.9479110146500271,
+      "piles": 0.6785714285714286
+    },
+    "temperature": 0.814421534538269,
+    "ece_before": 0.05802105304408913,
+    "ece_after": 0.01588949341407385,
+    "confidence_threshold": 0.56,
+    "share_above_threshold": 0.9641916798314902,
+    "accuracy_above_threshold": 0.9584926269797924,
+    "onnx_max_difference": 1.8924474716186523e-06,
+    "onnx_size_mb": 16.1
+  },
+  "per_class": {
+    "battery": {
+      "precision": 0.9826086956521739,
+      "recall": 0.9912280701754386,
+      "f1-score": 0.9868995633187773,
+      "support": 114.0
+    },
+    "biological": {
+      "precision": 0.9722222222222222,
+      "recall": 1.0,
+      "f1-score": 0.9859154929577465,
+      "support": 105.0
+    },
+    "cardboard": {
+      "precision": 0.9655172413793104,
+      "recall": 0.9245283018867925,
+      "f1-score": 0.944578313253012,
+      "support": 212.0
+    },
+    "clothes": {
+      "precision": 0.9929824561403509,
+      "recall": 0.9964788732394366,
+      "f1-score": 0.9947275922671354,
+      "support": 284.0
+    },
+    "crop_residue": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 6.0
+    },
+    "glass": {
+      "precision": 0.9534883720930233,
+      "recall": 0.9425287356321839,
+      "f1-score": 0.9479768786127167,
+      "support": 261.0
+    },
+    "metal": {
+      "precision": 0.8707482993197279,
+      "recall": 0.9142857142857143,
+      "f1-score": 0.89198606271777,
+      "support": 140.0
+    },
+    "palm_fronds": {
+      "precision": 0.8,
+      "recall": 0.5,
+      "f1-score": 0.6153846153846154,
+      "support": 8.0
+    },
+    "paper": {
+      "precision": 0.8962264150943396,
+      "recall": 0.945273631840796,
+      "f1-score": 0.9200968523002422,
+      "support": 201.0
+    },
+    "plastic": {
+      "precision": 0.9227467811158798,
+      "recall": 0.8958333333333334,
+      "f1-score": 0.9090909090909091,
+      "support": 240.0
+    },
+    "shoes": {
+      "precision": 0.9953703703703703,
+      "recall": 0.9862385321100917,
+      "f1-score": 0.9907834101382489,
+      "support": 218.0
+    },
+    "straw": {
+      "precision": 0.6666666666666666,
+      "recall": 0.9333333333333333,
+      "f1-score": 0.7777777777777778,
+      "support": 30.0
+    },
+    "trash": {
+      "precision": 0.8484848484848485,
+      "recall": 0.8235294117647058,
+      "f1-score": 0.835820895522388,
+      "support": 68.0
+    },
+    "wood": {
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "f1-score": 0.5714285714285714,
+      "support": 12.0
+    },
+    "accuracy": 0.9399684044233807,
+    "macro avg": {
+      "precision": 0.8238377882289699,
+      "recall": 0.8109469955429877,
+      "f1-score": 0.8123190667692793,
+      "support": 1899.0
+    },
+    "weighted avg": {
+      "precision": 0.9385208381856133,
+      "recall": 0.9399684044233807,
+      "f1-score": 0.9384635980011565,
+      "support": 1899.0
+    }
+  }
+}

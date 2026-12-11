@@ -1,0 +1,39 @@
+{
+  "classes": [
+    "battery",
+    "biological",
+    "cardboard",
+    "clothes",
+    "crop_residue",
+    "glass",
+    "metal",
+    "palm_fronds",
+    "paper",
+    "plastic",
+    "shoes",
+    "straw",
+    "trash",
+    "wood"
+  ],
+  "input": {
+    "name": "image",
+    "layout": "NCHW",
+    "resize_shorter_side": 256,
+    "center_crop": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "output": {
+    "name": "probs",
+    "temperature_already_applied": 0.814421534538269
+  },
+  "confidence_threshold": 0.56
+}

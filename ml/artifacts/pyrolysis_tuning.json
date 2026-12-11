@@ -1,0 +1,73 @@
+{
+  "biochar_wt_pct": {
+    "features": "base+eng+rig",
+    "params": {
+      "n_estimators": 700,
+      "learning_rate": 0.05,
+      "max_depth": 8,
+      "min_child_weight": 1.0,
+      "subsample": 0.7,
+      "colsample_bytree": 0.7,
+      "reg_lambda": 10.0,
+      "reg_alpha": 0.0,
+      "gamma": 0.1
+    },
+    "cv_mae": 5.838,
+    "test_mae_new": 5.518,
+    "test_r2_new": 0.567,
+    "test_mae_old": 5.282,
+    "test_r2_old": 0.59,
+    "test_mae_mean": 8.733
+  },
+  "bio_oil_wt_pct": {
+    "features": "base+eng",
+    "params": {
+      "n_estimators": 700,
+      "learning_rate": 0.08,
+      "max_depth": 3,
+      "min_child_weight": 1.0,
+      "subsample": 0.7,
+      "colsample_bytree": 0.5,
+      "reg_lambda": 3.0,
+      "reg_alpha": 1.0,
+      "gamma": 0.1
+    },
+    "cv_mae": 9.463,
+    "test_mae_new": 10.244,
+    "test_r2_new": 0.06,
+    "test_mae_old": 9.555,
+    "test_r2_old": 0.204,
+    "test_mae_mean": 10.767
+  },
+  "_split": {
+    "test_papers": [
+      "ref1",
+      "ref106",
+      "ref108",
+      "ref114",
+      "ref119",
+      "ref19",
+      "ref2",
+      "ref21",
+      "ref27",
+      "ref29",
+      "ref3",
+      "ref36",
+      "ref42",
+      "ref43",
+      "ref52",
+      "ref55",
+      "ref62",
+      "ref67",
+      "ref69",
+      "ref73",
+      "ref76",
+      "ref82",
+      "ref85",
+      "ref94",
+      "ref97",
+      "ref99"
+    ],
+    "seed": 7
+  }
+}

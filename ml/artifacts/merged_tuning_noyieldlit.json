@@ -1,0 +1,177 @@
+{
+  "H2_vol_pct": {
+    "unit": "vol %",
+    "n": 62,
+    "groups": 21,
+    "mean_baseline_MAE": 5.6909,
+    "nested_MAE": 5.0245,
+    "nested_MAE_95CI": [
+      3.3887,
+      7.0194
+    ],
+    "gain_vs_baseline_95CI": [
+      -0.3093,
+      1.7092
+    ],
+    "nested_MAE_gil": 3.4634,
+    "nested_MAE_lit": 6.4882,
+    "honest_coverage_80": 0.79,
+    "mean_width": 17.8872,
+    "current_settings_MAE_over_seeds": [
+      5.1388,
+      0.0681
+    ],
+    "picked_settings": {
+      "learning_rate": 0.03,
+      "max_depth": 1,
+      "min_child_weight": 1,
+      "n_estimators": 150
+    },
+    "picked_MAE_over_seeds": [
+      4.683,
+      0.035
+    ],
+    "times_picked": 9,
+    "outer_folds": 21
+  },
+  "CO_vol_pct": {
+    "unit": "vol %",
+    "n": 62,
+    "groups": 21,
+    "mean_baseline_MAE": 7.0383,
+    "nested_MAE": 5.0954,
+    "nested_MAE_95CI": [
+      3.9055,
+      6.238
+    ],
+    "gain_vs_baseline_95CI": [
+      0.4802,
+      3.158
+    ],
+    "nested_MAE_gil": 5.1331,
+    "nested_MAE_lit": 5.06,
+    "honest_coverage_80": 0.79,
+    "mean_width": 17.6409,
+    "current_settings_MAE_over_seeds": [
+      4.7855,
+      0.1463
+    ],
+    "picked_settings": {
+      "learning_rate": 0.1,
+      "max_depth": 3,
+      "min_child_weight": 3,
+      "n_estimators": 400
+    },
+    "picked_MAE_over_seeds": [
+      4.8152,
+      0.2067
+    ],
+    "times_picked": 5,
+    "outer_folds": 21
+  },
+  "CO2_vol_pct": {
+    "unit": "vol %",
+    "n": 62,
+    "groups": 21,
+    "mean_baseline_MAE": 8.4664,
+    "nested_MAE": 4.3301,
+    "nested_MAE_95CI": [
+      3.3304,
+      5.6644
+    ],
+    "gain_vs_baseline_95CI": [
+      1.4208,
+      6.1219
+    ],
+    "nested_MAE_gil": 4.0756,
+    "nested_MAE_lit": 4.5688,
+    "honest_coverage_80": 0.742,
+    "mean_width": 15.7611,
+    "current_settings_MAE_over_seeds": [
+      4.7537,
+      0.1138
+    ],
+    "picked_settings": {
+      "learning_rate": 0.1,
+      "max_depth": 1,
+      "min_child_weight": 3,
+      "n_estimators": 400
+    },
+    "picked_MAE_over_seeds": [
+      4.3628,
+      0.1307
+    ],
+    "times_picked": 19,
+    "outer_folds": 21
+  },
+  "CH4_vol_pct": {
+    "unit": "vol %",
+    "n": 62,
+    "groups": 21,
+    "mean_baseline_MAE": 2.0208,
+    "nested_MAE": 1.6818,
+    "nested_MAE_95CI": [
+      1.3112,
+      2.1449
+    ],
+    "gain_vs_baseline_95CI": [
+      -0.1438,
+      0.7367
+    ],
+    "nested_MAE_gil": 1.4138,
+    "nested_MAE_lit": 1.9331,
+    "honest_coverage_80": 0.758,
+    "mean_width": 5.3674,
+    "current_settings_MAE_over_seeds": [
+      1.638,
+      0.0312
+    ],
+    "picked_settings": {
+      "learning_rate": 0.1,
+      "max_depth": 3,
+      "min_child_weight": 3,
+      "n_estimators": 150
+    },
+    "picked_MAE_over_seeds": [
+      1.5669,
+      0.0327
+    ],
+    "times_picked": 4,
+    "outer_folds": 21
+  },
+  "gas_yield_m3_per_kg": {
+    "unit": "m3 per kg biomass",
+    "n": 30,
+    "groups": 10,
+    "mean_baseline_MAE": 0.2347,
+    "nested_MAE": 0.193,
+    "nested_MAE_95CI": [
+      0.1408,
+      0.2524
+    ],
+    "gain_vs_baseline_95CI": [
+      -0.0064,
+      0.1184
+    ],
+    "nested_MAE_gil": 0.193,
+    "nested_MAE_lit": null,
+    "honest_coverage_80": 0.8,
+    "mean_width": 0.6534,
+    "current_settings_MAE_over_seeds": [
+      0.1886,
+      0.0037
+    ],
+    "picked_settings": {
+      "learning_rate": 0.1,
+      "max_depth": 2,
+      "min_child_weight": 1,
+      "n_estimators": 150
+    },
+    "picked_MAE_over_seeds": [
+      0.1797,
+      0.0034
+    ],
+    "times_picked": 3,
+    "outer_folds": 10
+  }
+}

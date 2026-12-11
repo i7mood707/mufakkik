@@ -1,0 +1,291 @@
+{
+  "best": {
+    "H2_vol_pct": "XGBoost (current)",
+    "CO_vol_pct": "ridge, all 14",
+    "CO2_vol_pct": "ridge, all 14",
+    "CH4_vol_pct": "XGBoost (current)",
+    "gas_yield_m3_per_kg": "XGBoost (current)"
+  },
+  "scores": [
+    {
+      "target": "H2_vol_pct",
+      "model": "data mean",
+      "mae": 3.660066058201059,
+      "r2": -0.3996185122172644,
+      "skill": 0.0
+    },
+    {
+      "target": "H2_vol_pct",
+      "model": "XGBoost (current)",
+      "mae": 3.366362740478516,
+      "r2": -0.23720587469662302,
+      "skill": 0.08024535979738567
+    },
+    {
+      "target": "H2_vol_pct",
+      "model": "ridge, all 14",
+      "mae": 5.295939193988409,
+      "r2": -2.130727704006726,
+      "skill": -0.4469518062718765
+    },
+    {
+      "target": "H2_vol_pct",
+      "model": "ridge, conditions",
+      "mae": 3.532928907897115,
+      "r2": -0.26650035559948226,
+      "skill": 0.03473629936789524
+    },
+    {
+      "target": "H2_vol_pct",
+      "model": "ridge, conditions+equilibrium",
+      "mae": 5.203877372314562,
+      "r2": -4.064132399954557,
+      "skill": -0.42179875706185843
+    },
+    {
+      "target": "H2_vol_pct",
+      "model": "ridge, all+equilibrium",
+      "mae": 4.645991916815012,
+      "r2": -2.4898505559331134,
+      "skill": -0.26937378805084755
+    },
+    {
+      "target": "H2_vol_pct",
+      "model": "equilibrium + ridge correction",
+      "mae": 3.4155196290919774,
+      "r2": -0.4683703807993709,
+      "skill": 0.066814758318673
+    },
+    {
+      "target": "H2_vol_pct",
+      "model": "gaussian process, conditions+C,H,O,ash,MC",
+      "mae": 3.5005258324381328,
+      "r2": -0.255959997635244,
+      "skill": 0.04358943888606781
+    },
+    {
+      "target": "CO_vol_pct",
+      "model": "data mean",
+      "mae": 8.06325103174603,
+      "r2": -0.5384450951461319,
+      "skill": 0.0
+    },
+    {
+      "target": "CO_vol_pct",
+      "model": "XGBoost (current)",
+      "mae": 5.958775195821127,
+      "r2": 0.14774276413960263,
+      "skill": 0.26099594662739867
+    },
+    {
+      "target": "CO_vol_pct",
+      "model": "ridge, all 14",
+      "mae": 4.564434177525443,
+      "r2": 0.12928585982649232,
+      "skill": 0.43392136006249926
+    },
+    {
+      "target": "CO_vol_pct",
+      "model": "ridge, conditions",
+      "mae": 15.657728544287947,
+      "r2": -10.699253565297942,
+      "skill": -0.9418629635418152
+    },
+    {
+      "target": "CO_vol_pct",
+      "model": "ridge, conditions+equilibrium",
+      "mae": 7.578769071510019,
+      "r2": -2.3946908393154662,
+      "skill": 0.060085188756811125
+    },
+    {
+      "target": "CO_vol_pct",
+      "model": "ridge, all+equilibrium",
+      "mae": 5.517386633492728,
+      "r2": -0.07922622692532322,
+      "skill": 0.31573671565351435
+    },
+    {
+      "target": "CO_vol_pct",
+      "model": "equilibrium + ridge correction",
+      "mae": 7.049217923262958,
+      "r2": -0.7243747346852554,
+      "skill": 0.1257598336565111
+    },
+    {
+      "target": "CO_vol_pct",
+      "model": "gaussian process, conditions+C,H,O,ash,MC",
+      "mae": 6.934223685853301,
+      "r2": -0.1978491501989601,
+      "skill": 0.14002135632979895
+    },
+    {
+      "target": "CO2_vol_pct",
+      "model": "data mean",
+      "mae": 6.592189523809524,
+      "r2": -0.30547949960872245,
+      "skill": 0.0
+    },
+    {
+      "target": "CO2_vol_pct",
+      "model": "XGBoost (current)",
+      "mae": 4.42604551167806,
+      "r2": 0.15898761451374133,
+      "skill": 0.32859249636373966
+    },
+    {
+      "target": "CO2_vol_pct",
+      "model": "ridge, all 14",
+      "mae": 3.5216085005325364,
+      "r2": 0.3515098846350858,
+      "skill": 0.46579076833072397
+    },
+    {
+      "target": "CO2_vol_pct",
+      "model": "ridge, conditions",
+      "mae": 15.2148534967025,
+      "r2": -14.206144167365002,
+      "skill": -1.3080121470643142
+    },
+    {
+      "target": "CO2_vol_pct",
+      "model": "ridge, conditions+equilibrium",
+      "mae": 10.839995211911713,
+      "r2": -12.138244481408451,
+      "skill": -0.6443694728071847
+    },
+    {
+      "target": "CO2_vol_pct",
+      "model": "ridge, all+equilibrium",
+      "mae": 7.883317078043592,
+      "r2": -1.930961950783188,
+      "skill": -0.195857165448718
+    },
+    {
+      "target": "CO2_vol_pct",
+      "model": "equilibrium + ridge correction",
+      "mae": 4.600009593365346,
+      "r2": -0.0679682793739449,
+      "skill": 0.3022030727801236
+    },
+    {
+      "target": "CO2_vol_pct",
+      "model": "gaussian process, conditions+C,H,O,ash,MC",
+      "mae": 5.470857234256747,
+      "r2": 0.008784468737400575,
+      "skill": 0.1701001291760157
+    },
+    {
+      "target": "CH4_vol_pct",
+      "model": "data mean",
+      "mae": 1.2819380952380954,
+      "r2": -0.2740680549881902,
+      "skill": 0.0
+    },
+    {
+      "target": "CH4_vol_pct",
+      "model": "XGBoost (current)",
+      "mae": 1.2609747748819986,
+      "r2": -0.157771213987993,
+      "skill": 0.01635283359935047
+    },
+    {
+      "target": "CH4_vol_pct",
+      "model": "ridge, all 14",
+      "mae": 1.4509000937384682,
+      "r2": -0.8903668601401491,
+      "skill": -0.13180199506356916
+    },
+    {
+      "target": "CH4_vol_pct",
+      "model": "ridge, conditions",
+      "mae": 1.5270867170031066,
+      "r2": -0.9439121265215451,
+      "skill": -0.1912328081017669
+    },
+    {
+      "target": "CH4_vol_pct",
+      "model": "ridge, conditions+equilibrium",
+      "mae": 1.4616781572848732,
+      "r2": -1.6307396822462263,
+      "skill": -0.14020962690354755
+    },
+    {
+      "target": "CH4_vol_pct",
+      "model": "ridge, all+equilibrium",
+      "mae": 1.4833553401119588,
+      "r2": -1.688167781085205,
+      "skill": -0.15711932239321902
+    },
+    {
+      "target": "CH4_vol_pct",
+      "model": "equilibrium + ridge correction",
+      "mae": 1.3360544000435435,
+      "r2": -0.5858357047512108,
+      "skill": -0.042214444680651386
+    },
+    {
+      "target": "CH4_vol_pct",
+      "model": "gaussian process, conditions+C,H,O,ash,MC",
+      "mae": 1.5263490482893725,
+      "r2": -0.7778618279841598,
+      "skill": -0.19065737570259378
+    },
+    {
+      "target": "gas_yield_m3_per_kg",
+      "model": "data mean",
+      "mae": 0.234657619047619,
+      "r2": -0.10257976117570311,
+      "skill": 0.0
+    },
+    {
+      "target": "gas_yield_m3_per_kg",
+      "model": "XGBoost (current)",
+      "mae": 0.1887834653409322,
+      "r2": 0.2091709965403582,
+      "skill": 0.19549398776341276
+    },
+    {
+      "target": "gas_yield_m3_per_kg",
+      "model": "ridge, all 14",
+      "mae": 0.23669258501281917,
+      "r2": -0.2806828109749939,
+      "skill": -0.008672064318470785
+    },
+    {
+      "target": "gas_yield_m3_per_kg",
+      "model": "ridge, conditions",
+      "mae": 0.6189600734426003,
+      "r2": -14.946865793640628,
+      "skill": -1.6377156469698728
+    },
+    {
+      "target": "gas_yield_m3_per_kg",
+      "model": "ridge, conditions+equilibrium",
+      "mae": 0.584382216042792,
+      "r2": -18.923966928003594,
+      "skill": -1.4903611415413
+    },
+    {
+      "target": "gas_yield_m3_per_kg",
+      "model": "ridge, all+equilibrium",
+      "mae": 0.7948462754239852,
+      "r2": -54.97521153042563,
+      "skill": -2.3872596110450064
+    },
+    {
+      "target": "gas_yield_m3_per_kg",
+      "model": "equilibrium + ridge correction",
+      "mae": 0.27110400163569903,
+      "r2": -0.4966716701364675,
+      "skill": -0.15531727772574033
+    },
+    {
+      "target": "gas_yield_m3_per_kg",
+      "model": "gaussian process, conditions+C,H,O,ash,MC",
+      "mae": 0.1965069148242571,
+      "r2": 0.17090986829255428,
+      "skill": 0.16258029199392832
+    }
+  ]
+}

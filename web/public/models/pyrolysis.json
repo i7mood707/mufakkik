@@ -1,0 +1,198 @@
+{
+  "source": "Abaei & Tavakoli (2024), Zenodo doi:10.5281/zenodo.13645157, CC BY 4.0; 139 source papers listed in SI_Data_References.xlsx",
+  "input": {
+    "name": "features",
+    "order": [
+      "T_C",
+      "heating_rate_C_per_min",
+      "residence_time_min",
+      "particle_size_mm",
+      "moisture_pct",
+      "C_pct",
+      "H_pct",
+      "N_pct",
+      "ash_pct",
+      "VM_pct",
+      "FC_pct"
+    ],
+    "csv_columns": [
+      "Temperature (C )",
+      "Heating Rate (C/min)",
+      "Residence Time (min)",
+      "Particle Size (mm)",
+      "Moisture (%)",
+      "Carbon",
+      "Hydrogen",
+      "Nitrogen",
+      "Ash",
+      "VM",
+      "FC"
+    ],
+    "missing": "NaN allowed for any input"
+  },
+  "outputs": {
+    "biochar_wt_pct": {
+      "columns": [
+        "low",
+        "likely",
+        "high"
+      ],
+      "unit": "wt % of feed"
+    },
+    "bio_oil_wt_pct": {
+      "columns": [
+        "low",
+        "likely",
+        "high"
+      ],
+      "unit": "wt % of feed"
+    }
+  },
+  "gas": "not modelled; show as 100 - biochar - bio-oil, labelled 'by difference'",
+  "valid_ranges": {
+    "T_C": [
+      200.0,
+      1250.0
+    ],
+    "heating_rate_C_per_min": [
+      1.0,
+      700.0
+    ],
+    "residence_time_min": [
+      0.5,
+      240.0
+    ],
+    "particle_size_mm": [
+      0.05,
+      11.25
+    ],
+    "moisture_pct": [
+      0.083,
+      86.5
+    ],
+    "C_pct": [
+      19.9,
+      64.23
+    ],
+    "H_pct": [
+      3.1,
+      16.53
+    ],
+    "N_pct": [
+      0.0,
+      9.61
+    ],
+    "ash_pct": [
+      0.0,
+      55.5
+    ],
+    "VM_pct": [
+      5.82,
+      94.25
+    ],
+    "FC_pct": [
+      0.0,
+      32.47
+    ]
+  },
+  "cross_validation": "GroupKFold(5) by source paper",
+  "scores": {
+    "biochar_wt_pct": {
+      "unit": "wt % of feed",
+      "rows": 1548,
+      "mae": 5.951,
+      "baseline_mae": 8.659,
+      "r2": 0.491,
+      "raw_coverage_q10_q90": 0.534,
+      "conformal_margin": 4.282,
+      "target_coverage": 0.8
+    },
+    "bio_oil_wt_pct": {
+      "unit": "wt % of feed",
+      "rows": 1338,
+      "mae": 9.849,
+      "baseline_mae": 10.004,
+      "r2": 0.023,
+      "raw_coverage_q10_q90": 0.413,
+      "conformal_margin": 9.817,
+      "target_coverage": 0.8
+    }
+  },
+  "reliability": {
+    "biochar_wt_pct": "better_than_average",
+    "bio_oil_wt_pct": "not_proven"
+  },
+  "honest_test": "artifacts/pyrolysis_variants.json",
+  "feedstock_types": [
+    "Algae",
+    "Apricot Kernel Shell",
+    "Avocado Seed",
+    "Babool Seed",
+    "Bamboo",
+    "Bamboo ",
+    "Casava",
+    "Cellulose",
+    "Cherry Seed",
+    "Coconut Waste",
+    "Corncob",
+    "Cotton Stalk",
+    "Eremurus Spectabilis ",
+    "Euphorbia Rigida",
+    "Ferula Orientalis L.",
+    "Food Waste",
+    "Garlic Stem",
+    "Grape Bagasse",
+    "Hazelnut Cupula",
+    "Hemicellulose(xylan)",
+    "Hornbeam Shell",
+    "Jatropha Cake",
+    "Jerusalem Artichoke Stick",
+    "Jute Dust",
+    "Karanja Seed",
+    "Kasaud Seed",
+    "Laurel Residues",
+    "Lemon Grass",
+    "Lignin",
+    "Linseed",
+    "Liquorice",
+    "Lychee",
+    "Mahua Seed",
+    "Manure",
+    "Mesua seed",
+    "Milk Thistle Seeds",
+    "Miscanthus",
+    "Oak",
+    "Oat Straw",
+    "Oil Sludge",
+    "Olive Husk",
+    "Olive Kernel",
+    "Orange Pomace",
+    "Palm Fiber",
+    "Palm Shell",
+    "Peanut Shell",
+    "Pepper Stem",
+    "Pine",
+    "Pistacia Lentiscus Seeds",
+    "Pomegranate Seeds",
+    "Pongamia Seed",
+    "Poultry Litter",
+    "Rapeseed Stalk",
+    "Reed",
+    "Rice Husk",
+    "Safflower Seed",
+    "Sesame Stalk",
+    "Sewage Sludge",
+    "Soybean Cake",
+    "Sugarcane Bagasse",
+    "Sunflower Bagasse",
+    "Switch Grass",
+    "Switchgrass",
+    "Tea Waste",
+    "Timothy Grass",
+    "Tobacco Residues",
+    "Tomato Peel",
+    "Walnut Shell",
+    "Wheat Straw",
+    "Wood"
+  ]
+}
