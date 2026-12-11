@@ -5,8 +5,35 @@
  *    the material is always one with a published analysis AND published moisture, so the model never needs a
  *    value that is not in the data. They carry no phone number, and contacting them sends nothing.
  */
+import { MEASURED } from "../lib/feedstock";
 import { feedstockAr } from "../lib/feedstock-ar";
 import { MATERIAL_GROUPS } from "./picker";
+
+/**
+ * Materials for which the current model finds no settings inside its data range with the lab's default choices
+ * (fluidized bed, most energy), so an example offer would end in "no suitable settings". Found by running every
+ * material through the lab on 2026-12-11; re-check after retraining. Real market listings of these still show.
+ */
+const NO_SETTINGS = new Set(["beech torrefied", "coconut shell", "cotton stalks", "eucaliptus torrefied", "oak bark", "oak wood",
+  "pine bark", "pine torrefied", "poplar torrefied", "spruce torrefied", "spruce bark", "walnut shells"]);
+
+/** materials the lab can run straight away: the first sample (the one the lab picks) has published moisture, and the
+ *  model finds settings for it */
+export function runnableNames() {
+  const first = new Map<string, number | null | undefined>();
+  for (const m of MEASURED) if (!first.has(m.name)) first.set(m.name, m.moisturePct);
+  return [...first].filter(([n, mc]) => mc != null && !NO_SETTINGS.has(n.replace(/\s+/g, " "))).map(([n]) => n);
+}
+
+/* ---------- hand-off from the offers page to the lab ---------- */
+const OKEY = "mufakkik.offer";
+export function sendToLab(o: Offer) {
+  sessionStorage.setItem(OKEY, JSON.stringify(o));
+  location.href = "/lab.html?offer";
+}
+export function lastOffer(): Offer | null {
+  try { const o = JSON.parse(sessionStorage.getItem(OKEY) ?? "null"); return o && typeof o.name === "string" ? o : null; } catch { return null; }
+}
 
 export interface Offer {
   id: string; name: string; tons: number; city: string; seller: string;
@@ -125,7 +152,10 @@ export function offerHead(o: Offer) {
         <b>${feedstockAr(o.name)} · ${tonsText(o.tons)}</b>
         <small>${esc(o.seller)} في ${esc(o.city)}</small>
       </div>
-      <button type="button" class="oh-contact"${done ? " disabled" : ""}>${done ? "تم طلب التواصل" : "تواصل مع العارض"}</button>
+      <div class="oh-act">
+        <a class="oh-back" href="/offers.html">كل المعروضات</a>
+        <button type="button" class="oh-contact"${done ? " disabled" : ""}>${done ? "تم طلب التواصل" : "تواصل مع العارض"}</button>
+      </div>
     </div>
     <div class="oh-sent"${done ? "" : " hidden"}>${contactNote(o)}</div>`;
 }

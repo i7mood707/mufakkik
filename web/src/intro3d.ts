@@ -2,7 +2,8 @@
  * Loading screen that is itself 3D: a blueprint outline of the gasifier fills up with the download progress,
  * then the real (baked) device builds up through it, and the screen fades into the page.
  * The download is the same one the 3D viewer uses (gasifier-asset), so the viewer is ready right after.
- * Shown once per browser tab (sessionStorage "intro3d"); the <head> of each page hides the body until it starts.
+ * Shown once per browser tab (sessionStorage "intro3d") and never to a signed-in user; the <head> of each page hides
+ * the body until it starts.
  */
 import * as THREE from "three";
 import { loadGasifier } from "./gasifier-asset";

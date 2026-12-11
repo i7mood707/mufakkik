@@ -13,7 +13,7 @@ import { feedstockAr } from "../lib/feedstock-ar";
 import type { GasSnapshot, Viewer } from "./viewer3d";
 import { enhanceSelect, MATERIAL_GROUPS } from "./picker";
 import { requireSession, mountUserMenu } from "./session";
-import { type Offer, makeOffers, savedOffers, offerCard, offerHead, contact, contactNote } from "./offers";
+import { type Offer, lastOffer, offerHead, contact, contactNote } from "./offers";
 
 const session = requireSession();
 mountUserMenu(document.getElementById("user")!, session);
@@ -289,6 +289,8 @@ $("form").addEventListener("submit", async (e) => {
       : ["قراءة تحليل الوقود", "تجربة درجات الحرارة", "مقارنة الفحم والزيت الحيوي", "حساب نطاقات الثقة"]);
     const [runP, metaP, runY, metaY] = await ready;
     let out = "";
+    // results that belong to an offer from the offers page get its strip on top (contact the seller)
+    const top = activeOffer && feedSel.value === activeOffer.name && Number($<HTMLInputElement>("mass").value) === activeOffer.tons * 1000 ? offerHead(activeOffer) : "";
     if (proc === "gas") {
       const reactor = $<HTMLSelectElement>("reactor").value as GasifierConditions["reactor"];
       const goal = $<HTMLSelectElement>("goal").value as Goal;
@@ -296,7 +298,7 @@ $("form").addEventListener("submit", async (e) => {
       const res = await bestGasifierSettings(runP, metaP, feed, mc, { reactor, steam, goal });
       if (!res) {
         await ring.finish();
-        reveal(box, `<h2>ما لقينا إعدادات مناسبة</h2><p class="note warn">لهذه المادة بهذه الرطوبة، كل الإعدادات تقع خارج نطاق بيانات الموديل، فما نعطي رقمًا بدل ما نخمّن.</p>`);
+        reveal(box, top + `<h2>ما لقينا إعدادات مناسبة</h2><p class="note warn">لهذه المادة بهذه الرطوبة، كل الإعدادات تقع خارج نطاق بيانات الموديل، فما نعطي رقمًا بدل ما نخمّن.</p>`);
         return;
       }
       const b = res.best.cond;
@@ -360,8 +362,7 @@ $("form").addEventListener("submit", async (e) => {
           ${rows[0].p.notesAr.map((n) => `<p class="note">${n}.</p>`).join("")}`)}`;
     }
     await ring.finish();
-    const offer = activeOffer && feedSel.value === activeOffer.name && Number($<HTMLInputElement>("mass").value) === activeOffer.tons * 1000 ? activeOffer : null;
-    reveal(box, (offer ? offerHead(offer) : "") + out);
+    reveal(box, top + out);
   } catch (err) {
     ring?.cancel();
     if (ring) box.innerHTML = `<div class="empty">اختر المادة ونوع جهازك ثم اضغط «حلّل واقترح أفضل إعدادات»</div>`;
@@ -460,25 +461,12 @@ function openTab(name: string) {
   document.querySelectorAll<HTMLButtonElement>(".tab").forEach((x) => x.classList.toggle("active", x.dataset.tab === name));
   document.querySelectorAll<HTMLElement>("main > .panel").forEach((p) => p.classList.toggle("hidden", p.id !== `tab-${name}`));
   if (name === "d3") open3d();
-  if (name === "offers") drawOffers();
 }
 document.querySelectorAll<HTMLButtonElement>(".tab").forEach((b) => b.addEventListener("click", () => openTab(b.dataset.tab!)));
 
-/* ---------------- OFFERS tab ---------------- */
-// generated offers only use materials whose first sample has published moisture, so a run never needs a guessed value
-const runnable = names.filter((n) => groups.get(n)![0].moisturePct != null);
-let generated: Offer[] = makeOffers(runnable, 8);
+/* ---------------- an offer sent from the offers page ---------------- */
 let activeOffer: Offer | null = null;
-const allOffers = () => [...savedOffers(), ...generated];
-function drawOffers() {
-  $("offers").innerHTML = allOffers().map((o) => offerCard(o, o.id === activeOffer?.id)).join("");
-}
-$("offers-new").addEventListener("click", () => { generated = makeOffers(runnable, 8); drawOffers(); });
-$("offers").addEventListener("click", (e) => {
-  const card = (e.target as HTMLElement).closest<HTMLElement>(".offer");
-  if (!card || !(e.target as HTMLElement).closest(".of-run")) return;
-  const o = allOffers().find((x) => x.id === card.dataset.id);
-  if (!o) return;
+function analyseOffer(o: Offer) {
   activeOffer = o;
   feedSel.value = o.name;
   chooseMaterial(o.name);
@@ -486,19 +474,23 @@ $("offers").addEventListener("click", (e) => {
   showDry();
   (document.querySelector<HTMLButtonElement>('#proc button[data-p="gas"]'))?.click();
   openTab("try");
-  scrollTo({ top: 0, behavior: "smooth" });
   if (moisture() == null) {
     $("form-err").textContent = "رطوبة هذه المادة غير منشورة: أدخل رطوبة المادة من العارض ثم اضغط «حلّل»";
     $<HTMLInputElement>("mc-own").focus();
     return;
   }
   ($("form") as HTMLFormElement).requestSubmit();
-});
+}
+if (new URLSearchParams(location.search).has("offer")) {
+  history.replaceState(null, "", location.pathname);
+  const o = lastOffer();
+  if (o && groups.has(o.name)) analyseOffer(o);
+}
 $("results").addEventListener("click", (e) => {
   const btn = (e.target as HTMLElement).closest<HTMLButtonElement>(".oh-contact");
   const head = btn?.closest<HTMLElement>(".offer-head");
-  const o = head && allOffers().find((x) => x.id === head.dataset.id);
-  if (!btn || !o) return;
+  const o = head && activeOffer?.id === head.dataset.id ? activeOffer : null;
+  if (!btn || !head || !o) return;
   contact(o, session.name);
   btn.disabled = true;
   btn.textContent = "تم طلب التواصل";

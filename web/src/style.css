@@ -297,10 +297,20 @@ details.more[open] .m-hide { display: inline; }
 .oh-contact:disabled { background: var(--ok-bg); color: var(--good); cursor: default; }
 .oh-sent { font-size: 13px; color: var(--good); background: var(--ok-bg); border-radius: 8px; padding: 8px 12px; margin: -4px 0 12px; }
 .oh-sent a { color: inherit; font-weight: 500; }
+.oh-act { flex: none; display: flex; align-items: center; gap: 12px; }
+.oh-back { font-size: 14px; color: var(--brand); text-decoration: none; }
+.oh-back:hover { text-decoration: underline; }
+/* header link between the lab and the offers page */
+.hdr-link { align-self: center; margin-inline-start: auto; color: #cfe0ee; text-decoration: none; font-size: 14px; border: 1px solid rgba(255,255,255,.25); padding: 6px 14px; border-radius: 99px; transition: background .2s; }
+.hdr-link:hover { background: rgba(255,255,255,.08); }
+.hdr-link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.hdr-link + .um-host { margin-inline-start: 0; }
+.top.solo { padding-bottom: 18px; }
 @media (max-width: 560px) {
   .tabs { overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
   .tabs::-webkit-scrollbar { display: none; }
   .tab { white-space: nowrap; flex: none; padding: 10px 14px; }
   .offers-head { flex-direction: column; align-items: stretch; }
   .offer-head { flex-direction: column; align-items: stretch; }
+  .oh-act { justify-content: space-between; }
 }

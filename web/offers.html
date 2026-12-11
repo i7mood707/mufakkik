@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مُفكِّك — المعروضات</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="preload" href="/fonts/RamisArabic.otf" as="font" type="font/otf" crossorigin />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="top solo">
+      <div class="brand">
+        <a class="logo" href="/"><img src="/logo-light.svg" alt="" width="34" height="34" />مُفكِّك</a>
+        <span class="sub">المعروضات: مخلفات معروضة للتحويل إلى طاقة</span>
+        <a class="hdr-link" href="/lab.html">المختبر</a>
+        <div class="um-host" id="user"></div>
+      </div>
+    </header>
+
+    <main>
+      <div class="offers-head">
+        <div>
+          <h2>عروض أصحاب المخلفات</h2>
+          <p class="hint">اختر عرضًا وحلّله بالموديل في المختبر، ثم تواصل مع العارض. العروض التجريبية تتولد من جديد في كل زيارة، وإعلانات صفحة السوق في هذا المتصفح تظهر أولًا.</p>
+        </div>
+        <button type="button" class="offers-new" id="offers-new">عروض جديدة</button>
+      </div>
+      <div class="offers" id="offers"></div>
+    </main>
+
+    <script type="module" src="/src/offers-page.ts"></script>
+  </body>
+</html>

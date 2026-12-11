@@ -75,4 +75,4 @@ export const FEEDSTOCK_AR: Record<string, string> = {
 };
 
 /** Arabic name if known, else the original. */
-export const feedstockAr = (name: string) => FEEDSTOCK_AR[name] ?? name;
+export const feedstockAr = (name: string) => FEEDSTOCK_AR[name] ?? FEEDSTOCK_AR[name.replace(/\s+/g, " ")] ?? name;
