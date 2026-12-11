@@ -12,7 +12,7 @@ const CSS = `
 .intro3d.out{opacity:0;pointer-events:none}
 .intro3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .i3-ui{position:absolute;left:0;right:0;bottom:8vh;display:flex;flex-direction:column;align-items:center;gap:10px;color:#17283a;direction:rtl}
-.i3-brand{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700}
+.i3-brand{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:500}
 .i3-msg{font-size:15px;color:#586577}
 .i3-bar{width:min(320px,70vw);height:4px;border-radius:4px;background:#d9d7c4;overflow:hidden}
 .i3-bar i{display:block;height:100%;width:100%;background:#4688BD;border-radius:inherit;transform-origin:right;transform:scaleX(0)}
@@ -61,7 +61,7 @@ function outlineGeometry(): THREE.BufferGeometry {
 }
 
 const ease = (t: number) => 1 - Math.pow(1 - Math.min(Math.max(t, 0), 1), 3);
-const toAr = (n: number) => n.toLocaleString("ar-SA", { useGrouping: false });
+const toAr = (n: number) => String(n); // Western digits, same as the rest of the site
 
 /** A canvas showing the blueprint outline (fills with `progress`) and the real device building up through it (`build`). */
 export interface Stage {
@@ -170,7 +170,7 @@ export async function playIntro(): Promise<void> {
       <div class="i3-brand"><img src="/favicon.svg" alt="" width="38" height="38" /><span>مُفكِّك</span></div>
       <div class="i3-msg">جاري تجهيز الجهاز…</div>
       <div class="i3-bar"><i></i></div>
-      <div class="i3-pct">٠٪</div>
+      <div class="i3-pct">0٪</div>
     </div>
     <button type="button" class="i3-skip">تخطّي</button>`;
   document.body.append(el);

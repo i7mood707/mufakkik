@@ -47,7 +47,7 @@ fUp.querySelector<HTMLInputElement>('[name="password"]')!.addEventListener("inpu
   const kinds = [/[a-z؀-ۿ]/, /[A-Z]/, /\d/, /[^\w\s]/].filter((r) => r.test(p)).length;
   const s = !p ? 0 : p.length < 8 ? 1 : kinds >= 3 && p.length >= 10 ? 3 : 2;
   meter.dataset.s = String(s);
-  meterTxt.textContent = ["", "ضعيفة: ٨ أحرف على الأقل", "متوسطة: أضف أرقامًا ورموزًا", "قوية"][s];
+  meterTxt.textContent = ["", "ضعيفة: 8 أحرف على الأقل", "متوسطة: أضف أرقامًا ورموزًا", "قوية"][s];
 });
 
 /* ---------- helpers ---------- */
@@ -93,7 +93,7 @@ fUp.addEventListener("submit", async (e) => {
   const role = fUp.querySelector<HTMLInputElement>('[name="role"]:checked')!.value as Role;
   if (name.length < 2) return fail(fUp, "اكتب اسمك الكامل.", ["name"]);
   if (!EMAIL.test(email)) return fail(fUp, "أدخل بريدًا إلكترونيًا صحيحًا.", ["email"]);
-  if (password.length < 8) return fail(fUp, "كلمة المرور يجب أن تكون ٨ أحرف على الأقل.", ["password"]);
+  if (password.length < 8) return fail(fUp, "كلمة المرور يجب أن تكون 8 أحرف على الأقل.", ["password"]);
   if (!field(fUp, "terms").checked) return fail(fUp, "يجب الموافقة على شروط الاستخدام لإنشاء الحساب.");
   busy(fUp, true);
   try {

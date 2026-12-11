@@ -289,6 +289,7 @@ $("form").addEventListener("submit", async (e) => {
             <div><span>نسبة الهواء ER</span><b>${fmt(b.SR, 3)}</b><small>${fmt(air, 2)} Nm³ هواء لكل كغ جاف · ${fmt(air * dryKg, 0)} Nm³ لكميتك</small></div>
             <div><span>البخار</span><b>${b.SBR ? fmt(b.SBR, 2) + " كغ/كغ" : "بدون"}</b>${b.SBR ? `<small>${fmt(b.SBR * dryKg, 0)} كغ بخار لكميتك</small>` : ""}</div>
           </div>
+          <p class="best-note">هذه الإعدادات لكل كيلو وقود، فلا تتغير مع الكمية. الكمية تغيّر الإجماليات تحت: الغاز الكلي والطاقة الكلية وكمية الهواء${b.SBR ? " والبخار" : ""} لكميتك.</p>
           <p class="best-note">جرّب الموديل ${res.tried} إعدادًا، منها ${res.valid} داخل نطاق بياناته، واختار هذا. هذا أفضل تخمين للموديل، وليس ضمانًا: ابدأ منه وجرّب حوله على جهازك.</p>
           ${res.alternatives.length ? `<div class="alts"><b>بدائل:</b>
             <div>الأفضل: ${settingText(b)} ← ${scoreText(res.best)}</div>

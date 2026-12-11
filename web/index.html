@@ -11,6 +11,7 @@
     <style>@view-transition { navigation: auto; }</style>
     <link rel="preload" href="/fonts/RamisArabic.otf" as="font" type="font/otf" crossorigin />
     <link rel="stylesheet" href="/src/site.css" />
+    <link rel="prefetch" href="/img/gasifier-wide.webp" as="image" />
   </head>
   <body>
     <header class="nav" id="nav">
@@ -36,8 +37,7 @@
       <section class="hero sheet">
         <div class="wrap hero-in">
           <div class="hero-text">
-            <p class="eyebrow reveal">منصة تحويل النفايات إلى طاقة</p>
-            <h1 class="reveal">نفاياتك مصدر طاقة،<br /><span class="accent">بأرقام يمكن الوثوق بها.</span></h1>
+            <h1 class="reveal">نفاياتك مصدر طاقة،<br />بأرقام يمكن الوثوق بها</h1>
             <p class="lead reveal">
               يخبر مُفكِّك كل من لديه نفايات — منزلًا أو مزرعة أو مطعمًا أو متجرًا — بكمية الطاقة التي يمكن أن تتحول إليها،
               ويوصي بأفضل عملية وظروف تشغيل، ثم يربطه بأصحاب الأجهزة القادرين على تحويلها.
@@ -47,9 +47,9 @@
               <a class="btn btn-ghost" href="#how">تعرّف على آلية العمل</a>
             </div>
             <ul class="hero-facts reveal">
-              <li><b>٣</b><span>عمليات تحويل</span></li>
-              <li><b>٤</b><span>أهداف طاقة</span></li>
-              <li><b>٨٠٪</b><span>نطاق ثقة معلن</span></li>
+              <li><b>3</b><span>عمليات تحويل</span></li>
+              <li><b>4</b><span>أهداف طاقة</span></li>
+              <li><b>80٪</b><span>نطاق ثقة معلن</span></li>
             </ul>
           </div>
 
@@ -58,9 +58,9 @@
               <div class="rc-head">
                 <div>
                   <span class="rc-kicker">نتيجة فعلية من المحرّك</span>
-                  <h3 class="rc-title">جريد سعف النخيل <small>— ١ طن</small></h3>
+                  <h3 class="rc-title">جريد سعف النخيل <small>— 1 طن</small></h3>
                 </div>
-                <span class="rc-live"><i></i> تغويز</span>
+                <span class="rc-proc">تغويز</span>
               </div>
 
               <div class="rc-sec rc-item">
@@ -73,7 +73,7 @@
               </div>
 
               <div class="rc-sec rc-item">
-                <span class="rc-label">تركيب الغاز المتوقع <em>(٪ حجمي، نطاق ثقة نحو ٨٠٪)</em></span>
+                <span class="rc-label">تركيب الغاز المتوقع <em>(٪ حجمي، نطاق ثقة نحو 80٪)</em></span>
                 <div class="rc-gases">
                   <div class="rg"><span class="rg-n">H₂</span><div class="rg-bar"><span class="rg-band" style="--l:22;--h:40.1"></span><span class="rg-tick" style="--v:32"></span></div><span class="rg-v" dir="ltr">32.0</span></div>
                   <div class="rg"><span class="rg-n">CO</span><div class="rg-bar"><span class="rg-band" style="--l:17.4;--h:36.3"></span><span class="rg-tick" style="--v:26.9"></span></div><span class="rg-v" dir="ltr">26.9</span></div>
@@ -85,14 +85,14 @@
               <div class="rc-energy rc-item">
                 <div>
                   <span class="rc-label">الطاقة الكيميائية في الغاز</span>
-                  <p class="rc-big"><b data-count="2416" data-latin>2,416</b> <small>kWh / طن</small></p>
+                  <p class="rc-big"><b data-count="2416">2,416</b> <small>kWh / طن</small></p>
                 </div>
                 <span class="rc-range">المدى <span dir="ltr">1,898 – 2,980</span></span>
               </div>
 
               <p class="rc-note rc-item"><span aria-hidden="true">!</span> كمية الغاز لهذه المادة خارج نطاق بيانات التدريب، لذا يعرضها المحرّك كتقدير تقريبي.</p>
             </div>
-            <figcaption>مخرجات المحرّك كما هي، مع افتراض رطوبة ١٠٪ لأن المصدر لم ينشرها.</figcaption>
+            <figcaption>مخرجات المحرّك كما هي، مع افتراض رطوبة 10٪ لأن المصدر لم ينشرها</figcaption>
           </figure>
         </div>
       </section>
@@ -101,7 +101,6 @@
       <section class="sec sheet" id="idea">
         <div class="wrap">
           <header class="sec-head reveal">
-            <p class="eyebrow">الفكرة</p>
             <h2>منصة واحدة تجمع طرفي المعادلة</h2>
             <p>صاحب النفايات لا يعرف قيمتها، وصاحب الجهاز يبحث عن مادة خام. مُفكِّك يقدّر القيمة بدقة معلنة، ويصل بين الطرفين.</p>
           </header>
@@ -134,14 +133,13 @@
       <section class="sec sheet" id="how">
         <div class="wrap">
           <header class="sec-head reveal">
-            <p class="eyebrow">آلية العمل</p>
             <h2>من المادة إلى التوصية في أربع خطوات</h2>
           </header>
           <ol class="steps">
-            <li class="reveal"><span class="num">١</span><h3>المادة والهدف</h3><p>تحدد نوع النفايات وكميتها، والهدف: كهرباء أو هيدروجين أو زيت أو فحم حيوي.</p></li>
-            <li class="reveal"><span class="num">٢</span><h3>اختيار العملية</h3><p>يقارن المحرّك بين التغويز والانحلال الحراري والحرق، ويختار الأنسب لمادتك وهدفك.</p></li>
-            <li class="reveal"><span class="num">٣</span><h3>ظروف التشغيل المثلى</h3><p>يجرّب مئات التوليفات من الحرارة ونسبة الهواء والبخار ضمن نطاق بياناته، ويختار أفضلها.</p></li>
-            <li class="reveal"><span class="num">٤</span><h3>النواتج والتحذيرات</h3><p>يعرض النواتج المتوقعة مع نطاق الثقة، والطاقة لكل طن، والتحذيرات التشغيلية.</p></li>
+            <li class="reveal"><span class="num">1</span><h3>المادة والهدف</h3><p>تحدد نوع النفايات وكميتها، والهدف: كهرباء أو هيدروجين أو زيت أو فحم حيوي.</p></li>
+            <li class="reveal"><span class="num">2</span><h3>اختيار العملية</h3><p>يقارن المحرّك بين التغويز والانحلال الحراري والحرق، ويختار الأنسب لمادتك وهدفك.</p></li>
+            <li class="reveal"><span class="num">3</span><h3>ظروف التشغيل المثلى</h3><p>يجرّب مئات التوليفات من الحرارة ونسبة الهواء والبخار ضمن نطاق بياناته، ويختار أفضلها.</p></li>
+            <li class="reveal"><span class="num">4</span><h3>النواتج والتحذيرات</h3><p>يعرض النواتج المتوقعة مع نطاق الثقة، والطاقة لكل طن، والتحذيرات التشغيلية.</p></li>
           </ol>
 
           <div class="matrix reveal">
@@ -161,7 +159,6 @@
       <section class="sec sheet" id="engine">
         <div class="wrap">
           <header class="sec-head reveal">
-            <p class="eyebrow">المحرّك</p>
             <h2>محرّك هجين: الفيزياء تضبط الحدود، والبيانات تقرّب من الواقع</h2>
             <p>لا يعتمد مُفكِّك على نموذج إحصائي وحده، ولا على معادلات نظرية وحدها، بل يجمع بينهما في طبقتين.</p>
           </header>
@@ -177,7 +174,6 @@
                 <p>التوازن الكيميائي، وموازنة العناصر والطاقة، تضمن ألا تكون أي نتيجة مستحيلة فيزيائيًا.</p>
               </div>
             </div>
-            <div class="plus reveal" aria-hidden="true">+</div>
             <div class="layer reveal">
               <div class="layer-ic" aria-hidden="true">
                 <svg viewBox="0 0 48 48"><circle cx="12" cy="14" r="4" /><circle cx="12" cy="34" r="4" /><circle cx="36" cy="24" r="4" /><path d="M16 14l16 9M16 34l16-9" /></svg>
@@ -194,7 +190,7 @@
             <div class="honest-txt">
               <h3>كل رقم يأتي بنطاق صادق</h3>
               <p>
-                لا يقدّم المحرّك رقمًا مفردًا يوحي بدقة زائفة، بل نطاقًا منخفضًا ومرجّحًا ومرتفعًا بثقة تقارب ٨٠٪.
+                لا يقدّم المحرّك رقمًا مفردًا يوحي بدقة زائفة، بل نطاقًا منخفضًا ومرجّحًا ومرتفعًا بثقة تقارب 80٪.
                 وحين تقع مادة خارج ما رآه النموذج في بيانات التدريب، يصرّح المحرّك بذلك بوضوح.
               </p>
             </div>
@@ -218,15 +214,14 @@
       <section class="sec sheet sec-dark" id="validation">
         <div class="wrap">
           <header class="sec-head reveal">
-            <p class="eyebrow">التحقق</p>
             <h2>اختُبر على ما لم يره من قبل</h2>
             <p>جودة النموذج لا تُقاس على بيانات تدريبه، بل على تجارب لم يطّلع عليها قط.</p>
           </header>
           <div class="stats">
-            <div class="stat reveal"><b data-count="62">٦٢</b><span>تجربة تغويز منشورة في بيانات التدريب</span></div>
-            <div class="stat reveal"><b data-count="35">٣٥</b><span>تشغيلًا خارجيًا لم يدخل التدريب</span></div>
-            <div class="stat reveal"><b data-count="11">١١</b><span>دراسة مستقلة في اختبار الأجهزة الجديدة</span></div>
-            <div class="stat reveal"><b data-count="139">١٣٩</b><span>بحثًا مصدرًا لبيانات الانحلال الحراري</span></div>
+            <div class="stat reveal"><b data-count="62">62</b><span>تجربة تغويز منشورة في بيانات التدريب</span></div>
+            <div class="stat reveal"><b data-count="35">35</b><span>تشغيلًا خارجيًا لم يدخل التدريب</span></div>
+            <div class="stat reveal"><b data-count="11">11</b><span>دراسة مستقلة في اختبار الأجهزة الجديدة</span></div>
+            <div class="stat reveal"><b data-count="139">139</b><span>بحثًا مصدرًا لبيانات الانحلال الحراري</span></div>
           </div>
           <div class="palm reveal">
             <div>
@@ -247,11 +242,10 @@
         <div class="wrap grid-in">
           <div class="grid-txt">
             <header class="sec-head sec-head-start reveal">
-              <p class="eyebrow">الشبكة الذكية ورؤية ٢٠٤٠</p>
               <h2>طاقة موزّعة يمكن تشغيلها عند الحاجة</h2>
             </header>
             <p class="reveal">
-              تتماشى الفكرة مع مستهدف المملكة العربية السعودية في تحويل النفايات بعيدًا عن المرادم بحلول عام ٢٠٤٠،
+              تتماشى الفكرة مع مستهدف المملكة العربية السعودية في تحويل النفايات بعيدًا عن المرادم بحلول عام 2040،
               ومع متطلبات الشبكة الذكية؛ فالنفايات مصدر طاقة موزّع وقابل للجدولة.
             </p>
             <ul class="feat">
@@ -261,8 +255,8 @@
             </ul>
           </div>
           <figure class="grid-img reveal">
-            <img src="/img/gasifier-wide.png" alt="نموذج ثلاثي الأبعاد لجهاز تغويز في مختبر" loading="lazy" />
-            <figcaption>نموذج ثلاثي الأبعاد لجهاز تغويز، متاح للاستكشاف في المختبر.</figcaption>
+            <img src="/img/gasifier-wide.webp" alt="نموذج ثلاثي الأبعاد لجهاز تغويز في مختبر" loading="lazy" />
+            <figcaption>نموذج ثلاثي الأبعاد لجهاز تغويز، متاح للاستكشاف في المختبر</figcaption>
           </figure>
         </div>
       </section>
@@ -280,8 +274,8 @@
     <footer class="foot">
       <div class="wrap foot-in">
         <div class="brand"><img src="/favicon.svg" alt="" width="28" height="28" /><span>مُفكِّك</span></div>
-        <p>منصة لتحويل النفايات إلى طاقة. المحرّك: توازن كيميائي وموازنة عناصر وطاقة، مع نموذج XGBoost ومعايرة لنطاق ثقة يقارب ٨٠٪.</p>
-        <p class="small">© ٢٠٢٦ مُفكِّك</p>
+        <p>منصة لتحويل النفايات إلى طاقة. المحرّك: توازن كيميائي وموازنة عناصر وطاقة، مع نموذج XGBoost ومعايرة لنطاق ثقة يقارب 80٪.</p>
+        <p class="small">© 2026 مُفكِّك</p>
       </div>
     </footer>
 

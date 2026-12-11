@@ -17,7 +17,6 @@ if (session) {
 // 3D loading screen (once per tab); it also downloads the device model so the lab's 3D opens instantly
 if (document.documentElement.classList.contains("i3-pending")) import("./intro3d").then((m) => m.playIntro()).catch(() => document.documentElement.classList.remove("i3-pending"));
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const toAr = (n: number) => n.toLocaleString("ar-SA", { useGrouping: false });
 
 // stagger siblings that reveal together
 document.querySelectorAll<HTMLElement>(".steps, .warn-grid, .stats, .two, .feat, .engine").forEach((g) =>
@@ -30,7 +29,7 @@ function countUp(el: HTMLElement) {
   const tick = (t: number) => {
     const k = Math.min(1, (t - t0) / dur);
     const v = Math.round(target * (1 - Math.pow(1 - k, 3)));
-    el.textContent = "latin" in el.dataset ? v.toLocaleString("en-US") : toAr(v);
+    el.textContent = v.toLocaleString("en-US"); // one digit system across the site: Western digits
     if (k < 1) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);

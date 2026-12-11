@@ -7,6 +7,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <style>@view-transition { navigation: auto; }</style>
     <link rel="preload" href="/fonts/RamisArabic.otf" as="font" type="font/otf" crossorigin />
+    <link rel="preload" href="/img/gasifier-wide.webp" as="image" type="image/webp" fetchpriority="high" />
     <link rel="stylesheet" href="/src/login.css" />
   </head>
   <body>
@@ -24,8 +25,8 @@
 
           <!-- sign in -->
           <form id="f-in" class="pane on" novalidate autocomplete="on">
-            <h1>مرحبًا بعودتك</h1>
-            <p class="lead">سجّل الدخول للمتابعة إلى حسابك.</p>
+            <h1>الدخول إلى مُفكِّك</h1>
+            <p class="lead">تابع من حيث توقفت في المختبر أو سوق المخلفات</p>
 
             <label class="field">البريد الإلكتروني
               <input name="email" type="email" inputmode="email" autocomplete="username" placeholder="name@example.com" dir="ltr" required />
@@ -47,7 +48,7 @@
           <!-- sign up -->
           <form id="f-up" class="pane" novalidate autocomplete="on">
             <h1>إنشاء حساب جديد</h1>
-            <p class="lead">اختر نوع حسابك، فلكل نوع تجربة مختلفة في المنصة.</p>
+            <p class="lead">اختر نوع حسابك، فلكل نوع تجربة مختلفة في المنصة</p>
 
             <fieldset class="roles">
               <legend class="sr">نوع الحساب</legend>
@@ -73,7 +74,7 @@
             </label>
             <label class="field">كلمة المرور
               <span class="pw">
-                <input name="password" type="password" autocomplete="new-password" placeholder="٨ أحرف على الأقل" dir="ltr" minlength="8" required />
+                <input name="password" type="password" autocomplete="new-password" placeholder="8 أحرف على الأقل" dir="ltr" minlength="8" required />
                 <button type="button" class="pw-eye" aria-label="إظهار كلمة المرور"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></svg></button>
               </span>
               <span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -94,11 +95,11 @@
       <aside class="side-brand" aria-hidden="true">
         <div class="sb-in">
           <p class="sb-kicker">منصة تحويل النفايات إلى طاقة</p>
-          <h2>نفاياتك مصدر طاقة،<br />بأرقام يمكن الوثوق بها.</h2>
+          <h2>نفاياتك مصدر طاقة،<br />بأرقام يمكن الوثوق بها</h2>
           <ul>
-            <li><b>محرّك هجين</b><span>كيمياء وفيزياء مع نموذج XGBoost مدرَّب على تجارب منشورة.</span></li>
-            <li><b>نطاقات ثقة صادقة</b><span>كل رقم يأتي بمدى منخفض ومرجّح ومرتفع.</span></li>
-            <li><b>سوق للمخلفات</b><span>اعرف قيمة مخلفاتك وتواصل مع مشترين قريبين منك.</span></li>
+            <li><b>محرّك هجين</b><span>كيمياء وفيزياء مع نموذج XGBoost مدرَّب على تجارب منشورة</span></li>
+            <li><b>نطاقات ثقة صادقة</b><span>كل رقم يأتي بمدى منخفض ومرجّح ومرتفع</span></li>
+            <li><b>سوق للمخلفات</b><span>اعرف قيمة مخلفاتك وتواصل مع مشترين قريبين منك</span></li>
           </ul>
         </div>
       </aside>
