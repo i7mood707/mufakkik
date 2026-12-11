@@ -3,129 +3,284 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>مُفكِّك — مختبر الموديل</title>
-    <link rel="stylesheet" href="/src/style.css" />
+    <title>مُفكِّك — من النفايات إلى طاقة</title>
+    <meta name="description" content="مُفكِّك منصة لتحويل النفايات إلى طاقة: تقدّر الطاقة الكامنة في نفاياتك، وتوصي بأفضل عملية وظروف تشغيل، وتربطك بأصحاب أجهزة التحويل." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/RamisArabic.otf" as="font" type="font/otf" crossorigin />
+    <link rel="stylesheet" href="/src/site.css" />
   </head>
   <body>
-    <header class="top">
-      <div class="brand">
-        <span class="logo">مُفكِّك</span>
-        <span class="sub">مختبر الموديل — كل الحسابات تتم داخل متصفحك</span>
+    <header class="nav" id="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="#top" aria-label="مُفكِّك">
+          <img src="/favicon.svg" alt="" width="34" height="34" />
+          <span>مُفكِّك</span>
+        </a>
+        <nav class="links" id="links">
+          <a href="#idea">الفكرة</a>
+          <a href="#how">آلية العمل</a>
+          <a href="#engine">المحرّك</a>
+          <a href="#validation">التحقق</a>
+          <a href="#grid">الشبكة الذكية</a>
+        </nav>
+        <a class="btn btn-primary btn-sm" href="/lab.html">جرّب المحرّك</a>
+        <button class="menu" id="menu" aria-label="القائمة" aria-expanded="false"><span></span><span></span></button>
       </div>
-      <nav class="tabs" role="tablist">
-        <button class="tab active" data-tab="try" role="tab">جرّب بنفسك</button>
-        <button class="tab" data-tab="d3" role="tab">الجهاز ثلاثي الأبعاد</button>
-        <button class="tab" data-tab="exam" role="tab">امتحان على أجهزة لم يرها</button>
-      </nav>
     </header>
 
-    <main>
-      <!-- TRY -->
-      <section id="tab-try" class="panel">
-        <div class="grid">
-          <form id="form" class="card inputs" autocomplete="off">
-            <h2>1. الوقود</h2>
-            <label class="full">اختر المادة
-              <select id="feed"></select>
-            </label>
-            <div class="samples hidden" id="samples"></div>
-            <label class="full hidden" id="mc-ask">رطوبة مادتك (٪) — المصدر لم ينشرها، أدخلها من قياسك
-              <input id="mc-own" type="number" step="any" min="0" max="89" placeholder="مثلًا من فرن التجفيف" />
-            </label>
-            <details class="analysis">
-              <summary>عرض تحليل الوقود (للاطلاع)</summary>
-              <p class="ref" id="feed-ref"></p>
-              <div class="fields" id="fuel-fields"></div>
-              <p class="sum" id="sum-check"></p>
-            </details>
-
-            <h2>2. العملية</h2>
-            <div class="seg" id="proc">
-              <button type="button" data-p="gas" class="on">تغويز</button>
-              <button type="button" data-p="pyro">انحلال حراري</button>
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="wrap hero-in">
+          <div class="hero-text">
+            <p class="eyebrow reveal">منصة تحويل النفايات إلى طاقة</p>
+            <h1 class="reveal">نفاياتك مصدر طاقة،<br /><span class="accent">بأرقام يمكن الوثوق بها.</span></h1>
+            <p class="lead reveal">
+              يخبر مُفكِّك كل من لديه نفايات — منزلًا أو مزرعة أو مطعمًا أو متجرًا — بكمية الطاقة التي يمكن أن تتحول إليها،
+              ويوصي بأفضل عملية وظروف تشغيل، ثم يربطه بأصحاب الأجهزة القادرين على تحويلها.
+            </p>
+            <div class="cta reveal">
+              <a class="btn btn-primary" href="/lab.html">ابدأ التحليل</a>
+              <a class="btn btn-ghost" href="#how">تعرّف على آلية العمل</a>
             </div>
-            <div id="cond-gas" class="fields">
-              <label class="span2">نوع المغوّز عندك
-                <select id="reactor">
-                  <option value="fluidized">طبقة مميعة (Fluidized bed)</option>
-                  <option value="downdraft">سفلي السحب / طبقة ثابتة (Downdraft)</option>
-                  <option value="other">غير معروف أو نوع آخر (مثل الصاعد Updraft)</option>
-                </select>
-              </label>
-              <label class="span2">وش تبي أكثر؟
-                <select id="goal">
-                  <option value="energy">أكبر طاقة من الغاز (kWh)</option>
-                  <option value="h2">أعلى نسبة هيدروجين</option>
-                </select>
-              </label>
-              <label class="check span2"><input id="steam" type="checkbox" /> عندي مولّد بخار أقدر أضيفه للمغوّز</label>
-            </div>
-            <p class="hint" id="cond-pyro-hint" style="display:none">الموديل يجرّب درجات حرارة مختلفة ويقارن الفحم والزيت.</p>
-            <p class="hint">الموديل يجرّب مئات الإعدادات (الحرارة، كمية الهواء، البخار) ضمن نطاق بياناته، ويختار الأفضل لهدفك.</p>
+            <ul class="hero-facts reveal">
+              <li><b>٣</b><span>عمليات تحويل</span></li>
+              <li><b>٤</b><span>أهداف طاقة</span></li>
+              <li><b>٨٠٪</b><span>نطاق ثقة معلن</span></li>
+            </ul>
+          </div>
 
-            <h2>3. الكمية</h2>
-            <label class="full">كمية المادة عندك كما هي (كغ، برطوبتها)
-              <input id="mass" type="number" step="any" min="0" value="1000" />
-            </label>
-            <p class="ref" id="mass-dry"></p>
-            <button type="submit" class="run" id="run">حلّل واقترح أفضل إعدادات</button>
-            <p class="err" id="form-err"></p>
-          </form>
+          <figure class="hero-fig reveal" aria-label="مخطط: من مصادر النفايات إلى منتجات الطاقة">
+            <svg viewBox="0 0 520 440" class="flow" role="img">
+              <defs>
+                <linearGradient id="core" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#5b97c7" /><stop offset="1" stop-color="#3a77a8" />
+                </linearGradient>
+              </defs>
+              <!-- links: sources (right) -> core -> outputs (left) -->
+              <g class="lines" fill="none" stroke="#4688BD" stroke-width="1.6">
+                <path d="M410 70 C 340 70, 330 220, 290 220" />
+                <path d="M410 170 C 350 170, 330 220, 290 220" />
+                <path d="M410 270 C 350 270, 330 220, 290 220" />
+                <path d="M410 370 C 340 370, 330 220, 290 220" />
+                <path d="M230 220 C 190 220, 180 70, 110 70" />
+                <path d="M230 220 C 190 220, 170 170, 110 170" />
+                <path d="M230 220 C 190 220, 170 270, 110 270" />
+                <path d="M230 220 C 190 220, 180 370, 110 370" />
+              </g>
+              <g class="nodes src">
+                <g transform="translate(410 70)"><rect x="0" y="-22" width="96" height="44" rx="10" /><text x="48" y="6">منزل</text></g>
+                <g transform="translate(410 170)"><rect x="0" y="-22" width="96" height="44" rx="10" /><text x="48" y="6">مزرعة</text></g>
+                <g transform="translate(410 270)"><rect x="0" y="-22" width="96" height="44" rx="10" /><text x="48" y="6">مطعم</text></g>
+                <g transform="translate(410 370)"><rect x="0" y="-22" width="96" height="44" rx="10" /><text x="48" y="6">متجر</text></g>
+              </g>
+              <g class="core-node">
+                <circle cx="260" cy="220" r="62" class="halo" />
+                <circle cx="260" cy="220" r="48" fill="url(#core)" />
+                <text x="260" y="216" class="core-t">مُفكِّك</text>
+                <text x="260" y="238" class="core-s">فيزياء + تعلّم آلي</text>
+              </g>
+              <g class="nodes out">
+                <g transform="translate(14 70)"><rect x="0" y="-22" width="96" height="44" rx="10" /><text x="48" y="6">كهرباء</text></g>
+                <g transform="translate(14 170)"><rect x="0" y="-22" width="96" height="44" rx="10" /><text x="48" y="6">هيدروجين</text></g>
+                <g transform="translate(14 270)"><rect x="0" y="-22" width="96" height="44" rx="10" /><text x="48" y="6">زيت حيوي</text></g>
+                <g transform="translate(14 370)"><rect x="0" y="-22" width="96" height="44" rx="10" /><text x="48" y="6">فحم حيوي</text></g>
+              </g>
+              <text x="458" y="425" class="cap">مصدر النفايات</text>
+              <text x="62" y="425" class="cap">المنتج</text>
+            </svg>
+          </figure>
+        </div>
+      </section>
 
-          <div class="card results" id="results">
-            <div class="empty">اختر المادة ونوع جهازك ثم اضغط «حلّل واقترح أفضل إعدادات»</div>
+      <!-- IDEA / TWO SIDES -->
+      <section class="sec" id="idea">
+        <div class="wrap">
+          <header class="sec-head reveal">
+            <p class="eyebrow">الفكرة</p>
+            <h2>منصة واحدة تجمع طرفي المعادلة</h2>
+            <p>صاحب النفايات لا يعرف قيمتها، وصاحب الجهاز يبحث عن مادة خام. مُفكِّك يقدّر القيمة بدقة معلنة، ويصل بين الطرفين.</p>
+          </header>
+          <div class="two">
+            <article class="panel reveal">
+              <span class="tag">لصاحب النفايات</span>
+              <h3>اعرف ما تساويه نفاياتك من طاقة</h3>
+              <p>اختر المادة وأدخل كميتها، فتحصل على الطاقة المتوقعة لكل طن، وعلى ما توفّره بلترات الديزل، ثم نربطك بمن يمتلك جهاز تحويل قريبًا منك.</p>
+              <ul class="ticks">
+                <li>تقدير الطاقة بالكيلوواط ساعة لكل طن</li>
+                <li>ما يعادلها من لترات الديزل الموفّرة</li>
+                <li>ربط مباشر بأصحاب أجهزة التحويل</li>
+              </ul>
+            </article>
+            <article class="panel reveal">
+              <span class="tag">لصاحب جهاز التحويل</span>
+              <h3>أفضل عملية، وأفضل ظروف تشغيل</h3>
+              <p>حدّد المادة والهدف، فيوصيك المحرّك بالعملية الأنسب وظروف التشغيل المثلى، مع النواتج المتوقعة ونطاق ثقتها والتحذيرات اللازمة.</p>
+              <ul class="ticks">
+                <li>درجة الحرارة، ونسبة الهواء، والبخار</li>
+                <li>نواتج متوقعة مع نطاق ثقة صريح</li>
+                <li>تحذيرات تشغيلية قبل بدء التشغيل</li>
+              </ul>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- 3D -->
-      <section id="tab-d3" class="panel hidden">
-        <div class="viewer" id="viewer">
-          <div class="v-labels" id="v-labels"></div>
-          <div class="v-caption" id="v-caption"></div>
-          <div class="v-legend" id="v-legend"></div>
-          <div class="v-bar">
-            <button type="button" class="v-play" id="v-play">▶ جولة تلقائية</button>
-            <div class="v-steps" id="v-steps"></div>
+      <!-- HOW -->
+      <section class="sec sec-alt" id="how">
+        <div class="wrap">
+          <header class="sec-head reveal">
+            <p class="eyebrow">آلية العمل</p>
+            <h2>من المادة إلى التوصية في أربع خطوات</h2>
+          </header>
+          <ol class="steps">
+            <li class="reveal"><span class="num">١</span><h3>المادة والهدف</h3><p>تحدد نوع النفايات وكميتها، والهدف: كهرباء أو هيدروجين أو زيت أو فحم حيوي.</p></li>
+            <li class="reveal"><span class="num">٢</span><h3>اختيار العملية</h3><p>يقارن المحرّك بين التغويز والانحلال الحراري والحرق، ويختار الأنسب لمادتك وهدفك.</p></li>
+            <li class="reveal"><span class="num">٣</span><h3>ظروف التشغيل المثلى</h3><p>يجرّب مئات التوليفات من الحرارة ونسبة الهواء والبخار ضمن نطاق بياناته، ويختار أفضلها.</p></li>
+            <li class="reveal"><span class="num">٤</span><h3>النواتج والتحذيرات</h3><p>يعرض النواتج المتوقعة مع نطاق الثقة، والطاقة لكل طن، والتحذيرات التشغيلية.</p></li>
+          </ol>
+
+          <div class="matrix reveal">
+            <div class="m-col">
+              <h4>العمليات</h4>
+              <div class="pill-row"><span class="pill">التغويز</span><span class="pill">الانحلال الحراري</span><span class="pill">الحرق</span></div>
+            </div>
+            <div class="m-col">
+              <h4>الأهداف</h4>
+              <div class="pill-row"><span class="pill">كهرباء</span><span class="pill">هيدروجين</span><span class="pill">زيت حيوي</span><span class="pill">فحم حيوي</span></div>
+            </div>
           </div>
-          <div class="v-loading" id="v-loading">جاري تحميل الجهاز…</div>
         </div>
-        <p class="hint v-note">
-          شكل الجهاز مأخوذ من صور جهاز تغويز حقيقي في المختبر، ومصمَّم في Blender. الأبعاد تقريبية من الصور،
-          ووظيفة كل صندوق حسب قراءتنا للصور، وليست رسمًا من المصنع.
-          الأرقام وألوان الغاز تأتي من آخر تشغيل للموديل في «جرّب بنفسك». اسحب للتدوير، وعجلة الماوس للتقريب.
-        </p>
       </section>
 
-      <!-- EXAM -->
-      <section id="tab-exam" class="panel hidden">
-        <div class="card intro">
-          <h2>امتحان صادق: تجارب حقيقية لم يتدرب عليها الموديل أبدًا</h2>
-          <p>
-            هذه التجارب منشورة في أبحاث علمية، لكنها <b>لم تدخل التدريب</b>. الموديل يتوقع لها الآن داخل متصفحك،
-            ونقارن توقعه بالقياس الحقيقي. نقارن أيضًا بـ«التخمين بالمتوسط» (توقع متوسط بيانات التدريب دائمًا):
-            إذا لم يتفوق الموديل عليه، فهو لم يتعلم شيئًا مفيدًا لذلك الغاز.
-          </p>
-          <p class="hint" style="margin-top:8px">
-            مدى CO₂ كان ضيقًا على الأجهزة الجديدة (40٪ فقط داخله)، فوُسّع بهامش يُحسب من الأجهزة الأخرى.
-            ولكي يبقى الامتحان صادقًا، كل تجربة هنا تأخذ هامشًا حُسب <b>بدون جهازها</b>.
-          </p>
-        </div>
-        <div class="scores" id="scores"><div class="empty">جاري تشغيل الموديل…</div></div>
-        <div class="card">
-          <div class="filter">
-            <label>الدراسة <select id="study"></select></label>
-            <span class="legend"><i class="lg-band"></i> مدى التوقع <i class="lg-tick"></i> المرجّح <i class="lg-in"></i> الحقيقة داخل المدى <i class="lg-out"></i> خارج المدى</span>
+      <!-- ENGINE -->
+      <section class="sec" id="engine">
+        <div class="wrap">
+          <header class="sec-head reveal">
+            <p class="eyebrow">المحرّك</p>
+            <h2>محرّك هجين: الفيزياء تضبط الحدود، والبيانات تقرّب من الواقع</h2>
+            <p>لا يعتمد مُفكِّك على نموذج إحصائي وحده، ولا على معادلات نظرية وحدها، بل يجمع بينهما في طبقتين.</p>
+          </header>
+
+          <div class="engine">
+            <div class="layer reveal">
+              <div class="layer-ic" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><path d="M8 38h32M14 38V22m10 16V12m10 26V26" /></svg>
+              </div>
+              <div>
+                <span class="layer-k">الطبقة الأولى</span>
+                <h3>الكيمياء والفيزياء</h3>
+                <p>التوازن الكيميائي، وموازنة العناصر والطاقة، تضمن ألا تكون أي نتيجة مستحيلة فيزيائيًا.</p>
+              </div>
+            </div>
+            <div class="plus reveal" aria-hidden="true">+</div>
+            <div class="layer reveal">
+              <div class="layer-ic" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><circle cx="12" cy="14" r="4" /><circle cx="12" cy="34" r="4" /><circle cx="36" cy="24" r="4" /><path d="M16 14l16 9M16 34l16-9" /></svg>
+              </div>
+              <div>
+                <span class="layer-k">الطبقة الثانية</span>
+                <h3>نموذج XGBoost</h3>
+                <p>نموذج مدرَّب على تجارب منشورة يصحّح التوقعات النظرية باتجاه النتائج الفعلية المقاسة في المختبرات.</p>
+              </div>
+            </div>
           </div>
-          <div id="runs"></div>
+
+          <div class="honest reveal">
+            <div class="honest-txt">
+              <h3>كل رقم يأتي بنطاق صادق</h3>
+              <p>
+                لا يقدّم المحرّك رقمًا مفردًا يوحي بدقة زائفة، بل نطاقًا منخفضًا ومرجّحًا ومرتفعًا بثقة تقارب ٨٠٪.
+                وحين تقع مادة خارج ما رآه النموذج في بيانات التدريب، يصرّح المحرّك بذلك بوضوح.
+              </p>
+            </div>
+            <div class="range-demo" aria-hidden="true">
+              <div class="rd-label"><span>هيدروجين H₂</span><span>٪ حجمي</span></div>
+              <div class="rd-bar"><span class="rd-band"></span><span class="rd-tick"></span></div>
+              <div class="rd-scale"><span>منخفض</span><span>مرجّح</span><span>مرتفع</span></div>
+            </div>
+          </div>
+
+          <div class="warn-grid">
+            <div class="warn reveal"><span class="w-ic">Cl</span><h4>الكلور</h4><p>من بلاستيك PVC، وما يسببه من تآكل وانبعاثات.</p></div>
+            <div class="warn reveal"><span class="w-ic">S</span><h4>الكبريت</h4><p>من الإطارات المستعملة، ويستلزم معالجة الغاز.</p></div>
+            <div class="warn reveal"><span class="w-ic">H₂O</span><h4>الرطوبة العالية</h4><p>تخفض كفاءة التحويل وتستهلك جزءًا من الطاقة.</p></div>
+            <div class="warn reveal"><span class="w-ic">Tar</span><h4>القطران</h4><p>يترسب في الأنابيب والمحركات ويستلزم تنظيفًا.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VALIDATION -->
+      <section class="sec sec-dark" id="validation">
+        <div class="wrap">
+          <header class="sec-head reveal">
+            <p class="eyebrow">التحقق</p>
+            <h2>اختُبر على ما لم يره من قبل</h2>
+            <p>جودة النموذج لا تُقاس على بيانات تدريبه، بل على تجارب لم يطّلع عليها قط.</p>
+          </header>
+          <div class="stats">
+            <div class="stat reveal"><b data-count="62">٦٢</b><span>تجربة تغويز منشورة في بيانات التدريب</span></div>
+            <div class="stat reveal"><b data-count="35">٣٥</b><span>تشغيلًا خارجيًا لم يدخل التدريب</span></div>
+            <div class="stat reveal"><b data-count="11">١١</b><span>دراسة مستقلة في اختبار الأجهزة الجديدة</span></div>
+            <div class="stat reveal"><b data-count="139">١٣٩</b><span>بحثًا مصدرًا لبيانات الانحلال الحراري</span></div>
+          </div>
+          <div class="palm reveal">
+            <div>
+              <span class="tag tag-light">حالة دراسية</span>
+              <h3>سعف النخيل السعودي</h3>
+              <p>
+                اختُبر النموذج على سعف النخيل السعودي، وهي مادة لم يرها أثناء التدريب، وقورنت توقعاته بتجارب
+                أُجريت في جامعة الملك عبدالعزيز. هكذا نقيس الأداء الحقيقي: على مادة محلية، وفي ظروف لم يُضبط عليها النموذج.
+              </p>
+            </div>
+            <a class="btn btn-light" href="/lab.html">شاهد الاختبار في المختبر</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- GRID & 2040 -->
+      <section class="sec" id="grid">
+        <div class="wrap grid-in">
+          <div class="grid-txt">
+            <header class="sec-head sec-head-start reveal">
+              <p class="eyebrow">الشبكة الذكية ورؤية ٢٠٤٠</p>
+              <h2>طاقة موزّعة يمكن تشغيلها عند الحاجة</h2>
+            </header>
+            <p class="reveal">
+              تتماشى الفكرة مع مستهدف المملكة العربية السعودية في تحويل النفايات بعيدًا عن المرادم بحلول عام ٢٠٤٠،
+              ومع متطلبات الشبكة الذكية؛ فالنفايات مصدر طاقة موزّع وقابل للجدولة.
+            </p>
+            <ul class="feat">
+              <li class="reveal"><h4>تشغيل ليلي وفي أوقات الذروة</h4><p>بخلاف الطاقة الشمسية، يمكن تشغيلها متى احتاجت الشبكة.</p></li>
+              <li class="reveal"><h4>مزارع خارج الشبكة</h4><p>تغذية المواقع النائية من مخلفاتها الزراعية نفسها.</p></li>
+              <li class="reveal"><h4>لترات الديزل الموفّرة</h4><p>تُعرض النتائج أيضًا بما توفّره من وقود الديزل، بلغة يفهمها الجميع.</p></li>
+            </ul>
+          </div>
+          <figure class="grid-img reveal">
+            <img src="/img/gasifier-wide.png" alt="نموذج ثلاثي الأبعاد لجهاز تغويز في مختبر" loading="lazy" />
+            <figcaption>نموذج ثلاثي الأبعاد لجهاز تغويز، متاح للاستكشاف في المختبر.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="final">
+        <div class="wrap final-in reveal">
+          <h2>جرّب المحرّك على مادتك الآن</h2>
+          <p>تعمل جميع الحسابات داخل متصفحك، دون خادم ودون إرسال بياناتك إلى أي جهة.</p>
+          <a class="btn btn-primary" href="/lab.html">افتح المختبر</a>
         </div>
       </section>
     </main>
 
-    <footer>
-      الموديل: XGBoost بثلاثة مستويات + معايرة conformal لمدى ثقة ~80٪، مُشغّل بـ onnxruntime-web. لا يوجد خادم ولا أي ذكاء اصطناعي خارجي.
-      التفاصيل والمصادر في <code>ml/MODEL_CARD.md</code>.
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <div class="brand"><img src="/favicon.svg" alt="" width="28" height="28" /><span>مُفكِّك</span></div>
+        <p>منصة لتحويل النفايات إلى طاقة. المحرّك: توازن كيميائي وموازنة عناصر وطاقة، مع نموذج XGBoost ومعايرة لنطاق ثقة يقارب ٨٠٪.</p>
+        <p class="small">© ٢٠٢٦ مُفكِّك</p>
+      </div>
     </footer>
-    <script type="module" src="/src/main.ts"></script>
+
+    <script type="module" src="/src/site.ts"></script>
   </body>
 </html>

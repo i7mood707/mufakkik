@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مُفكِّك — مختبر المحرك</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/RamisArabic.otf" as="font" type="font/otf" crossorigin />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <a class="logo" href="/">مُفكِّك</a>
+        <span class="sub">مختبر الموديل — كل الحسابات تتم داخل متصفحك</span>
+        <a class="back" href="/">→ العودة إلى الموقع</a>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="try" role="tab">جرّب بنفسك</button>
+        <button class="tab" data-tab="d3" role="tab">الجهاز ثلاثي الأبعاد</button>
+        <button class="tab" data-tab="exam" role="tab">امتحان على أجهزة لم يرها</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- TRY -->
+      <section id="tab-try" class="panel">
+        <div class="grid">
+          <form id="form" class="card inputs" autocomplete="off">
+            <h2>1. الوقود</h2>
+            <label class="full">اختر المادة
+              <select id="feed"></select>
+            </label>
+            <div class="samples hidden" id="samples"></div>
+            <label class="full hidden" id="mc-ask">رطوبة مادتك (٪) — المصدر لم ينشرها، أدخلها من قياسك
+              <input id="mc-own" type="number" step="any" min="0" max="89" placeholder="مثلًا من فرن التجفيف" />
+            </label>
+            <details class="analysis">
+              <summary>عرض تحليل الوقود (للاطلاع)</summary>
+              <p class="ref" id="feed-ref"></p>
+              <div class="fields" id="fuel-fields"></div>
+              <p class="sum" id="sum-check"></p>
+            </details>
+
+            <h2>2. العملية</h2>
+            <div class="seg" id="proc">
+              <button type="button" data-p="gas" class="on">تغويز</button>
+              <button type="button" data-p="pyro">انحلال حراري</button>
+            </div>
+            <div id="cond-gas" class="fields">
+              <label class="span2">نوع المغوّز عندك
+                <select id="reactor">
+                  <option value="fluidized">طبقة مميعة (Fluidized bed)</option>
+                  <option value="downdraft">سفلي السحب / طبقة ثابتة (Downdraft)</option>
+                  <option value="other">غير معروف أو نوع آخر (مثل الصاعد Updraft)</option>
+                </select>
+              </label>
+              <label class="span2">وش تبي أكثر؟
+                <select id="goal">
+                  <option value="energy">أكبر طاقة من الغاز (kWh)</option>
+                  <option value="h2">أعلى نسبة هيدروجين</option>
+                </select>
+              </label>
+              <label class="check span2"><input id="steam" type="checkbox" /> عندي مولّد بخار أقدر أضيفه للمغوّز</label>
+            </div>
+            <p class="hint" id="cond-pyro-hint" style="display:none">الموديل يجرّب درجات حرارة مختلفة ويقارن الفحم والزيت.</p>
+            <p class="hint">الموديل يجرّب مئات الإعدادات (الحرارة، كمية الهواء، البخار) ضمن نطاق بياناته، ويختار الأفضل لهدفك.</p>
+
+            <h2>3. الكمية</h2>
+            <label class="full">كمية المادة عندك كما هي (كغ، برطوبتها)
+              <input id="mass" type="number" step="any" min="0" value="1000" />
+            </label>
+            <p class="ref" id="mass-dry"></p>
+            <button type="submit" class="run" id="run">حلّل واقترح أفضل إعدادات</button>
+            <p class="err" id="form-err"></p>
+          </form>
+
+          <div class="card results" id="results">
+            <div class="empty">اختر المادة ونوع جهازك ثم اضغط «حلّل واقترح أفضل إعدادات»</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3D -->
+      <section id="tab-d3" class="panel hidden">
+        <div class="viewer" id="viewer">
+          <div class="v-labels" id="v-labels"></div>
+          <div class="v-caption" id="v-caption"></div>
+          <div class="v-legend" id="v-legend"></div>
+          <div class="v-bar">
+            <button type="button" class="v-play" id="v-play">▶ جولة تلقائية</button>
+            <div class="v-steps" id="v-steps"></div>
+          </div>
+          <div class="v-loading" id="v-loading">جاري تحميل الجهاز…</div>
+        </div>
+        <p class="hint v-note">
+          شكل الجهاز مأخوذ من صور جهاز تغويز حقيقي في المختبر، ومصمَّم في Blender. الأبعاد تقريبية من الصور،
+          ووظيفة كل صندوق حسب قراءتنا للصور، وليست رسمًا من المصنع.
+          الأرقام وألوان الغاز تأتي من آخر تشغيل للموديل في «جرّب بنفسك». اسحب للتدوير، وعجلة الماوس للتقريب.
+        </p>
+      </section>
+
+      <!-- EXAM -->
+      <section id="tab-exam" class="panel hidden">
+        <div class="card intro">
+          <h2>امتحان صادق: تجارب حقيقية لم يتدرب عليها الموديل أبدًا</h2>
+          <p>
+            هذه التجارب منشورة في أبحاث علمية، لكنها <b>لم تدخل التدريب</b>. الموديل يتوقع لها الآن داخل متصفحك،
+            ونقارن توقعه بالقياس الحقيقي. نقارن أيضًا بـ«التخمين بالمتوسط» (توقع متوسط بيانات التدريب دائمًا):
+            إذا لم يتفوق الموديل عليه، فهو لم يتعلم شيئًا مفيدًا لذلك الغاز.
+          </p>
+          <p class="hint" style="margin-top:8px">
+            مدى CO₂ كان ضيقًا على الأجهزة الجديدة (40٪ فقط داخله)، فوُسّع بهامش يُحسب من الأجهزة الأخرى.
+            ولكي يبقى الامتحان صادقًا، كل تجربة هنا تأخذ هامشًا حُسب <b>بدون جهازها</b>.
+          </p>
+        </div>
+        <div class="scores" id="scores"><div class="empty">جاري تشغيل الموديل…</div></div>
+        <div class="card">
+          <div class="filter">
+            <label>الدراسة <select id="study"></select></label>
+            <span class="legend"><i class="lg-band"></i> مدى التوقع <i class="lg-tick"></i> المرجّح <i class="lg-in"></i> الحقيقة داخل المدى <i class="lg-out"></i> خارج المدى</span>
+          </div>
+          <div id="runs"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      الموديل: XGBoost بثلاثة مستويات + معايرة conformal لمدى ثقة ~80٪، مُشغّل بـ onnxruntime-web. لا يوجد خادم ولا أي ذكاء اصطناعي خارجي.
+      التفاصيل والمصادر في <code>ml/MODEL_CARD.md</code>.
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
