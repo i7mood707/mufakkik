@@ -48,6 +48,11 @@
               <label>زمن البقاء (min) — اختياري<input id="PRT" type="number" step="1" placeholder="غير معروف" /></label>
               <label>حجم الحبيبات (mm) — اختياري<input id="PPS" type="number" step="0.1" placeholder="غير معروف" /></label>
             </div>
+            <h2>3. الكمية</h2>
+            <label class="full">كمية المادة عندك كما هي (كغ، برطوبتها)
+              <input id="mass" type="number" step="any" min="0" value="1000" />
+            </label>
+            <p class="ref" id="mass-dry"></p>
             <button type="submit" class="run" id="run">شغّل الموديل</button>
             <p class="err" id="form-err"></p>
           </form>

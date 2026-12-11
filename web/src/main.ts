@@ -125,12 +125,28 @@ function readFeed(): { feed: MeasuredFeedstock; mc: number } {
   return { feed, mc: feed.moisturePct! };
 }
 
+function readMass(mc: number): { kg: number; dryKg: number } {
+  const kg = parseFloat($<HTMLInputElement>("mass").value);
+  if (!Number.isFinite(kg) || kg <= 0) throw new Error("أدخل الكمية بالكيلوغرام");
+  return { kg, dryKg: kg * (1 - mc / 100) };
+}
+function showDry() {
+  const mc = parseFloat(fin("MC").value), kg = parseFloat($<HTMLInputElement>("mass").value);
+  $("mass-dry").textContent = Number.isFinite(mc) && Number.isFinite(kg)
+    ? `= ${fmt(kg * (1 - mc / 100), 0)} كغ جاف بعد طرح الرطوبة (${fmt(mc, 1)}٪)` : "";
+}
+$("mass").addEventListener("input", showDry);
+$("fuel-fields").addEventListener("input", showDry);
+feedSel.addEventListener("change", showDry);
+showDry();
+
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
   $("form-err").textContent = "";
   const box = $("results");
   try {
     const { feed, mc } = readFeed();
+    const { kg, dryKg } = readMass(mc);
     const [runP, metaP, runY, metaY] = await ready;
     if (proc === "gas") {
       const T_C = parseFloat($<HTMLInputElement>("T").value), SR = parseFloat($<HTMLInputElement>("ER").value), SBR = parseFloat($<HTMLInputElement>("SBR").value) || 0;
@@ -161,7 +177,11 @@ $("form").addEventListener("submit", async (e) => {
         <div class="energy">
           <div><span>كمية الغاز</span><b>${fmt(p.gasNm3PerKg.low, 2)} – <em>${fmt(p.gasNm3PerKg.likely, 2)}</em> – ${fmt(p.gasNm3PerKg.high, 2)}</b><small>Nm³ لكل كغ جاف</small></div>
           <div><span>طاقة الغاز</span><b>${fmt(kwh.low, 2)} – <em>${fmt(kwh.likely, 2)}</em> – ${fmt(kwh.high, 2)}</b><small>kWh لكل كغ جاف</small></div>
-          <div><span>لكل طن جاف</span><b>${fmt(kwh.low * 1000, 0)} – <em>${fmt(kwh.likely * 1000, 0)}</em> – ${fmt(kwh.high * 1000, 0)}</b><small>kWh</small></div>
+        </div>
+        <h3 class="total-h">لكميتك: ${fmt(kg, 0)} كغ كما هي = ${fmt(dryKg, 0)} كغ جاف</h3>
+        <div class="energy total">
+          <div><span>الغاز الكلي</span><b>${fmt(p.gasNm3PerKg.low * dryKg, 0)} – <em>${fmt(p.gasNm3PerKg.likely * dryKg, 0)}</em> – ${fmt(p.gasNm3PerKg.high * dryKg, 0)}</b><small>Nm³</small></div>
+          <div><span>الطاقة الكلية في الغاز</span><b>${fmt(kwh.low * dryKg, 0)} – <em>${fmt(kwh.likely * dryKg, 0)}</em> – ${fmt(kwh.high * dryKg, 0)}</b><small>kWh (طاقة كيميائية قبل كفاءة المحرك أو المولّد)</small></div>
         </div>
         ${capped ? `<p class="note warn">طاقة الغاز المتوقعة تجاوزت طاقة الوقود نفسه (${fmt(fuelKWh, 2)} kWh/kg) فحُدّت بها؛ هذه الظروف تحتاج حرارة خارجية.</p>` : ""}
         ${p.noteAr ? `<p class="note">${p.noteAr}.</p>` : ""}
@@ -170,7 +190,9 @@ $("form").addEventListener("submit", async (e) => {
       const num = (id: string) => { const v = parseFloat($<HTMLInputElement>(id).value); return Number.isFinite(v) ? v : undefined; };
       const T_C = num("PT");
       if (T_C == null) throw new Error("أدخل حرارة الانحلال");
-      const p = await predictPyrolysis(runY, metaY, feed, { T_C, heatingRateCPerMin: num("PHR"), residenceTimeMin: num("PRT"), particleSizeMm: num("PPS") }, mc);
+      // same basis as the app (lib/processor.ts): yields are % of the feed mass as found
+      const p = await predictPyrolysis(runY, metaY, feed, { T_C, heatingRateCPerMin: num("PHR"), residenceTimeMin: num("PRT"), particleSizeMm: num("PPS") }, mc, { low: kg, likely: kg, high: kg });
+      const kgOf = (r: Range) => `${fmt((r.low * kg) / 100, 0)} – <em>${fmt((r.likely * kg) / 100, 0)}</em> – ${fmt((r.high * kg) / 100, 0)}`;
       const row = (ar: string, r: Range, ok: boolean) => `<div class="gas">
         <div class="gas-top"><b>${ar}</b>${chip(ok, "مثبت أفضل من المتوسط", "تقدير تقريبي")}</div>${bar(r, 100)}
         <div class="nums"><span>منخفض <b>${fmt(r.low)}</b></span><span>مرجّح <b>${fmt(r.likely)}</b></span><span>مرتفع <b>${fmt(r.high)}</b></span><span class="u">٪ من وزن الوقود</span></div></div>`;
@@ -178,6 +200,11 @@ $("form").addEventListener("submit", async (e) => {
         <div class="res-head"><h2>نواتج الانحلال الحراري</h2><span class="conf">مستوى الثقة: مدى ~80٪</span></div>
         ${row("فحم حيوي", p.biochar, true)}${row("زيت حيوي", p.bioOil, false)}
         <div class="energy"><div><span>غاز (بالفرق)</span><b>${fmt(p.gasByDifference)}</b><small>٪ = 100 − الفحم − الزيت</small></div></div>
+        <h3 class="total-h">لكميتك: ${fmt(kg, 0)} كغ</h3>
+        <div class="energy total">
+          <div><span>فحم حيوي</span><b>${kgOf(p.biochar)}</b><small>كغ</small></div>
+          <div><span>زيت حيوي</span><b>${kgOf(p.bioOil)}</b><small>كغ</small></div>
+        </div>
         ${p.notesAr.map((n) => `<p class="note">${n}.</p>`).join("")}
         ${p.outOfRange.length ? `<div class="note warn"><b>خارج نطاق بيانات التدريب:</b><ul>${p.outOfRange.map((s) => `<li>${arRange(s)}</li>`).join("")}</ul></div>` : ""}`;
     }

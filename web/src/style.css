@@ -104,3 +104,5 @@ footer { max-width: 1240px; margin: 10px auto 30px; padding: 0 22px; font-size: 
 .chip.bad { background: #fdecea; color: var(--bad); }
 /* RTL page: low on the right, like the numbers under it (bars hold only symmetric shapes) */
 .bar { transform: scaleX(-1); }
+.total-h { margin: 18px 0 0; font-size: 15px; color: var(--brand); }
+.energy.total > div { background: #dff0e7; }
