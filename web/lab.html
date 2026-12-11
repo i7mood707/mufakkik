@@ -20,6 +20,7 @@
       </div>
       <nav class="tabs" role="tablist">
         <button class="tab active" data-tab="try" role="tab">جرّب بنفسك</button>
+        <button class="tab" data-tab="offers" role="tab">المعروضات</button>
         <button class="tab" data-tab="d3" role="tab">الجهاز ثلاثي الأبعاد</button>
         <button class="tab" data-tab="exam" role="tab">امتحان على أجهزة لم يرها</button>
       </nav>
@@ -82,6 +83,18 @@
             <div class="empty">اختر المادة ونوع جهازك ثم اضغط «حلّل واقترح أفضل إعدادات»</div>
           </div>
         </div>
+      </section>
+
+      <!-- OFFERS -->
+      <section id="tab-offers" class="panel hidden">
+        <div class="offers-head">
+          <div>
+            <h2>عروض أصحاب المخلفات</h2>
+            <p class="hint">اختر عرضًا وحلّله بالموديل، ثم تواصل مع العارض. العروض التجريبية تتولد من جديد في كل زيارة، وإعلانات صفحة السوق في هذا المتصفح تظهر أولًا.</p>
+          </div>
+          <button type="button" class="offers-new" id="offers-new">عروض جديدة</button>
+        </div>
+        <div class="offers" id="offers"></div>
       </section>
 
       <!-- 3D -->

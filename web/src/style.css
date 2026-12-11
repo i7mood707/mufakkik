@@ -268,3 +268,39 @@ details.more[open] .m-hide { display: inline; }
   .sum-total { grid-template-columns: 1fr; }
   .sum-gases { grid-template-columns: 1fr 1fr; }
 }
+
+/* ---------- offers (analyst side) ---------- */
+.offers-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 16px; }
+.offers-head h2 { margin: 0 0 4px; font-size: 20px; }
+.offers-head .hint { margin: 0; max-width: 60em; font-size: 13px; }
+.offers-new { flex: none; font: inherit; font-size: 14px; color: var(--brand); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 16px; cursor: pointer; }
+.offers-new:hover { border-color: var(--brand); }
+.offers { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.offer { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; }
+.offer.on { border-color: var(--brand); }
+.of-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+.offer h3 { margin: 8px 0 0; font-size: 17px; }
+.of-en { margin: 0; font-size: 12px; color: var(--muted); text-align: right; }
+.of-facts { margin: 12px 0; display: grid; gap: 4px; border-top: 1px solid var(--line); padding-top: 12px; }
+.of-facts div { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+.of-facts dt { color: var(--muted); }
+.of-facts dd { margin: 0; }
+.of-act { margin-top: auto; display: flex; align-items: center; gap: 12px; }
+.of-run { font: inherit; font-size: 14px; color: #fff; background: var(--brand); border: 0; border-radius: 10px; padding: 8px 16px; cursor: pointer; }
+.of-run:hover { background: #3a76a8; }
+.of-done { font-size: 12px; color: var(--good); }
+.offer-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin-bottom: 12px; }
+.oh-t { display: flex; flex-direction: column; }
+.oh-t span, .oh-t small { font-size: 12px; color: var(--muted); }
+.oh-t b { font-size: 16px; }
+.oh-contact { flex: none; font: inherit; font-size: 14px; color: #fff; background: var(--good); border: 0; border-radius: 10px; padding: 8px 16px; cursor: pointer; }
+.oh-contact:disabled { background: var(--ok-bg); color: var(--good); cursor: default; }
+.oh-sent { font-size: 13px; color: var(--good); background: var(--ok-bg); border-radius: 8px; padding: 8px 12px; margin: -4px 0 12px; }
+.oh-sent a { color: inherit; font-weight: 500; }
+@media (max-width: 560px) {
+  .tabs { overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { white-space: nowrap; flex: none; padding: 10px 14px; }
+  .offers-head { flex-direction: column; align-items: stretch; }
+  .offer-head { flex-direction: column; align-items: stretch; }
+}

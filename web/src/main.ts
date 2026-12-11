@@ -13,8 +13,10 @@ import { feedstockAr } from "../lib/feedstock-ar";
 import type { GasSnapshot, Viewer } from "./viewer3d";
 import { enhanceSelect, MATERIAL_GROUPS } from "./picker";
 import { requireSession, mountUserMenu } from "./session";
+import { type Offer, makeOffers, savedOffers, offerCard, offerHead, contact, contactNote } from "./offers";
 
-mountUserMenu(document.getElementById("user")!, requireSession());
+const session = requireSession();
+mountUserMenu(document.getElementById("user")!, session);
 
 // the .wasm binary is resolved by Vite from the onnxruntime-web bundle (dev and build), so it is served locally
 ort.env.wasm.numThreads = 1; // no SharedArrayBuffer needed, works on any static host
@@ -358,7 +360,8 @@ $("form").addEventListener("submit", async (e) => {
           ${rows[0].p.notesAr.map((n) => `<p class="note">${n}.</p>`).join("")}`)}`;
     }
     await ring.finish();
-    reveal(box, out);
+    const offer = activeOffer && feedSel.value === activeOffer.name && Number($<HTMLInputElement>("mass").value) === activeOffer.tons * 1000 ? activeOffer : null;
+    reveal(box, (offer ? offerHead(offer) : "") + out);
   } catch (err) {
     ring?.cancel();
     if (ring) box.innerHTML = `<div class="empty">اختر المادة ونوع جهازك ثم اضغط «حلّل واقترح أفضل إعدادات»</div>`;
@@ -453,14 +456,56 @@ async function exam() {
 exam().catch((e) => ($("scores").innerHTML = `<div class="empty err">تعذّر تشغيل الامتحان: ${e.message ?? e}</div>`));
 
 /* ---------------- tabs ---------------- */
-document.querySelectorAll<HTMLButtonElement>(".tab").forEach((b) =>
-  b.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === b));
-    $("tab-try").classList.toggle("hidden", b.dataset.tab !== "try");
-    $("tab-exam").classList.toggle("hidden", b.dataset.tab !== "exam");
-    $("tab-d3").classList.toggle("hidden", b.dataset.tab !== "d3");
-    if (b.dataset.tab === "d3") open3d();
-  }));
+function openTab(name: string) {
+  document.querySelectorAll<HTMLButtonElement>(".tab").forEach((x) => x.classList.toggle("active", x.dataset.tab === name));
+  document.querySelectorAll<HTMLElement>("main > .panel").forEach((p) => p.classList.toggle("hidden", p.id !== `tab-${name}`));
+  if (name === "d3") open3d();
+  if (name === "offers") drawOffers();
+}
+document.querySelectorAll<HTMLButtonElement>(".tab").forEach((b) => b.addEventListener("click", () => openTab(b.dataset.tab!)));
+
+/* ---------------- OFFERS tab ---------------- */
+// generated offers only use materials whose first sample has published moisture, so a run never needs a guessed value
+const runnable = names.filter((n) => groups.get(n)![0].moisturePct != null);
+let generated: Offer[] = makeOffers(runnable, 8);
+let activeOffer: Offer | null = null;
+const allOffers = () => [...savedOffers(), ...generated];
+function drawOffers() {
+  $("offers").innerHTML = allOffers().map((o) => offerCard(o, o.id === activeOffer?.id)).join("");
+}
+$("offers-new").addEventListener("click", () => { generated = makeOffers(runnable, 8); drawOffers(); });
+$("offers").addEventListener("click", (e) => {
+  const card = (e.target as HTMLElement).closest<HTMLElement>(".offer");
+  if (!card || !(e.target as HTMLElement).closest(".of-run")) return;
+  const o = allOffers().find((x) => x.id === card.dataset.id);
+  if (!o) return;
+  activeOffer = o;
+  feedSel.value = o.name;
+  chooseMaterial(o.name);
+  $<HTMLInputElement>("mass").value = String(o.tons * 1000);
+  showDry();
+  (document.querySelector<HTMLButtonElement>('#proc button[data-p="gas"]'))?.click();
+  openTab("try");
+  scrollTo({ top: 0, behavior: "smooth" });
+  if (moisture() == null) {
+    $("form-err").textContent = "رطوبة هذه المادة غير منشورة: أدخل رطوبة المادة من العارض ثم اضغط «حلّل»";
+    $<HTMLInputElement>("mc-own").focus();
+    return;
+  }
+  ($("form") as HTMLFormElement).requestSubmit();
+});
+$("results").addEventListener("click", (e) => {
+  const btn = (e.target as HTMLElement).closest<HTMLButtonElement>(".oh-contact");
+  const head = btn?.closest<HTMLElement>(".offer-head");
+  const o = head && allOffers().find((x) => x.id === head.dataset.id);
+  if (!btn || !o) return;
+  contact(o, session.name);
+  btn.disabled = true;
+  btn.textContent = "تم طلب التواصل";
+  const note = head.nextElementSibling as HTMLElement;
+  note.innerHTML = contactNote(o);
+  note.hidden = false;
+});
 
 /* ---------------- 3D tab ---------------- */
 let viewer: Viewer | undefined;
