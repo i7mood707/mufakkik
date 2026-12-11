@@ -62,19 +62,41 @@ const FUEL = [
 $("fuel-fields").innerHTML = FUEL.map(([k, ar, u]) => `<label>${ar} <small>(${u})</small><input id="f-${k}" type="number" step="any" /></label>`).join("");
 
 const feedSel = $<HTMLSelectElement>("feed");
-// Arabic name first (sorted in Arabic order), English name after it; several samples of one material are numbered
-const sorted = [...MEASURED].sort((a, b) => feedstockAr(a.name).localeCompare(feedstockAr(b.name), "ar") || a.id.localeCompare(b.id));
-const sampleNo = new Map<string, number>();
-const total = (n: string) => MEASURED.filter((m) => m.name === n).length;
+// One entry per material (Arabic name first, sorted in Arabic order). A material measured several times (different
+// labs or batches) shows its samples AFTER it is chosen, so the user picks the one closest to their own material.
+const groups = new Map<string, MeasuredFeedstock[]>();
+for (const m of MEASURED) groups.set(m.name, [...(groups.get(m.name) ?? []), m]);
+const names = [...groups.keys()].sort((a, b) => feedstockAr(a).localeCompare(feedstockAr(b), "ar"));
 feedSel.innerHTML = `<option value="">— إدخال يدوي —</option>` +
-  sorted.map((m) => {
-    const k = (sampleNo.get(m.name) ?? 0) + 1; sampleNo.set(m.name, k);
-    const tag = total(m.name) > 1 ? ` (عيّنة ${k})` : "";
-    return `<option value="${m.id}">${feedstockAr(m.name)}${tag} — ${m.name}</option>`;
-  }).join("");
+  names.map((n) => `<option value="${n}">${feedstockAr(n)} — ${n}</option>`).join("");
+let current: MeasuredFeedstock | undefined;
+
+function showSamples(name: string) {
+  const list = groups.get(name) ?? [];
+  const box = $("samples");
+  if (list.length < 2) { box.innerHTML = ""; box.classList.add("hidden"); return; }
+  box.classList.remove("hidden");
+  box.innerHTML = `<p>هذه المادة انقاست <b>${list.length} مرات</b> في مختبرات أو دفعات مختلفة، والأرقام تختلف قليلًا.
+      اختر الأقرب لمادتك (أو عدّل الأرقام تحت إذا عندك تحليلك):</p>
+    <div class="sample-list">${list.map((m, i) => `
+      <button type="button" class="sample${m === current ? " on" : ""}" data-id="${m.id}">
+        <b>عيّنة ${i + 1}</b>
+        <span>كربون ${fmt(m.ultimateDry.C, 1)}٪ · رماد ${fmt(m.ultimateDry.ash, 1)}٪ · رطوبة ${m.moisturePct == null ? "غير منشورة" : fmt(m.moisturePct, 1) + "٪"}</span>
+      </button>`).join("")}</div>`;
+  box.querySelectorAll<HTMLButtonElement>(".sample").forEach((b) => b.addEventListener("click", () => {
+    fillFeed(list.find((m) => m.id === b.dataset.id));
+    showSamples(name);
+    showDry();
+  }));
+}
+function chooseMaterial(name: string) {
+  fillFeed(groups.get(name)?.[0]);
+  showSamples(name);
+}
 const fin = (k: string) => $<HTMLInputElement>(`f-${k}`);
 
 function fillFeed(m: MeasuredFeedstock | undefined) {
+  current = m;
   const v: Record<string, number | null> = m
     ? { ...m.ultimateDry, VM: m.proximateDry.VM, FC: m.proximateDry.FC, MC: m.moisturePct, HHV: m.hhvMJPerKgDry }
     : {};
@@ -88,15 +110,14 @@ function sumCheck() {
   const s = ["C", "H", "O", "N", "S", "ash"].reduce((a, k) => a + (parseFloat(fin(k).value) || 0), 0);
   $("sum-check").textContent = s ? `مجموع C+H+O+N+S+رماد = ${fmt(s, 1)}٪ ${Math.abs(s - 100) > 2 ? "⚠️ يجب أن يكون قريبًا من 100" : "✓"}` : "";
 }
-feedSel.addEventListener("change", () => fillFeed(MEASURED.find((m) => m.id === feedSel.value)));
+feedSel.addEventListener("change", () => chooseMaterial(feedSel.value));
 $("fuel-fields").addEventListener("input", sumCheck);
 $("hhv-calc").addEventListener("click", () => {
   const u = Object.fromEntries(["C", "H", "O", "N", "S", "ash"].map((k) => [k, parseFloat(fin(k).value) || 0]));
   fin("HHV").value = hhvDry(u as never).toFixed(2);
 });
-const wheat = MEASURED.find((m) => m.id === "WHE");
-if (wheat) feedSel.value = wheat.id;
-fillFeed(wheat);
+feedSel.value = "wheat straw";
+chooseMaterial("wheat straw");
 
 let proc: "gas" | "pyro" = "gas";
 document.querySelectorAll<HTMLButtonElement>("#proc button").forEach((b) =>
@@ -126,7 +147,7 @@ function readFeed(): { feed: MeasuredFeedstock; mc: number } {
     return v;
   };
   const feed: MeasuredFeedstock = {
-    id: feedSel.value || "custom", name: feedSel.value ? feedSel.selectedOptions[0].text : "وقود مخصص", group: "", reference: "",
+    id: current?.id ?? "custom", name: current ? feedstockAr(current.name) : "وقود مخصص", group: "", reference: "",
     ultimateDry: { C: n("C"), H: n("H"), O: n("O"), N: n("N"), S: n("S"), ash: n("ash") },
     proximateDry: { VM: n("VM"), FC: n("FC") }, moisturePct: n("MC"), hhvMJPerKgDry: n("HHV"),
   };
@@ -163,7 +184,8 @@ $("form").addEventListener("submit", async (e) => {
         box.innerHTML = `<h2>لا نعطي رقمًا هنا</h2><p class="note">التغويز بالبخار فقط (بدون هواء أو أكسجين): اختبرنا 100 تجربة من 17 بحثًا، وعلى أبحاث لم يرها الموديل لم يتوقع H₂ ولا CO₂ ولا CH₄ أفضل من المتوسط.</p>`;
         return;
       }
-      const p = await predictProducts(runP, metaP, feed, { T_K: T_C + 273.15, SR, SBR }, mc);
+      const reactor = $<HTMLSelectElement>("reactor").value as "fluidized" | "downdraft" | "other";
+      const p = await predictProducts(runP, metaP, feed, { T_K: T_C + 273.15, SR, SBR, reactor }, mc);
       const rel = metaP.reliability;
       const ext = examStats;
       const fuelKWh = feed.hhvMJPerKgDry / 3.6; // chemical energy of 1 kg dry fuel (HHV), kWh
@@ -192,6 +214,7 @@ $("form").addEventListener("submit", async (e) => {
           <div><span>الطاقة الكلية في الغاز</span><b>${fmt(kwh.low * dryKg, 0)} – <em>${fmt(kwh.likely * dryKg, 0)}</em> – ${fmt(kwh.high * dryKg, 0)}</b><small>kWh (طاقة كيميائية قبل كفاءة المحرك أو المولّد)</small></div>
         </div>
         ${capped ? `<p class="note warn">طاقة الغاز المتوقعة تجاوزت طاقة الوقود نفسه (${fmt(fuelKWh, 2)} kWh/kg) فحُدّت بها؛ هذه الظروف تحتاج حرارة خارجية.</p>` : ""}
+        ${p.reactorNoteAr ? `<p class="note">${p.reactorNoteAr}.</p>` : ""}
         ${p.noteAr ? `<p class="note">${p.noteAr}.</p>` : ""}
         ${p.outOfRange.length ? `<div class="note warn"><b>خارج نطاق بيانات التدريب (ثق بالنتيجة أقل):</b><ul>${p.outOfRange.map((s) => `<li>${arRange(s)}</li>`).join("")}</ul></div>` : `<p class="note ok">كل المدخلات داخل نطاق بيانات التدريب.</p>`}`;
     } else {
@@ -227,6 +250,8 @@ interface Run {
   features: (number | null)[]; measured: Record<"H2" | "CO" | "CO2" | "CH4" | "gas", number | null>;
   /** extra range margin per output, computed without this run's own rig (ml/recalibrate_new_rig.py) */
   held_out_margin?: Record<string, number>;
+  /** gasifier type of the rig, and the type shift computed without this run's own rig (ml/reactor_offset.py) */
+  reactor?: "fluidized" | "downdraft"; held_out_offset?: Record<string, number>;
 }
 interface Exam { order: string[]; train_mean: Record<string, number>; runs: Run[] }
 type Stat = { mae: number; base: number; inside: number; n: number };
@@ -244,8 +269,9 @@ async function exam() {
   const out = await runP(metaP.input.name, x, ex.runs.length, cols);
   // model output as ml/external_test.py scores it, plus the widened-range margin learned from the OTHER rigs only
   const pred = (i: number, o: string): Range => {
-    const m = ex.runs[i].held_out_margin?.[o] ?? 0;
-    return { low: m ? Math.max(0, out[o][3 * i] - m) : out[o][3 * i], likely: out[o][3 * i + 1], high: out[o][3 * i + 2] + m };
+    const m = ex.runs[i].held_out_margin?.[o] ?? 0, d = ex.runs[i].held_out_offset?.[o] ?? 0;
+    if (!m && !d) return { low: out[o][3 * i], likely: out[o][3 * i + 1], high: out[o][3 * i + 2] };
+    return { low: Math.max(0, out[o][3 * i] - m + d), likely: Math.max(0, out[o][3 * i + 1] + d), high: out[o][3 * i + 2] + m + d };
   };
 
   examStats = {};
@@ -287,7 +313,7 @@ async function exam() {
   const draw = () => {
     $("runs").innerHTML = ex.runs.map((r, i) => ({ r, i })).filter(({ r }) => !sel.value || r.study === sel.value).map(({ r, i }) => `
       <div class="run">
-        <div class="run-head"><b>${r.study}</b><span>${feedstockAr(r.feedstock)}</span>
+        <div class="run-head"><b>${r.study}</b><span>${feedstockAr(r.feedstock)}</span><span class="rtype">${r.reactor === "downdraft" ? "سفلي السحب" : "طبقة مميعة"}</span>
           <span class="cond">${fmt(r.T_C, 0)}°C · ER ${fmt(r.ER, 2)} · بخار ${fmt(r.SBR, 2)}</span></div>
         <div class="run-gases">${TARGETS.filter((t) => r.measured[t.k] != null).map((t) => {
           const p = pred(i, t.out), y = r.measured[t.k]!;

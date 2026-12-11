@@ -30,6 +30,9 @@ export interface ProductsMeta {
    *  (ml/recalibrate_new_rig.py: CO2 was inside its range 40 % of the time on 10 new rigs, 86 % with the margin
    *  when each rig is held out of the calibration) */
   extra_margin_new_rig?: Record<string, number>;
+  /** per gasifier type: shift added to low, likely and high of a gas (ml/reactor_offset.py; training data are all
+   *  fluidized bed, and on 4 downdraft rigs never seen in training the model was ~5 points low on CO) */
+  reactor_offset?: Record<string, Record<string, number>>;
   source: string;
 }
 
@@ -42,6 +45,8 @@ export interface GasifierConditions {
   SR: number;
   /** kg steam per kg biomass */
   SBR: number;
+  /** gasifier type; the training data are all fluidized bed. Unknown/other = no correction, with a note */
+  reactor?: "fluidized" | "downdraft" | "other";
 }
 
 export interface ProductsResult {
@@ -55,6 +60,8 @@ export interface ProductsResult {
   notProven: string[];
   /** Arabic note for the UI, empty if all outputs are proven */
   noteAr: string;
+  /** Arabic note about the gasifier type, empty for fluidized bed */
+  reactorNoteAr: string;
   source: string;
 }
 
@@ -109,9 +116,11 @@ export async function predictProducts(
     if (out.length) outOfRange.push(`gas yield: ${out.join(", ")} outside the runs where gas yield was measured`);
   }
   const out = await run(meta.input.name, Float32Array.from(row), 1, order.length);
+  const shift = meta.reactor_offset?.[cond.reactor ?? "fluidized"] ?? {};
   const r = (k: string): Range => {
-    const m = meta.extra_margin_new_rig?.[k] ?? 0;
-    return m ? { low: Math.max(0, out[k][0] - m), likely: out[k][1], high: out[k][2] + m } : { low: out[k][0], likely: out[k][1], high: out[k][2] };
+    const m = meta.extra_margin_new_rig?.[k] ?? 0, d = shift[k] ?? 0;
+    if (!m && !d) return { low: out[k][0], likely: out[k][1], high: out[k][2] };
+    return { low: Math.max(0, out[k][0] - m + d), likely: Math.max(0, out[k][1] + d), high: out[k][2] + m + d };
   };
   const volPct = { H2: r("H2_vol_pct"), CO: r("CO_vol_pct"), CO2: r("CO2_vol_pct"), CH4: r("CH4_vol_pct") };
   // In the data H2 + CO + CO2 + CH4 = 100 (N2-free dry gas). The four outputs are separate
@@ -144,6 +153,13 @@ export async function predictProducts(
           ? ". كمية الغاز تعتمد كثيرًا على جهازك (كم من الكربون يتحول لغاز)، وفي اختبار على جهاز لم يره النموذج كانت الكمية الفعلية أقل من المدى، فاعتبر الحد الأدنى سقفًا متفائلًا حتى تقيس جهازك"
           : "")
       : "",
+    reactorNoteAr:
+      cond.reactor === "downdraft"
+        ? `مغوّز سفلي السحب: كل بيانات التدريب من الطبقة المميعة، وفي 4 مغوّزات سفلية لم يرها الموديل كان CO أعلى من توقعه بحوالي ${fmt1(shift.CO_vol_pct ?? 0)} نقاط في كل واحد منها، فأُضيفت هذه القيمة. باقي الغازات لم يثبت أن تصحيحها يفيد فتُركت كما هي`
+        : cond.reactor === "other"
+          ? "نوع المغوّز غير معروف أو مختلف (مثل الصاعد): الموديل تدرّب على الطبقة المميعة فقط، فاعتبر النتيجة تقريبية أكثر"
+          : "",
     source: meta.source,
   };
 }
+const fmt1 = (v: number) => v.toFixed(1);

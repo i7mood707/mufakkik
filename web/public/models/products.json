@@ -561,5 +561,11 @@
   "extra_margin_new_rig": {
     "CO2_vol_pct": 4.984
   },
-  "extra_margin_new_rig_note": "added to both ends of the range (low - m, high + m) for gases whose range was too narrow on 10 gasifiers never used in training; from ml/recalibrate_new_rig.py, held-out-rig coverage in ml/artifacts/recalibration.json"
+  "extra_margin_new_rig_note": "added to both ends of the range (low - m, high + m) for gases whose range was too narrow on 10 gasifiers never used in training; from ml/recalibrate_new_rig.py, held-out-rig coverage in ml/artifacts/recalibration.json",
+  "reactor_offset": {
+    "downdraft": {
+      "CO_vol_pct": 4.986
+    }
+  },
+  "reactor_offset_note": "shift added to low, likely and high for the chosen gasifier type; training data are all fluidized bed. From ml/reactor_offset.py: used only when leave-one-rig-out on the external rigs proved a gain (95 % CI > 0)."
 }

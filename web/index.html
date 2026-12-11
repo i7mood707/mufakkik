@@ -27,6 +27,7 @@
             <label class="full">اختر كتلة حيوية مقاسة (أو عدّل الأرقام يدويًا)
               <select id="feed"></select>
             </label>
+            <div class="samples hidden" id="samples"></div>
             <p class="ref" id="feed-ref"></p>
             <div class="fields" id="fuel-fields"></div>
             <button type="button" class="link" id="hhv-calc">احسب HHV من التحليل العنصري (Channiwala–Parikh)</button>
@@ -38,6 +39,13 @@
               <button type="button" data-p="pyro">انحلال حراري</button>
             </div>
             <div id="cond-gas" class="fields">
+              <label class="span2">نوع المغوّز
+                <select id="reactor">
+                  <option value="fluidized">طبقة مميعة (Fluidized bed)</option>
+                  <option value="downdraft">سفلي السحب / طبقة ثابتة (Downdraft)</option>
+                  <option value="other">غير معروف أو نوع آخر (مثل الصاعد Updraft)</option>
+                </select>
+              </label>
               <label>درجة الحرارة (°C)<input id="T" type="number" step="10" value="800" /></label>
               <label>نسبة الأكسجين ER (0–1)<input id="ER" type="number" step="0.01" value="0.30" /></label>
               <label>بخار / كتلة حيوية SBR (kg/kg)<input id="SBR" type="number" step="0.05" value="0" /></label>

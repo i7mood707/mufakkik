@@ -69,7 +69,9 @@
    "flags": "HHV from stated LHV + 2.442*9*H",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
-   }
+   },
+   "reactor": "fluidized",
+   "held_out_offset": {}
   },
   {
    "id": "p2",
@@ -110,7 +112,9 @@
    "flags": "HHV from stated LHV + 2.442*9*H",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
-   }
+   },
+   "reactor": "fluidized",
+   "held_out_offset": {}
   },
   {
    "id": "p3",
@@ -151,7 +155,9 @@
    "flags": "HHV from stated LHV + 2.442*9*H",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
-   }
+   },
+   "reactor": "fluidized",
+   "held_out_offset": {}
   },
   {
    "id": "p4",
@@ -192,7 +198,9 @@
    "flags": "HHV from stated LHV + 2.442*9*H",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
-   }
+   },
+   "reactor": "fluidized",
+   "held_out_offset": {}
   },
   {
    "id": "p5",
@@ -233,7 +241,9 @@
    "flags": "HHV from stated LHV + 2.442*9*H; O2-enriched air (25 % O2)",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
-   }
+   },
+   "reactor": "fluidized",
+   "held_out_offset": {}
   },
   {
    "id": "p6",
@@ -274,7 +284,9 @@
    "flags": "HHV from stated LHV + 2.442*9*H; O2-enriched air (30 % O2)",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
-   }
+   },
+   "reactor": "fluidized",
+   "held_out_offset": {}
   },
   {
    "id": "p7",
@@ -315,7 +327,9 @@
    "flags": "HHV from stated LHV + 2.442*9*H; O2-enriched air (40 % O2)",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
-   }
+   },
+   "reactor": "fluidized",
+   "held_out_offset": {}
   },
   {
    "id": "w1",
@@ -356,7 +370,9 @@
    "flags": "analysis as received -> dry; HHV air-dried basis converted with as-received moisture",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
-   }
+   },
+   "reactor": "fluidized",
+   "held_out_offset": {}
   },
   {
    "id": "a2",
@@ -397,7 +413,9 @@
    "flags": "",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
-   }
+   },
+   "reactor": "fluidized",
+   "held_out_offset": {}
   },
   {
    "id": "a4",
@@ -438,7 +456,9 @@
    "flags": "",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
-   }
+   },
+   "reactor": "fluidized",
+   "held_out_offset": {}
   },
   {
    "id": "a5",
@@ -479,7 +499,9 @@
    "flags": "",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
-   }
+   },
+   "reactor": "fluidized",
+   "held_out_offset": {}
   },
   {
    "id": "a7",
@@ -520,7 +542,9 @@
    "flags": "",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
-   }
+   },
+   "reactor": "fluidized",
+   "held_out_offset": {}
   },
   {
    "id": "r1",
@@ -561,6 +585,10 @@
    "flags": "analysis as received -> dry",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
+   },
+   "reactor": "downdraft",
+   "held_out_offset": {
+    "CO_vol_pct": 4.95
    }
   },
   {
@@ -602,6 +630,10 @@
    "flags": "analysis as received -> dry",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
+   },
+   "reactor": "downdraft",
+   "held_out_offset": {
+    "CO_vol_pct": 4.95
    }
   },
   {
@@ -643,6 +675,10 @@
    "flags": "analysis as received -> dry",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
+   },
+   "reactor": "downdraft",
+   "held_out_offset": {
+    "CO_vol_pct": 4.95
    }
   },
   {
@@ -684,6 +720,10 @@
    "flags": "analysis as received -> dry",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
+   },
+   "reactor": "downdraft",
+   "held_out_offset": {
+    "CO_vol_pct": 4.95
    }
   },
   {
@@ -725,6 +765,10 @@
    "flags": "analysis as received -> dry",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
+   },
+   "reactor": "downdraft",
+   "held_out_offset": {
+    "CO_vol_pct": 4.95
    }
   },
   {
@@ -766,7 +810,9 @@
    "flags": "",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
-   }
+   },
+   "reactor": "fluidized",
+   "held_out_offset": {}
   },
   {
    "id": "b2",
@@ -807,7 +853,9 @@
    "flags": "",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
-   }
+   },
+   "reactor": "fluidized",
+   "held_out_offset": {}
   },
   {
    "id": "b3",
@@ -848,7 +896,9 @@
    "flags": "",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
-   }
+   },
+   "reactor": "fluidized",
+   "held_out_offset": {}
   },
   {
    "id": "b4",
@@ -889,7 +939,9 @@
    "flags": "",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
-   }
+   },
+   "reactor": "fluidized",
+   "held_out_offset": {}
   },
   {
    "id": "b5",
@@ -930,7 +982,9 @@
    "flags": "",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
-   }
+   },
+   "reactor": "fluidized",
+   "held_out_offset": {}
   },
   {
    "id": "c1",
@@ -971,6 +1025,10 @@
    "flags": "",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
+   },
+   "reactor": "downdraft",
+   "held_out_offset": {
+    "CO_vol_pct": 5.49
    }
   },
   {
@@ -1012,6 +1070,10 @@
    "flags": "",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
+   },
+   "reactor": "downdraft",
+   "held_out_offset": {
+    "CO_vol_pct": 5.49
    }
   },
   {
@@ -1053,6 +1115,10 @@
    "flags": "",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
+   },
+   "reactor": "downdraft",
+   "held_out_offset": {
+    "CO_vol_pct": 5.49
    }
   },
   {
@@ -1094,7 +1160,9 @@
    "flags": "",
    "held_out_margin": {
     "CO2_vol_pct": 4.653
-   }
+   },
+   "reactor": "fluidized",
+   "held_out_offset": {}
   },
   {
    "id": "t2",
@@ -1135,7 +1203,9 @@
    "flags": "",
    "held_out_margin": {
     "CO2_vol_pct": 4.653
-   }
+   },
+   "reactor": "fluidized",
+   "held_out_offset": {}
   },
   {
    "id": "k1",
@@ -1176,6 +1246,10 @@
    "flags": "",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
+   },
+   "reactor": "downdraft",
+   "held_out_offset": {
+    "CO_vol_pct": 4.705
    }
   },
   {
@@ -1217,6 +1291,10 @@
    "flags": "",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
+   },
+   "reactor": "downdraft",
+   "held_out_offset": {
+    "CO_vol_pct": 4.705
    }
   },
   {
@@ -1258,6 +1336,10 @@
    "flags": "",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
+   },
+   "reactor": "downdraft",
+   "held_out_offset": {
+    "CO_vol_pct": 4.799
    }
   },
   {
@@ -1299,6 +1381,10 @@
    "flags": "",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
+   },
+   "reactor": "downdraft",
+   "held_out_offset": {
+    "CO_vol_pct": 4.799
    }
   },
   {
@@ -1340,6 +1426,10 @@
    "flags": "",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
+   },
+   "reactor": "downdraft",
+   "held_out_offset": {
+    "CO_vol_pct": 4.799
    }
   },
   {
@@ -1381,7 +1471,9 @@
    "flags": "O2-enriched air (10 % O2)",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
-   }
+   },
+   "reactor": "fluidized",
+   "held_out_offset": {}
   },
   {
    "id": "pl2",
@@ -1422,7 +1514,9 @@
    "flags": "O2-enriched air (12 % O2)",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
-   }
+   },
+   "reactor": "fluidized",
+   "held_out_offset": {}
   },
   {
    "id": "pl3",
@@ -1463,7 +1557,9 @@
    "flags": "O2-enriched air (16.7 % O2)",
    "held_out_margin": {
     "CO2_vol_pct": 4.984
-   }
+   },
+   "reactor": "fluidized",
+   "held_out_offset": {}
   }
  ]
 }
