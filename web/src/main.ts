@@ -5,9 +5,10 @@
  */
 import * as ort from "onnxruntime-web/wasm";
 import { MEASURED, type MeasuredFeedstock, type Range } from "../lib/feedstock";
-import { predictProducts, type ProductsMeta, type RunModel } from "../lib/products";
+import { type GasifierConditions, type ProductsMeta, type ProductsResult, type RunModel } from "../lib/products";
+import { bestGasifierSettings, type Goal } from "../lib/optimize";
+import { stoichO2PerKg, NORMAL_M3_PER_MOL } from "../lib/equilibrium";
 import { predictPyrolysis, type PyrolysisMeta } from "../lib/pyrolysis";
-import { hhvDry } from "../lib/hhv";
 import { feedstockAr } from "../lib/feedstock-ar";
 
 // the .wasm binary is resolved by Vite from the onnxruntime-web bundle (dev and build), so it is served locally
@@ -54,68 +55,71 @@ function bar(r: Range, max: number, truth?: number | null) {
 const chip = (ok: boolean, yes: string, no: string) => `<span class="chip ${ok ? "good" : "warn"}">${ok ? yes : no}</span>`;
 
 /* ---------------- TRY tab ---------------- */
+// Fuel analysis is shown read-only (under "عرض تحليل الوقود"): the user picks a material, the model picks the settings.
 const FUEL = [
   ["C", "كربون C", "٪ جاف"], ["H", "هيدروجين H", "٪ جاف"], ["O", "أكسجين O", "٪ جاف"], ["N", "نيتروجين N", "٪ جاف"],
   ["S", "كبريت S", "٪ جاف"], ["ash", "رماد", "٪ جاف"], ["VM", "مواد متطايرة", "٪ جاف"], ["FC", "كربون ثابت", "٪ جاف"],
   ["MC", "رطوبة", "٪ من الوزن الرطب"], ["HHV", "القيمة الحرارية HHV", "MJ/kg جاف"],
 ] as const;
-$("fuel-fields").innerHTML = FUEL.map(([k, ar, u]) => `<label>${ar} <small>(${u})</small><input id="f-${k}" type="number" step="any" /></label>`).join("");
+$("fuel-fields").innerHTML = FUEL.map(([k, ar, u]) => `<label>${ar} <small>(${u})</small><input id="f-${k}" type="text" readonly /></label>`).join("");
+const fin = (k: string) => $<HTMLInputElement>(`f-${k}`);
 
 const feedSel = $<HTMLSelectElement>("feed");
 // One entry per material (Arabic name first, sorted in Arabic order). A material measured several times (different
-// labs or batches) shows its samples AFTER it is chosen, so the user picks the one closest to their own material.
+// labs or batches) shows its samples AFTER it is chosen.
 const groups = new Map<string, MeasuredFeedstock[]>();
 for (const m of MEASURED) groups.set(m.name, [...(groups.get(m.name) ?? []), m]);
 const names = [...groups.keys()].sort((a, b) => feedstockAr(a).localeCompare(feedstockAr(b), "ar"));
-feedSel.innerHTML = `<option value="">— إدخال يدوي —</option>` +
-  names.map((n) => `<option value="${n}">${feedstockAr(n)} — ${n}</option>`).join("");
-let current: MeasuredFeedstock | undefined;
+feedSel.innerHTML = names.map((n) => `<option value="${n}">${feedstockAr(n)} — ${n}</option>`).join("");
+let current: MeasuredFeedstock = MEASURED[0];
 
 function showSamples(name: string) {
   const list = groups.get(name) ?? [];
   const box = $("samples");
   if (list.length < 2) { box.innerHTML = ""; box.classList.add("hidden"); return; }
   box.classList.remove("hidden");
-  box.innerHTML = `<p>هذه المادة انقاست <b>${list.length} مرات</b> في مختبرات أو دفعات مختلفة، والأرقام تختلف قليلًا.
-      اختر الأقرب لمادتك (أو عدّل الأرقام تحت إذا عندك تحليلك):</p>
-    <div class="sample-list">${list.map((m, i) => `
-      <button type="button" class="sample${m === current ? " on" : ""}" data-id="${m.id}">
-        <b>عيّنة ${i + 1}</b>
-        <span>كربون ${fmt(m.ultimateDry.C, 1)}٪ · رماد ${fmt(m.ultimateDry.ash, 1)}٪ · رطوبة ${m.moisturePct == null ? "غير منشورة" : fmt(m.moisturePct, 1) + "٪"}</span>
-      </button>`).join("")}</div>`;
+  box.innerHTML = `<p>هذه المادة انقاست <b>${list.length} مرات</b> في مختبرات أو دفعات مختلفة، والفرق بينها بسيط.
+      إذا ما تعرف أي وحدة أقرب لمادتك، خلّ الأولى (التفاصيل في «عرض تحليل الوقود»).</p>
+    <div class="sample-row">${list.map((m, i) => `<button type="button" class="sample${m === current ? " on" : ""}" data-id="${m.id}">عيّنة ${i + 1}</button>`).join("")}</div>`;
   box.querySelectorAll<HTMLButtonElement>(".sample").forEach((b) => b.addEventListener("click", () => {
-    fillFeed(list.find((m) => m.id === b.dataset.id));
+    fillFeed(list.find((m) => m.id === b.dataset.id)!);
     showSamples(name);
-    showDry();
   }));
 }
+function fillFeed(m: MeasuredFeedstock) {
+  current = m;
+  const v: Record<string, number | null> = { ...m.ultimateDry, VM: m.proximateDry.VM, FC: m.proximateDry.FC, MC: m.moisturePct, HHV: m.hhvMJPerKgDry };
+  for (const [k] of FUEL) fin(k).value = v[k] == null ? "غير منشورة" : String(v[k]);
+  $("feed-ref").innerHTML = `المصدر: <a href="${m.reference}" target="_blank" rel="noopener">${m.reference}</a>`;
+  const s = m.ultimateDry.C + m.ultimateDry.H + m.ultimateDry.O + m.ultimateDry.N + m.ultimateDry.S + m.ultimateDry.ash;
+  $("sum-check").className = "sum good";
+  $("sum-check").textContent = `✓ مجموع التحليل العنصري = ${fmt(s, 1)}٪`;
+  // moisture is a property of the user's own pile; when the source did not publish it, ask (never invent it)
+  $("mc-ask").classList.toggle("hidden", m.moisturePct != null);
+  showDry();
+}
 function chooseMaterial(name: string) {
-  fillFeed(groups.get(name)?.[0]);
+  fillFeed(groups.get(name)![0]);
   showSamples(name);
 }
-const fin = (k: string) => $<HTMLInputElement>(`f-${k}`);
-
-function fillFeed(m: MeasuredFeedstock | undefined) {
-  current = m;
-  const v: Record<string, number | null> = m
-    ? { ...m.ultimateDry, VM: m.proximateDry.VM, FC: m.proximateDry.FC, MC: m.moisturePct, HHV: m.hhvMJPerKgDry }
-    : {};
-  for (const [k] of FUEL) fin(k).value = v[k] == null ? "" : String(v[k]);
-  $("feed-ref").innerHTML = m
-    ? `المصدر: <a href="${m.reference}" target="_blank" rel="noopener">${m.reference}</a>${m.moisturePct == null ? " — <b>الرطوبة غير منشورة: أدخلها بنفسك</b>" : ""}`
-    : "أدخل تحليل وقودك (أساس جاف).";
-  sumCheck();
-}
-function sumCheck() {
-  const s = ["C", "H", "O", "N", "S", "ash"].reduce((a, k) => a + (parseFloat(fin(k).value) || 0), 0);
-  $("sum-check").textContent = s ? `مجموع C+H+O+N+S+رماد = ${fmt(s, 1)}٪ ${Math.abs(s - 100) > 2 ? "⚠️ يجب أن يكون قريبًا من 100" : "✓"}` : "";
-}
 feedSel.addEventListener("change", () => chooseMaterial(feedSel.value));
-$("fuel-fields").addEventListener("input", sumCheck);
-$("hhv-calc").addEventListener("click", () => {
-  const u = Object.fromEntries(["C", "H", "O", "N", "S", "ash"].map((k) => [k, parseFloat(fin(k).value) || 0]));
-  fin("HHV").value = hhvDry(u as never).toFixed(2);
-});
+
+function moisture(): number | null {
+  if (current.moisturePct != null) return current.moisturePct;
+  const v = parseFloat($<HTMLInputElement>("mc-own").value);
+  return Number.isFinite(v) ? v : null;
+}
+function readMass(mc: number): { kg: number; dryKg: number } {
+  const kg = parseFloat($<HTMLInputElement>("mass").value);
+  if (!Number.isFinite(kg) || kg <= 0) throw new Error("أدخل الكمية بالكيلوغرام");
+  return { kg, dryKg: kg * (1 - mc / 100) };
+}
+function showDry() {
+  const mc = moisture(), kg = parseFloat($<HTMLInputElement>("mass").value);
+  $("mass-dry").textContent = mc != null && Number.isFinite(kg) ? `= ${fmt(kg * (1 - mc / 100), 0)} كغ جاف بعد طرح الرطوبة (${fmt(mc, 1)}٪)` : "";
+}
+$("mass").addEventListener("input", showDry);
+$("mc-own").addEventListener("input", showDry);
 feedSel.value = "wheat straw";
 chooseMaterial("wheat straw");
 
@@ -125,7 +129,7 @@ document.querySelectorAll<HTMLButtonElement>("#proc button").forEach((b) =>
     proc = b.dataset.p as "gas" | "pyro";
     document.querySelectorAll("#proc button").forEach((x) => x.classList.toggle("on", x === b));
     $("cond-gas").classList.toggle("hidden", proc !== "gas");
-    $("cond-pyro").classList.toggle("hidden", proc !== "pyro");
+    $("cond-pyro-hint").style.display = proc === "pyro" ? "" : "none";
   }));
 
 const FEAT_AR: Record<string, string> = {
@@ -140,104 +144,106 @@ const arRange = (s: string) => s
   .replace("(data", "(بيانات التدريب")
   .replace(/[A-Za-z][A-Za-z0-9_]*/g, (k) => FEAT_AR[k] ?? k);
 
-function readFeed(): { feed: MeasuredFeedstock; mc: number } {
-  const n = (k: string) => {
-    const v = parseFloat(fin(k).value);
-    if (!Number.isFinite(v)) throw new Error(`أدخل قيمة: ${FUEL.find((f) => f[0] === k)![1]}`);
-    return v;
-  };
-  const feed: MeasuredFeedstock = {
-    id: current?.id ?? "custom", name: current ? feedstockAr(current.name) : "وقود مخصص", group: "", reference: "",
-    ultimateDry: { C: n("C"), H: n("H"), O: n("O"), N: n("N"), S: n("S"), ash: n("ash") },
-    proximateDry: { VM: n("VM"), FC: n("FC") }, moisturePct: n("MC"), hhvMJPerKgDry: n("HHV"),
-  };
-  return { feed, mc: feed.moisturePct! };
-}
+/** air for a setting, normal m³ per kg dry fuel: O2 = ER × stoichiometric O2, air = O2 / 0.20946 (molar O2 in air) */
+const airNm3PerKg = (u: MeasuredFeedstock["ultimateDry"], SR: number) => ((SR * stoichO2PerKg(u) * 1000) / 31.998 / 0.20946) * NORMAL_M3_PER_MOL;
+const settingText = (c: GasifierConditions) =>
+  `حرارة <bdi>${fmt(c.T_K - 273.15, 0)}°C</bdi> · ER <bdi>${fmt(c.SR, 3)}</bdi> · ${c.SBR ? `بخار <bdi>${fmt(c.SBR, 2)}</bdi> كغ/كغ` : "بدون بخار"}`;
 
-function readMass(mc: number): { kg: number; dryKg: number } {
-  const kg = parseFloat($<HTMLInputElement>("mass").value);
-  if (!Number.isFinite(kg) || kg <= 0) throw new Error("أدخل الكمية بالكيلوغرام");
-  return { kg, dryKg: kg * (1 - mc / 100) };
+function renderGas(p: ProductsResult, feed: MeasuredFeedstock, kg: number, dryKg: number, rel: Record<string, string>) {
+  const ext = examStats;
+  const fuelKWh = feed.hhvMJPerKgDry / 3.6; // chemical energy of 1 kg dry fuel (HHV), kWh
+  const capped = p.gasKWhPerKg.high > fuelKWh;
+  const kwh: Range = { low: Math.min(p.gasKWhPerKg.low, fuelKWh), likely: Math.min(p.gasKWhPerKg.likely, fuelKWh), high: Math.min(p.gasKWhPerKg.high, fuelKWh) };
+  return `
+    <div class="res-head"><h2>الغاز المتوقع بهذه الإعدادات</h2><span class="conf">مستوى الثقة: مدى ~80٪</span></div>
+    <p class="hint">غاز جاف بدون N₂. الشريط = المدى (منخفض → مرتفع)، والخط = القيمة المرجّحة.</p>
+    ${GASES.map((g) => {
+      const r = p.volPct[g.k];
+      const s = ext?.[g.out];
+      return `<div class="gas">
+        <div class="gas-top"><b>${g.ar}</b>${chip(rel[g.out] === "better_than_average", "مثبت أفضل من المتوسط", "تقدير تقريبي")}</div>
+        ${bar(r, 70)}
+        <div class="nums"><span>منخفض <b>${fmt(r.low)}</b></span><span>مرجّح <b>${fmt(r.likely)}</b></span><span>مرتفع <b>${fmt(r.high)}</b></span><span class="u">${g.unit}</span></div>
+        ${s ? `<div class="ext">في الامتحان على أجهزة لم يرها: الحقيقة داخل المدى في ${Math.round(s.inside * 100)}٪ من التجارب</div>` : ""}
+      </div>`;
+    }).join("")}
+    <div class="energy">
+      <div><span>كمية الغاز</span><b>${fmt(p.gasNm3PerKg.low, 2)} – <em>${fmt(p.gasNm3PerKg.likely, 2)}</em> – ${fmt(p.gasNm3PerKg.high, 2)}</b><small>Nm³ لكل كغ جاف</small></div>
+      <div><span>طاقة الغاز</span><b>${fmt(kwh.low, 2)} – <em>${fmt(kwh.likely, 2)}</em> – ${fmt(kwh.high, 2)}</b><small>kWh لكل كغ جاف</small></div>
+    </div>
+    <h3 class="total-h">لكميتك: ${fmt(kg, 0)} كغ كما هي = ${fmt(dryKg, 0)} كغ جاف</h3>
+    <div class="energy total">
+      <div><span>الغاز الكلي</span><b>${fmt(p.gasNm3PerKg.low * dryKg, 0)} – <em>${fmt(p.gasNm3PerKg.likely * dryKg, 0)}</em> – ${fmt(p.gasNm3PerKg.high * dryKg, 0)}</b><small>Nm³</small></div>
+      <div><span>الطاقة الكلية في الغاز</span><b>${fmt(kwh.low * dryKg, 0)} – <em>${fmt(kwh.likely * dryKg, 0)}</em> – ${fmt(kwh.high * dryKg, 0)}</b><small>kWh (طاقة كيميائية قبل كفاءة المحرك أو المولّد)</small></div>
+    </div>
+    ${capped ? `<p class="note warn">الحد الأعلى لطاقة الغاز تجاوز طاقة الوقود نفسه (${fmt(fuelKWh, 2)} kWh/kg) فحُدّ بها.</p>` : ""}
+    ${p.reactorNoteAr ? `<p class="note">${p.reactorNoteAr}.</p>` : ""}
+    ${p.noteAr ? `<p class="note">${p.noteAr}.</p>` : ""}
+    ${p.outOfRange.length ? `<div class="note warn"><b>خارج نطاق بيانات التدريب (ثق بالنتيجة أقل):</b><ul>${p.outOfRange.map((s) => `<li>${arRange(s)}</li>`).join("")}</ul></div>` : ""}`;
 }
-function showDry() {
-  const mc = parseFloat(fin("MC").value), kg = parseFloat($<HTMLInputElement>("mass").value);
-  $("mass-dry").textContent = Number.isFinite(mc) && Number.isFinite(kg)
-    ? `= ${fmt(kg * (1 - mc / 100), 0)} كغ جاف بعد طرح الرطوبة (${fmt(mc, 1)}٪)` : "";
-}
-$("mass").addEventListener("input", showDry);
-$("fuel-fields").addEventListener("input", showDry);
-feedSel.addEventListener("change", showDry);
-showDry();
 
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
   $("form-err").textContent = "";
   const box = $("results");
   try {
-    const { feed, mc } = readFeed();
+    const mc = moisture();
+    if (mc == null) throw new Error("هذه المادة رطوبتها غير منشورة: أدخل رطوبة مادتك");
+    if (mc < 0 || mc >= 90) throw new Error("الرطوبة يجب أن تكون بين 0 و 90٪");
+    const feed: MeasuredFeedstock = { ...current, name: feedstockAr(current.name), moisturePct: mc };
     const { kg, dryKg } = readMass(mc);
     const [runP, metaP, runY, metaY] = await ready;
+    box.innerHTML = `<div class="empty">الموديل يجرّب الإعدادات…</div>`;
     if (proc === "gas") {
-      const T_C = parseFloat($<HTMLInputElement>("T").value), SR = parseFloat($<HTMLInputElement>("ER").value), SBR = parseFloat($<HTMLInputElement>("SBR").value) || 0;
-      if (!Number.isFinite(T_C) || !Number.isFinite(SR)) throw new Error("أدخل الحرارة و ER");
-      if (SR <= 0) {
-        box.innerHTML = `<h2>لا نعطي رقمًا هنا</h2><p class="note">التغويز بالبخار فقط (بدون هواء أو أكسجين): اختبرنا 100 تجربة من 17 بحثًا، وعلى أبحاث لم يرها الموديل لم يتوقع H₂ ولا CO₂ ولا CH₄ أفضل من المتوسط.</p>`;
+      const reactor = $<HTMLSelectElement>("reactor").value as GasifierConditions["reactor"];
+      const goal = $<HTMLSelectElement>("goal").value as Goal;
+      const steam = $<HTMLInputElement>("steam").checked;
+      const res = await bestGasifierSettings(runP, metaP, feed, mc, { reactor, steam, goal });
+      if (!res) {
+        box.innerHTML = `<h2>ما لقينا إعدادات مناسبة</h2><p class="note warn">لهذه المادة بهذه الرطوبة، كل الإعدادات تقع خارج نطاق بيانات الموديل، فما نعطي رقمًا بدل ما نخمّن.</p>`;
         return;
       }
-      const reactor = $<HTMLSelectElement>("reactor").value as "fluidized" | "downdraft" | "other";
-      const p = await predictProducts(runP, metaP, feed, { T_K: T_C + 273.15, SR, SBR, reactor }, mc);
-      const rel = metaP.reliability;
-      const ext = examStats;
-      const fuelKWh = feed.hhvMJPerKgDry / 3.6; // chemical energy of 1 kg dry fuel (HHV), kWh
-      const capped = p.gasKWhPerKg.high > fuelKWh;
-      const kwh: Range = { low: Math.min(p.gasKWhPerKg.low, fuelKWh), likely: Math.min(p.gasKWhPerKg.likely, fuelKWh), high: Math.min(p.gasKWhPerKg.high, fuelKWh) };
+      const b = res.best.cond;
+      const air = airNm3PerKg(feed.ultimateDry, b.SR);
+      const goalAr = goal === "energy" ? "أكبر طاقة من الغاز" : "أعلى نسبة هيدروجين";
+      const scoreText = (c: { result: ProductsResult }) =>
+        goal === "energy" ? `<bdi>${fmt(c.result.gasKWhPerKg.likely, 2)} kWh</bdi> لكل كغ جاف` : `هيدروجين <bdi>${fmt(c.result.volPct.H2.likely, 1)}٪</bdi>`;
       box.innerHTML = `
-        <div class="res-head"><h2>تركيب الغاز المتوقع</h2><span class="conf">مستوى الثقة: مدى ~80٪</span></div>
-        <p class="hint">غاز جاف بدون N₂. الشريط = المدى (منخفض → مرتفع)، والخط = القيمة المرجّحة.</p>
-        ${GASES.map((g) => {
-          const r = p.volPct[g.k];
-          const s = ext?.[g.out];
-          return `<div class="gas">
-            <div class="gas-top"><b>${g.ar}</b>${chip(rel[g.out] === "better_than_average", "مثبت أفضل من المتوسط", "تقدير تقريبي")}</div>
-            ${bar(r, 70)}
-            <div class="nums"><span>منخفض <b>${fmt(r.low)}</b></span><span>مرجّح <b>${fmt(r.likely)}</b></span><span>مرتفع <b>${fmt(r.high)}</b></span><span class="u">${g.unit}</span></div>
-            ${s ? `<div class="ext">في الامتحان على أجهزة لم يرها: الحقيقة داخل المدى في ${Math.round(s.inside * 100)}٪ من التجارب</div>` : ""}
-          </div>`;
-        }).join("")}
-        <div class="energy">
-          <div><span>كمية الغاز</span><b>${fmt(p.gasNm3PerKg.low, 2)} – <em>${fmt(p.gasNm3PerKg.likely, 2)}</em> – ${fmt(p.gasNm3PerKg.high, 2)}</b><small>Nm³ لكل كغ جاف</small></div>
-          <div><span>طاقة الغاز</span><b>${fmt(kwh.low, 2)} – <em>${fmt(kwh.likely, 2)}</em> – ${fmt(kwh.high, 2)}</b><small>kWh لكل كغ جاف</small></div>
+        <div class="best">
+          <div class="best-head">أفضل إعدادات لـ «${goalAr}»</div>
+          <div class="best-grid">
+            <div><span>درجة الحرارة</span><b>${fmt(b.T_K - 273.15, 0)}°C</b></div>
+            <div><span>نسبة الهواء ER</span><b>${fmt(b.SR, 3)}</b><small>${fmt(air, 2)} Nm³ هواء لكل كغ جاف · ${fmt(air * dryKg, 0)} Nm³ لكميتك</small></div>
+            <div><span>البخار</span><b>${b.SBR ? fmt(b.SBR, 2) + " كغ/كغ" : "بدون"}</b>${b.SBR ? `<small>${fmt(b.SBR * dryKg, 0)} كغ بخار لكميتك</small>` : ""}</div>
+          </div>
+          <p class="best-note">جرّب الموديل ${res.tried} إعدادًا، منها ${res.valid} داخل نطاق بياناته، واختار هذا. هذا أفضل تخمين للموديل، وليس ضمانًا: ابدأ منه وجرّب حوله على جهازك.</p>
+          ${res.alternatives.length ? `<div class="alts"><b>بدائل:</b>
+            <div>الأفضل: ${settingText(b)} ← ${scoreText(res.best)}</div>
+            ${res.alternatives.map((a) => `<div>${settingText(a.cond)} ← ${scoreText(a)}</div>`).join("")}
+            ${res.alternatives.every((a) => (res.best.score - a.score) / res.best.score < 0.03)
+              ? `<div class="close">الفرق بين هذه الإعدادات أقل من 3٪ حسب الموديل، يعني ما فيه فرق حقيقي بينها: اختر الأسهل تشغيلًا لجهازك.</div>` : ""}
+          </div>` : ""}
+          ${goal === "energy" && !res.yieldInsideData ? `<p class="note warn">لهذه المادة، كمية الغاز خارج نطاق التجارب التي قيست فيها، فترتيب الطاقة تقريبي أكثر.</p>` : ""}
+          ${b.SBR ? `<p class="note">البخار يحتاج طاقة لتوليده، وهي غير محسوبة هنا. وكلما قلّ الهواء قلّت الحرارة التي يولّدها المغوّز بنفسه، فتأكد أن جهازك يحافظ على الحرارة بهذه الإعدادات.</p>` : ""}
         </div>
-        <h3 class="total-h">لكميتك: ${fmt(kg, 0)} كغ كما هي = ${fmt(dryKg, 0)} كغ جاف</h3>
-        <div class="energy total">
-          <div><span>الغاز الكلي</span><b>${fmt(p.gasNm3PerKg.low * dryKg, 0)} – <em>${fmt(p.gasNm3PerKg.likely * dryKg, 0)}</em> – ${fmt(p.gasNm3PerKg.high * dryKg, 0)}</b><small>Nm³</small></div>
-          <div><span>الطاقة الكلية في الغاز</span><b>${fmt(kwh.low * dryKg, 0)} – <em>${fmt(kwh.likely * dryKg, 0)}</em> – ${fmt(kwh.high * dryKg, 0)}</b><small>kWh (طاقة كيميائية قبل كفاءة المحرك أو المولّد)</small></div>
-        </div>
-        ${capped ? `<p class="note warn">طاقة الغاز المتوقعة تجاوزت طاقة الوقود نفسه (${fmt(fuelKWh, 2)} kWh/kg) فحُدّت بها؛ هذه الظروف تحتاج حرارة خارجية.</p>` : ""}
-        ${p.reactorNoteAr ? `<p class="note">${p.reactorNoteAr}.</p>` : ""}
-        ${p.noteAr ? `<p class="note">${p.noteAr}.</p>` : ""}
-        ${p.outOfRange.length ? `<div class="note warn"><b>خارج نطاق بيانات التدريب (ثق بالنتيجة أقل):</b><ul>${p.outOfRange.map((s) => `<li>${arRange(s)}</li>`).join("")}</ul></div>` : `<p class="note ok">كل المدخلات داخل نطاق بيانات التدريب.</p>`}`;
+        ${renderGas(res.best.result, feed, kg, dryKg, metaP.reliability)}`;
     } else {
-      const num = (id: string) => { const v = parseFloat($<HTMLInputElement>(id).value); return Number.isFinite(v) ? v : undefined; };
-      const T_C = num("PT");
-      if (T_C == null) throw new Error("أدخل حرارة الانحلال");
-      // same basis as the app (lib/processor.ts): yields are % of the feed mass as found
-      const p = await predictPyrolysis(runY, metaY, feed, { T_C, heatingRateCPerMin: num("PHR"), residenceTimeMin: num("PRT"), particleSizeMm: num("PPS") }, mc, { low: kg, likely: kg, high: kg });
-      const kgOf = (r: Range) => `${fmt((r.low * kg) / 100, 0)} – <em>${fmt((r.likely * kg) / 100, 0)}</em> – ${fmt((r.high * kg) / 100, 0)}`;
-      const row = (ar: string, r: Range, ok: boolean) => `<div class="gas">
-        <div class="gas-top"><b>${ar}</b>${chip(ok, "مثبت أفضل من المتوسط", "تقدير تقريبي")}</div>${bar(r, 100)}
-        <div class="nums"><span>منخفض <b>${fmt(r.low)}</b></span><span>مرجّح <b>${fmt(r.likely)}</b></span><span>مرتفع <b>${fmt(r.high)}</b></span><span class="u">٪ من وزن الوقود</span></div></div>`;
+      // pyrolysis: try temperatures, unknown rig details left out (the model accepts them as missing)
+      const Ts = [350, 400, 450, 500, 550, 600, 650, 700];
+      const rows = [] as { T: number; p: Awaited<ReturnType<typeof predictPyrolysis>> }[];
+      for (const T of Ts) rows.push({ T, p: await predictPyrolysis(runY, metaY, feed, { T_C: T }, mc) });
+      const bestChar = rows.reduce((a, b) => (b.p.biochar.likely > a.p.biochar.likely ? b : a));
+      const r = (x: Range) => `${fmt(x.low, 0)}–<em>${fmt(x.likely, 0)}</em>–${fmt(x.high, 0)}`;
       box.innerHTML = `
-        <div class="res-head"><h2>نواتج الانحلال الحراري</h2><span class="conf">مستوى الثقة: مدى ~80٪</span></div>
-        ${row("فحم حيوي", p.biochar, true)}${row("زيت حيوي", p.bioOil, false)}
-        <div class="energy"><div><span>غاز (بالفرق)</span><b>${fmt(p.gasByDifference)}</b><small>٪ = 100 − الفحم − الزيت</small></div></div>
-        <h3 class="total-h">لكميتك: ${fmt(kg, 0)} كغ</h3>
-        <div class="energy total">
-          <div><span>فحم حيوي</span><b>${kgOf(p.biochar)}</b><small>كغ</small></div>
-          <div><span>زيت حيوي</span><b>${kgOf(p.bioOil)}</b><small>كغ</small></div>
+        <div class="best">
+          <div class="best-head">أكثر فحم حيوي عند <b>${bestChar.T}°C</b>: ${fmt((bestChar.p.biochar.likely * kg) / 100, 0)} كغ مرجّح لكميتك</div>
+          <p class="best-note">الحرارة الأقل تعطي فحمًا أكثر لكنه أقل تفحّمًا، والأعلى تعطي فحمًا أقل وأكثر كربونًا (جودة الفحم ليست ضمن الموديل). الموديل جرّب ${Ts.length} درجات حرارة. الفحم الحيوي توقعه مثبت أفضل من المتوسط؛ الزيت الحيوي تقريبي لأنه يعتمد على المكثفات في جهازك.</p>
         </div>
-        ${p.notesAr.map((n) => `<p class="note">${n}.</p>`).join("")}
-        ${p.outOfRange.length ? `<div class="note warn"><b>خارج نطاق بيانات التدريب:</b><ul>${p.outOfRange.map((s) => `<li>${arRange(s)}</li>`).join("")}</ul></div>` : ""}`;
+        <table class="pyro-table"><thead><tr><th>الحرارة</th><th>فحم حيوي (٪)</th><th>زيت حيوي (٪)</th><th>فحم لكميتك (كغ)</th></tr></thead><tbody>
+          ${rows.map((x) => `<tr class="${x === bestChar ? "on" : ""}"><td>${x.T}°C</td><td dir="ltr">${r(x.p.biochar)}</td><td dir="ltr">${r(x.p.bioOil)}</td><td>${fmt((x.p.biochar.likely * kg) / 100, 0)}</td></tr>`).join("")}
+        </tbody></table>
+        <p class="hint">منخفض–<b>مرجّح</b>–مرتفع، مستوى الثقة: مدى ~80٪. ٪ من وزن المادة كما هي.</p>
+        ${rows[0].p.notesAr.map((n) => `<p class="note">${n}.</p>`).join("")}`;
     }
   } catch (err) {
     $("form-err").textContent = err instanceof Error ? err.message : String(err);

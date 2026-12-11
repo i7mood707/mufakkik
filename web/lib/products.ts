@@ -56,6 +56,10 @@ export interface ProductsResult {
   gasKWhPerKg: Range;
   /** inputs outside the training data, e.g. "T_K 1300 (data 973–1173)" */
   outOfRange: string[];
+  /** model inputs outside the training data (feature names), for filtering searches */
+  outOfRangeKeys: string[];
+  /** true when the gas-yield output is outside the runs where gas yield was measured */
+  gasYieldOutOfRange: boolean;
   /** outputs that were NOT shown to beat a plain average in testing (show them as rough) */
   notProven: string[];
   /** Arabic note for the UI, empty if all outputs are proven */
@@ -103,24 +107,38 @@ export function featureRow(f: MeasuredFeedstock, c: GasifierConditions, moisture
 export async function predictProducts(
   run: RunModel, meta: ProductsMeta, feed: MeasuredFeedstock, cond: GasifierConditions, moisturePct: number,
 ): Promise<ProductsResult> {
+  return (await predictProductsBatch(run, meta, feed, [cond], moisturePct))[0];
+}
+
+/** Same as predictProducts for many conditions at once (one model call), e.g. to search for the best settings. */
+export async function predictProductsBatch(
+  run: RunModel, meta: ProductsMeta, feed: MeasuredFeedstock, conds: GasifierConditions[], moisturePct: number,
+): Promise<ProductsResult[]> {
   const order = meta.input.order;
-  const row = featureRow(feed, cond, moisturePct, order);
-  const outOfRange = order.flatMap((k, i) => {
+  const rows = conds.map((c) => featureRow(feed, c, moisturePct, order));
+  const out = await run(meta.input.name, Float32Array.from(rows.flat()), rows.length, order.length);
+  return rows.map((row, i) => resultFor(meta, order, row, conds[i], (k) => [out[k][3 * i], out[k][3 * i + 1], out[k][3 * i + 2]]));
+}
+
+function resultFor(meta: ProductsMeta, order: string[], row: number[], cond: GasifierConditions, raw: (k: string) => number[]): ProductsResult {
+  const outOfRangeKeys = order.filter((k, i) => {
     const [lo, hi] = meta.valid_ranges[k];
-    return row[i] < lo || row[i] > hi ? [`${k} ${+row[i].toFixed(3)} (data ${lo}–${hi})`] : [];
+    return row[i] < lo || row[i] > hi;
+  });
+  const outOfRange = outOfRangeKeys.map((k) => {
+    const i = order.indexOf(k), [lo, hi] = meta.valid_ranges[k];
+    return `${k} ${+row[i].toFixed(3)} (data ${lo}–${hi})`;
   });
   // gas yield is known for fewer runs (Gil O2-steam + Milcak air/air-steam/O2-steam), so it has its own ranges
   const yr = meta.valid_ranges_gas_yield;
-  if (yr) {
-    const out = order.filter((k, i) => yr[k] && (row[i] < yr[k][0] || row[i] > yr[k][1]));
-    if (out.length) outOfRange.push(`gas yield: ${out.join(", ")} outside the runs where gas yield was measured`);
-  }
-  const out = await run(meta.input.name, Float32Array.from(row), 1, order.length);
+  const yOut = yr ? order.filter((k, i) => yr[k] && (row[i] < yr[k][0] || row[i] > yr[k][1])) : [];
+  if (yOut.length) outOfRange.push(`gas yield: ${yOut.join(", ")} outside the runs where gas yield was measured`);
   const shift = meta.reactor_offset?.[cond.reactor ?? "fluidized"] ?? {};
   const r = (k: string): Range => {
+    const [lo, mid, hi] = raw(k);
     const m = meta.extra_margin_new_rig?.[k] ?? 0, d = shift[k] ?? 0;
-    if (!m && !d) return { low: out[k][0], likely: out[k][1], high: out[k][2] };
-    return { low: Math.max(0, out[k][0] - m + d), likely: Math.max(0, out[k][1] + d), high: out[k][2] + m + d };
+    if (!m && !d) return { low: lo, likely: mid, high: hi };
+    return { low: Math.max(0, lo - m + d), likely: Math.max(0, mid + d), high: hi + m + d };
   };
   const volPct = { H2: r("H2_vol_pct"), CO: r("CO_vol_pct"), CO2: r("CO2_vol_pct"), CH4: r("CH4_vol_pct") };
   // In the data H2 + CO + CO2 + CH4 = 100 (N2-free dry gas). The four outputs are separate
@@ -144,6 +162,8 @@ export async function predictProducts(
     gasNm3PerKg: gas,
     gasKWhPerKg: { low: kWh(gas.low), likely: kWh(gas.likely), high: kWh(gas.high) },
     outOfRange,
+    outOfRangeKeys,
+    gasYieldOutOfRange: yOut.length > 0,
     notProven,
     noteAr: notProven.length
       ? `تقدير تقريبي: ${notProven.join("، ")} لم يثبت في الاختبار أنها أدق من المتوسط، اعتمد على المدى لا الرقم الوسطي` +

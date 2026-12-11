@@ -117,3 +117,29 @@ footer { max-width: 1240px; margin: 10px auto 30px; padding: 0 22px; font-size: 
 .sample.on b { color: var(--brand); }
 .fields .span2 { grid-column: 1 / -1; }
 .run-head .rtype { background: var(--brand-2); color: var(--brand); border-radius: 99px; padding: 1px 8px; font-size: 11.5px; }
+.sum.good { color: var(--good); }
+.sum.bad { color: #7a1f16; background: #fdecea; border: 1px solid #f3c2bc; border-radius: 8px; padding: 8px 12px; line-height: 1.8; }
+.sum.bad ul { margin: 4px 0; padding-inline-start: 18px; }
+.run:disabled { background: #9aa8a1; cursor: not-allowed; filter: none; }
+.check { flex-direction: row !important; align-items: center; gap: 8px !important; color: var(--ink) !important; font-size: 13.5px !important; }
+details.analysis { margin: 10px 0 4px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+details.analysis summary { cursor: pointer; font-size: 13px; color: var(--brand); font-weight: 600; }
+details.analysis input[readonly] { background: #f6f8f7; color: var(--muted); }
+.sample-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.sample-row .sample { flex-direction: row; font-size: 13px; padding: 6px 14px; }
+.best { background: linear-gradient(135deg, #0f6b4f, #138a66); color: #fff; border-radius: 14px; padding: 16px 18px; margin-bottom: 16px; }
+.best-head { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+.best-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.best-grid > div { background: rgba(255,255,255,.12); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.best-grid span { font-size: 12px; opacity: .85; }
+.best-grid b { font-size: 22px; }
+.best-grid small { font-size: 11.5px; opacity: .85; }
+.best-note { font-size: 12.5px; opacity: .9; line-height: 1.7; margin: 10px 0 0; }
+.alts { font-size: 12.5px; margin-top: 8px; background: rgba(0,0,0,.12); border-radius: 8px; padding: 6px 10px; line-height: 1.8; }
+.best .note { color: var(--ink); }
+.pyro-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.pyro-table th, .pyro-table td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: center; }
+.pyro-table th { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+.pyro-table tr.on td { background: var(--brand-2); font-weight: 700; }
+.pyro-table em { font-style: normal; color: var(--brand); font-weight: 700; }
+.alts .close { margin-top: 4px; font-weight: 600; }
