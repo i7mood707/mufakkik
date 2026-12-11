@@ -10,6 +10,7 @@ import { bestGasifierSettings, type Goal } from "../lib/optimize";
 import { stoichO2PerKg, NORMAL_M3_PER_MOL } from "../lib/equilibrium";
 import { predictPyrolysis, type PyrolysisMeta } from "../lib/pyrolysis";
 import { feedstockAr } from "../lib/feedstock-ar";
+import type { GasSnapshot, Viewer } from "./viewer3d";
 
 // the .wasm binary is resolved by Vite from the onnxruntime-web bundle (dev and build), so it is served locally
 ort.env.wasm.numThreads = 1; // no SharedArrayBuffer needed, works on any static host
@@ -124,6 +125,7 @@ feedSel.value = "wheat straw";
 chooseMaterial("wheat straw");
 
 let proc: "gas" | "pyro" = "gas";
+let lastSnap: GasSnapshot | null = null;
 document.querySelectorAll<HTMLButtonElement>("#proc button").forEach((b) =>
   b.addEventListener("click", () => {
     proc = b.dataset.p as "gas" | "pyro";
@@ -227,6 +229,18 @@ $("form").addEventListener("submit", async (e) => {
           ${b.SBR ? `<p class="note">البخار يحتاج طاقة لتوليده، وهي غير محسوبة هنا. وكلما قلّ الهواء قلّت الحرارة التي يولّدها المغوّز بنفسه، فتأكد أن جهازك يحافظ على الحرارة بهذه الإعدادات.</p>` : ""}
         </div>
         ${renderGas(res.best.result, feed, kg, dryKg, metaP.reliability)}`;
+      const pr = res.best.result, cap = feed.hhvMJPerKgDry / 3.6;
+      const kpk = { low: Math.min(pr.gasKWhPerKg.low, cap), likely: Math.min(pr.gasKWhPerKg.likely, cap), high: Math.min(pr.gasKWhPerKg.high, cap) };
+      lastSnap = {
+        feedAr: feed.name, goalAr, reactorAr: $<HTMLSelectElement>("reactor").selectedOptions[0].text,
+        T_C: b.T_K - 273.15, ER: b.SR, SBR: b.SBR,
+        vol: { H2: pr.volPct.H2.likely, CO: pr.volPct.CO.likely, CO2: pr.volPct.CO2.likely, CH4: pr.volPct.CH4.likely },
+        kwhPerKg: kpk,
+        kwhTotal: { low: kpk.low * dryKg, likely: kpk.likely * dryKg, high: kpk.high * dryKg },
+        nm3Total: { low: pr.gasNm3PerKg.low * dryKg, likely: pr.gasNm3PerKg.likely * dryKg, high: pr.gasNm3PerKg.high * dryKg },
+        kg, dryKg,
+      };
+      viewer?.setData(lastSnap);
     } else {
       // pyrolysis: try temperatures, unknown rig details left out (the model accepts them as missing)
       const Ts = [350, 400, 450, 500, 550, 600, 650, 700];
@@ -340,4 +354,25 @@ document.querySelectorAll<HTMLButtonElement>(".tab").forEach((b) =>
     document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === b));
     $("tab-try").classList.toggle("hidden", b.dataset.tab !== "try");
     $("tab-exam").classList.toggle("hidden", b.dataset.tab !== "exam");
+    $("tab-d3").classList.toggle("hidden", b.dataset.tab !== "d3");
+    if (b.dataset.tab === "d3") open3d();
   }));
+
+/* ---------------- 3D tab ---------------- */
+let viewer: Viewer | undefined;
+let viewerLoading: Promise<void> | undefined;
+function open3d() {
+  viewerLoading ??= (async () => {
+    const { mountViewer } = await import("./viewer3d");
+    viewer = await mountViewer($("viewer"), { caption: $("v-caption"), steps: $("v-steps"), legend: $("v-legend"), labels: $("v-labels") });
+    $("v-loading").remove();
+    if (lastSnap) viewer.setData(lastSnap);
+    else if (proc === "gas") ($("form") as HTMLFormElement).requestSubmit(); // first visit: run the model with the current choices
+  })().catch((e) => { $("v-loading").textContent = `تعذّر تحميل العرض ثلاثي الأبعاد: ${e.message ?? e}`; });
+  viewer?.resize();
+}
+$("v-play").addEventListener("click", () => {
+  const on = viewer?.toggleTour();
+  $("v-play").textContent = on ? "⏸ إيقاف الجولة" : "▶ جولة تلقائية";
+});
+$("viewer").addEventListener("tourstop", () => ($("v-play").textContent = "▶ جولة تلقائية"));

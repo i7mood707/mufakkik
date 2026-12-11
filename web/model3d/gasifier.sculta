@@ -1,0 +1,106 @@
+# Mufakkik — small biomass gasifier power unit, shaped after the photos of a small commercial unit
+# (Kexin "JXQ-10D" listing on Alibaba): tall gasifier, cooling/washing box with a suction fan, filter box with a
+# gas pump, small fine-filter column, then a gas engine-generator.
+# Built with Sculta (https://github.com/wrong-nebula/sculta). Z-up, metres.
+# Dimensions are approximate (read off photos) and the role of each box is our reading of the photos:
+# this is NOT a manufacturer drawing.
+#
+# Rebuild:  node <sculta>/bin/sculta.mjs eval --strict --scene --out web/public/models/gasifier.glb \
+#             --render web/model3d/preview.png --view iso web/model3d/gasifier.sculta
+
+# ---------- 1. gasifier (front-left quarter cut away to show the zones) ----------
+_cut = box(1.0, 1.0, 2.2, at=(-0.5, -0.5, 0), z0=0.09)
+reactor = pipe(0.38, 0.35, 1.86) | align_z0(0.09) | cut(_cut)
+  | mat("galvanized", color=(0.74, 0.76, 0.78), metallic=0.65, roughness=0.42)
+reactor_base = pipe(0.44, 0.3, 0.06) | align_z0(0.03)
+  | mat("galvanized_dark", color=(0.6, 0.62, 0.64), metallic=0.65, roughness=0.45)
+reactor_seam = torus(0.385, 0.012, segs=48, rings=8) | move(0, 0, 1.02) | cut(_cut)
+  | mat("galvanized_dark", color=(0.6, 0.62, 0.64), metallic=0.65, roughness=0.45)
+reactor_lid = pipe(0.37, 0.25, 0.06) | align_z0(1.95) | cut(_cut)
+  | mat("galvanized_dark", color=(0.6, 0.62, 0.64), metallic=0.65, roughness=0.45)
+zone_drying = cyl(0.345, 0.45, segs=48, z0=1.45) | cut(_cut)
+  | mat("drying", color=(0.82, 0.68, 0.42), roughness=0.9)
+zone_pyrolysis = cyl(0.345, 0.4, segs=48, z0=1.05) | cut(_cut)
+  | mat("pyrolysis", color=(0.42, 0.27, 0.14), roughness=0.85)
+zone_oxidation = cone(0.22, 0.345, 0.3, segs=48, z0=0.75) | cut(_cut)
+  | mat("oxidation", color=(1.0, 0.45, 0.08), emissive=(1.0, 0.42, 0.05), roughness=0.6)
+zone_reduction = cone(0.33, 0.22, 0.35, segs=48, z0=0.4) | cut(_cut)
+  | mat("reduction", color=(0.16, 0.12, 0.1), emissive=(0.55, 0.12, 0.02), roughness=0.8)
+grate = cyl(0.345, 0.03, segs=48, z0=0.35) | cut(cyl(0.03, 0.2, segs=10, z0=0.3), at=[(0.17 * cos(2 * pi * i / 8), 0.17 * sin(2 * pi * i / 8), 0) for i in range(8)]) | cut(_cut)
+  | mat("grate", color=(0.3, 0.3, 0.32), metallic=0.8, roughness=0.4)
+# ash / char outlet (bottom left) and air inlet (left, at the throat)
+ash_port = cyl(0.07, 0.22, axis=x, at=(-0.46, 0, 0.24)) | add(cyl(0.11, 0.03, axis=x, at=(-0.57, 0, 0.24)))
+  | mat("galvanized_dark", color=(0.6, 0.62, 0.64), metallic=0.65, roughness=0.45)
+air_inlet = cyl(0.045, 0.3, axis=x, at=(-0.5, 0.12, 0.9)) | add(cyl(0.07, 0.04, axis=x, at=(-0.64, 0.12, 0.9)))
+  | mat("air", color=(0.25, 0.55, 0.9), metallic=0.5, roughness=0.4)
+# side box at the gas exit, with round inspection hatch
+side_box = box(0.44, 0.5, 0.6, at=(0.58, 0, 0), z0=0.2)
+  | mat("galvanized", color=(0.74, 0.76, 0.78), metallic=0.65, roughness=0.42)
+side_hatch = cyl(0.11, 0.04, axis=y, at=(0.6, -0.26, 0.4)) | add(box(0.2, 0.03, 0.03, at=(0.6, -0.29, 0.4)))
+  | mat("galvanized_dark", color=(0.6, 0.62, 0.64), metallic=0.65, roughness=0.45)
+
+# ---------- 2. cooling / washing box with suction fan ----------
+pipe_ab = cyl(0.055, 0.5, axis=x, at=(1.05, 0, 0.62)) | add(cyl(0.1, 0.03, axis=x, at=[(0.83, 0, 0.62), (1.27, 0, 0.62)]))
+  | mat("galvanized_dark", color=(0.6, 0.62, 0.64), metallic=0.65, roughness=0.45)
+washer = box(1.0, 0.75, 1.0, at=(1.8, 0, 0), z0=0.14)
+  | mat("galvanized", color=(0.74, 0.76, 0.78), metallic=0.65, roughness=0.42)
+washer_grille = box(1.0, 0.75, 0.13, at=(1.8, 0, 0), z0=1.14) | cut(box(0.025, 0.2, 0.07, z0=1.17), at=[(1.35 + 0.045 * i, -0.4, 0) for i in range(21)])
+  | mat("grille", color=(0.5, 0.52, 0.54), metallic=0.6, roughness=0.5)
+washer_feet = box(1.0, 0.75, 0.08, at=(1.8, 0, 0), z0=0.06)
+  | mat("frame", color=(0.4, 0.42, 0.44), metallic=0.6, roughness=0.5)
+washer_trough = box(1.0, 0.2, 0.22, at=(1.8, -0.47, 0), z0=0.5)
+  | mat("galvanized", color=(0.74, 0.76, 0.78), metallic=0.65, roughness=0.42)
+fan = cyl(0.16, 0.13, axis=y, segs=40, at=(1.95, -0.45, 0.93)) | add(box(0.12, 0.13, 0.18, at=(2.06, -0.45, 1.02)))
+  | mat("fan", color=(0.1, 0.55, 0.35), metallic=0.3, roughness=0.4)
+fan_motor = cyl(0.075, 0.28, axis=x, segs=24, at=(1.7, -0.47, 0.93))
+  | mat("motor", color=(0.08, 0.08, 0.09), metallic=0.4, roughness=0.5)
+washer_drains = cyl(0.02, 0.08, axis=y, at=[(1.45, -0.41, 0.18), (2.15, -0.41, 0.18)])
+  | mat("brass", color=(0.8, 0.62, 0.25), metallic=0.85, roughness=0.3)
+
+# ---------- 3. filter box with gas pump ----------
+pipe_bc = cyl(0.055, 0.2, axis=x, at=(2.4, 0, 0.6)) | add(cyl(0.1, 0.03, axis=x, at=[(2.31, 0, 0.6), (2.49, 0, 0.6)]))
+  | mat("galvanized_dark", color=(0.6, 0.62, 0.64), metallic=0.65, roughness=0.45)
+filter_box = box(0.95, 0.75, 1.3, at=(2.98, 0, 0), z0=0.1)
+  | mat("galvanized", color=(0.74, 0.76, 0.78), metallic=0.65, roughness=0.42)
+pump_disk = cyl(0.2, 0.06, axis=y, segs=48, at=(3.15, -0.4, 0.85))
+  | mat("galvanized_dark", color=(0.82, 0.84, 0.86), metallic=0.7, roughness=0.35)
+pump_motor = cyl(0.075, 0.22, axis=y, segs=24, at=(3.17, -0.52, 0.85))
+  | mat("motor", color=(0.08, 0.08, 0.09), metallic=0.4, roughness=0.5)
+filter_tray = box(0.42, 0.16, 0.18, at=(3.0, -0.45, 0), z0=0.14)
+  | mat("galvanized", color=(0.74, 0.76, 0.78), metallic=0.65, roughness=0.42)
+filter_hatch = box(0.18, 0.03, 0.24, at=(3.3, -0.39, 1.15))
+  | mat("galvanized_dark", color=(0.6, 0.62, 0.64), metallic=0.65, roughness=0.45)
+pipe_cd = tube([(3.45, 0, 1.25), (3.55, 0, 1.25), (3.55, 0, 0.4), (3.66, 0, 0.4)], r=0.035)
+  | mat("galvanized_dark", color=(0.6, 0.62, 0.64), metallic=0.65, roughness=0.45)
+
+# ---------- 4. fine-filter column ----------
+fine_filter = cyl(0.21, 1.0, segs=40, at=(3.88, 0, 0), z0=0.08)
+  | mat("galvanized", color=(0.74, 0.76, 0.78), metallic=0.65, roughness=0.42)
+fine_base = pipe(0.27, 0.15, 0.05, at=(3.88, 0, 0)) | align_z0(0.03)
+  | mat("galvanized_dark", color=(0.6, 0.62, 0.64), metallic=0.65, roughness=0.45)
+fine_boxes = box(0.26, 0.12, 0.16, at=[(3.8, -0.22, 0.95), (3.8, -0.22, 0.74), (3.8, -0.22, 0.53)])
+  | mat("galvanized_dark", color=(0.66, 0.68, 0.7), metallic=0.65, roughness=0.45)
+
+# ---------- 5. gas engine-generator ----------
+hose = tube([(3.88, 0, 1.06), (3.88, 0, 1.28), (4.3, 0, 1.28), (4.48, 0, 0.8)], r=0.04)
+  | mat("hose", color=(0.18, 0.2, 0.22), roughness=0.75)
+genset_frame = box(1.2, 0.8, 0.1, at=(5.05, 0, 0), z0=0.0)
+  | mat("frame_dark", color=(0.12, 0.12, 0.13), metallic=0.5, roughness=0.6)
+genset = box(1.15, 0.76, 0.85, at=(5.05, 0, 0), z0=0.1) | bevel(vertical, 0.04)
+  | mat("genset", color=(0.93, 0.42, 0.04), metallic=0.3, roughness=0.45)
+genset_grille = box(0.03, 0.55, 0.5, at=(5.63, 0, 0.5)) | cut(box(0.1, 0.5, 0.025), at=[(5.63, 0, 0.3 + 0.05 * i) for i in range(9)])
+  | mat("grille_dark", color=(0.15, 0.15, 0.16), metallic=0.5, roughness=0.5)
+panel = box(0.36, 0.03, 0.28, at=(4.75, -0.39, 0.62))
+  | mat("panel", color=(0.1, 0.1, 0.11), roughness=0.5)
+exhaust = cyl(0.04, 0.32, segs=16, at=(5.4, 0.18, 0), z0=0.94)
+  | mat("motor", color=(0.08, 0.08, 0.09), metallic=0.4, roughness=0.5)
+
+# ---------- electricity out ----------
+cable = tube([(5.6, 0.25, 0.3), (6.1, 0.25, 0.3), (6.1, 0.25, 0.05)], r=0.025)
+  | mat("cable", color=(0.08, 0.08, 0.08), roughness=0.7)
+load_box = box(0.3, 0.22, 0.42, at=(6.25, 0.25, 0), z0=0.02)
+  | mat("panel_light", color=(0.85, 0.87, 0.9), metallic=0.2, roughness=0.5)
+lamp_post = cyl(0.025, 0.7, at=(6.25, 0.25, 0), z0=0.43)
+  | mat("frame", color=(0.4, 0.42, 0.44), metallic=0.6, roughness=0.5)
+lamp = sphere(0.1, segs=24, at=(6.25, 0.25, 1.2))
+  | mat("lamp", color=(1.0, 0.9, 0.6), emissive=(1.0, 0.85, 0.45), roughness=0.3)

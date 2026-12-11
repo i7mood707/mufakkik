@@ -14,6 +14,7 @@
       </div>
       <nav class="tabs" role="tablist">
         <button class="tab active" data-tab="try" role="tab">جرّب بنفسك</button>
+        <button class="tab" data-tab="d3" role="tab">الجهاز ثلاثي الأبعاد</button>
         <button class="tab" data-tab="exam" role="tab">امتحان على أجهزة لم يرها</button>
       </nav>
     </header>
@@ -75,6 +76,25 @@
             <div class="empty">اختر المادة ونوع جهازك ثم اضغط «حلّل واقترح أفضل إعدادات»</div>
           </div>
         </div>
+      </section>
+
+      <!-- 3D -->
+      <section id="tab-d3" class="panel hidden">
+        <div class="viewer" id="viewer">
+          <div class="v-labels" id="v-labels"></div>
+          <div class="v-caption" id="v-caption"></div>
+          <div class="v-legend" id="v-legend"></div>
+          <div class="v-bar">
+            <button type="button" class="v-play" id="v-play">▶ جولة تلقائية</button>
+            <div class="v-steps" id="v-steps"></div>
+          </div>
+          <div class="v-loading" id="v-loading">جاري تحميل الجهاز…</div>
+        </div>
+        <p class="hint v-note">
+          شكل الجهاز مأخوذ من صور جهاز تغويز حقيقي في المختبر، ومصمَّم في Blender. الأبعاد تقريبية من الصور،
+          ووظيفة كل صندوق حسب قراءتنا للصور، وليست رسمًا من المصنع.
+          الأرقام وألوان الغاز تأتي من آخر تشغيل للموديل في «جرّب بنفسك». اسحب للتدوير، وعجلة الماوس للتقريب.
+        </p>
       </section>
 
       <!-- EXAM -->
