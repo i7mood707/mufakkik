@@ -11,6 +11,7 @@ import { stoichO2PerKg, NORMAL_M3_PER_MOL } from "../lib/equilibrium";
 import { predictPyrolysis, type PyrolysisMeta } from "../lib/pyrolysis";
 import { feedstockAr } from "../lib/feedstock-ar";
 import type { GasSnapshot, Viewer } from "./viewer3d";
+import { enhanceSelect } from "./picker";
 
 // the .wasm binary is resolved by Vite from the onnxruntime-web bundle (dev and build), so it is served locally
 ort.env.wasm.numThreads = 1; // no SharedArrayBuffer needed, works on any static host
@@ -73,6 +74,19 @@ for (const m of MEASURED) groups.set(m.name, [...(groups.get(m.name) ?? []), m])
 const names = [...groups.keys()].sort((a, b) => feedstockAr(a).localeCompare(feedstockAr(b), "ar"));
 feedSel.innerHTML = names.map((n) => `<option value="${n}">${feedstockAr(n)} — ${n}</option>`).join("");
 let current: MeasuredFeedstock = MEASURED[0];
+enhanceSelect(feedSel, {
+  search: true,
+  groups: [
+    { label: "النخيل", test: /palm|empty fruit bunch/ },
+    { label: "الخشب والنشارة", test: /wood|sawdust|torrefied/ },
+    { label: "اللحاء", test: /bark/ },
+    { label: "مخلفات الفاكهة", test: /peel|pineapple/ },
+    { label: "القشور والنوى", test: /shell|husk|hull|pit|seed|kernel/ },
+    { label: "مخلفات المحاصيل", test: /straw|stalk|stover|bagasse|grass|bamboo|vine|reed/ },
+  ],
+});
+enhanceSelect($<HTMLSelectElement>("reactor"));
+enhanceSelect($<HTMLSelectElement>("goal"));
 
 function showSamples(name: string) {
   const list = groups.get(name) ?? [];
@@ -184,25 +198,89 @@ function renderGas(p: ProductsResult, feed: MeasuredFeedstock, kg: number, dryKg
     ${p.outOfRange.length ? `<div class="note warn"><b>خارج نطاق بيانات التدريب (ثق بالنتيجة أقل):</b><ul>${p.outOfRange.map((s) => `<li>${arRange(s)}</li>`).join("")}</ul></div>` : ""}`;
 }
 
+/* ---------------- progress ring ----------------
+ * Shown in the results panel while the model runs. It creeps toward 90 % on its own, finishes to 100 % once the work is
+ * done, and never ends sooner than MIN_MS so the steps can be read. */
+const MIN_MS = 1500;
+const RING_C = 2 * Math.PI * 52;
+const toArDigits = (n: number) => n.toLocaleString("ar-SA", { useGrouping: false });
+function progressRing(box: HTMLElement, steps: string[]) {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  box.classList.remove("res-in");
+  box.innerHTML = `<div class="prog" role="status" aria-live="polite">
+    <div class="prog-ring">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="prog-track" cx="60" cy="60" r="52" />
+        <circle class="prog-bar" cx="60" cy="60" r="52" stroke-dasharray="${RING_C}" stroke-dashoffset="${RING_C}" />
+      </svg>
+      <div class="prog-pct"><b>٠</b><span>٪</span></div>
+    </div>
+    <ol class="prog-steps">${steps.map((s) => `<li><i></i>${s}</li>`).join("")}</ol>
+  </div>`;
+  const bar = box.querySelector<SVGCircleElement>(".prog-bar")!;
+  const pct = box.querySelector(".prog-pct b")!;
+  const items = [...box.querySelectorAll(".prog-steps li")];
+  const t0 = performance.now();
+  let value = 0, finished = false, raf = 0;
+  let resolve!: () => void;
+  const ended = new Promise<void>((r) => (resolve = r));
+  const draw = () => {
+    bar.setAttribute("stroke-dashoffset", String(RING_C * (1 - value / 100)));
+    pct.textContent = toArDigits(Math.round(value));
+    const at = Math.min(items.length - 1, Math.floor((value / 100) * items.length));
+    items.forEach((li, i) => (li.className = i < at || value >= 100 ? "done" : i === at ? "on" : ""));
+  };
+  const tick = (now: number) => {
+    const t = now - t0;
+    const target = finished && t >= MIN_MS ? 100 : 90 * (1 - Math.exp(-t / 650));
+    value += (target - value) * (reduce ? 1 : 0.12);
+    if (target === 100 && value > 99.6) value = 100;
+    draw();
+    if (value >= 100) { setTimeout(resolve, reduce ? 0 : 280); return; }
+    raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+  return {
+    /** resolves once the ring has reached 100 % */
+    finish: () => { finished = true; return ended; },
+    cancel: () => cancelAnimationFrame(raf),
+  };
+}
+/** put the finished results in the panel with a soft fade */
+function reveal(box: HTMLElement, html: string) {
+  box.innerHTML = html;
+  box.classList.remove("res-in");
+  void box.offsetWidth;
+  box.classList.add("res-in");
+}
+
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
   $("form-err").textContent = "";
   const box = $("results");
+  const btn = $<HTMLButtonElement>("run");
+  if (btn.disabled) return;
+  let ring: ReturnType<typeof progressRing> | undefined;
   try {
     const mc = moisture();
     if (mc == null) throw new Error("هذه المادة رطوبتها غير منشورة: أدخل رطوبة مادتك");
     if (mc < 0 || mc >= 90) throw new Error("الرطوبة يجب أن تكون بين 0 و 90٪");
     const feed: MeasuredFeedstock = { ...current, name: feedstockAr(current.name), moisturePct: mc };
     const { kg, dryKg } = readMass(mc);
+    btn.disabled = true;
+    ring = progressRing(box, proc === "gas"
+      ? ["قراءة تحليل الوقود", "التوازن الكيميائي وموازنة العناصر", "تجربة مئات إعدادات التشغيل", "حساب نطاقات الثقة"]
+      : ["قراءة تحليل الوقود", "تجربة درجات الحرارة", "مقارنة الفحم والزيت الحيوي", "حساب نطاقات الثقة"]);
     const [runP, metaP, runY, metaY] = await ready;
-    box.innerHTML = `<div class="empty">الموديل يجرّب الإعدادات…</div>`;
+    let out = "";
     if (proc === "gas") {
       const reactor = $<HTMLSelectElement>("reactor").value as GasifierConditions["reactor"];
       const goal = $<HTMLSelectElement>("goal").value as Goal;
       const steam = $<HTMLInputElement>("steam").checked;
       const res = await bestGasifierSettings(runP, metaP, feed, mc, { reactor, steam, goal });
       if (!res) {
-        box.innerHTML = `<h2>ما لقينا إعدادات مناسبة</h2><p class="note warn">لهذه المادة بهذه الرطوبة، كل الإعدادات تقع خارج نطاق بيانات الموديل، فما نعطي رقمًا بدل ما نخمّن.</p>`;
+        await ring.finish();
+        reveal(box, `<h2>ما لقينا إعدادات مناسبة</h2><p class="note warn">لهذه المادة بهذه الرطوبة، كل الإعدادات تقع خارج نطاق بيانات الموديل، فما نعطي رقمًا بدل ما نخمّن.</p>`);
         return;
       }
       const b = res.best.cond;
@@ -210,7 +288,7 @@ $("form").addEventListener("submit", async (e) => {
       const goalAr = goal === "energy" ? "أكبر طاقة من الغاز" : "أعلى نسبة هيدروجين";
       const scoreText = (c: { result: ProductsResult }) =>
         goal === "energy" ? `<bdi>${fmt(c.result.gasKWhPerKg.likely, 2)} kWh</bdi> لكل كغ جاف` : `هيدروجين <bdi>${fmt(c.result.volPct.H2.likely, 1)}٪</bdi>`;
-      box.innerHTML = `
+      out = `
         <div class="best">
           <div class="best-head">أفضل إعدادات لـ «${goalAr}»</div>
           <div class="best-grid">
@@ -248,7 +326,7 @@ $("form").addEventListener("submit", async (e) => {
       for (const T of Ts) rows.push({ T, p: await predictPyrolysis(runY, metaY, feed, { T_C: T }, mc) });
       const bestChar = rows.reduce((a, b) => (b.p.biochar.likely > a.p.biochar.likely ? b : a));
       const r = (x: Range) => `${fmt(x.low, 0)}–<em>${fmt(x.likely, 0)}</em>–${fmt(x.high, 0)}`;
-      box.innerHTML = `
+      out = `
         <div class="best">
           <div class="best-head">أكثر فحم حيوي عند <b>${bestChar.T}°C</b>: ${fmt((bestChar.p.biochar.likely * kg) / 100, 0)} كغ مرجّح لكميتك</div>
           <p class="best-note">الحرارة الأقل تعطي فحمًا أكثر لكنه أقل تفحّمًا، والأعلى تعطي فحمًا أقل وأكثر كربونًا (جودة الفحم ليست ضمن الموديل). الموديل جرّب ${Ts.length} درجات حرارة. الفحم الحيوي توقعه مثبت أفضل من المتوسط؛ الزيت الحيوي تقريبي لأنه يعتمد على المكثفات في جهازك.</p>
@@ -259,8 +337,14 @@ $("form").addEventListener("submit", async (e) => {
         <p class="hint">منخفض–<b>مرجّح</b>–مرتفع، مستوى الثقة: مدى ~80٪. ٪ من وزن المادة كما هي.</p>
         ${rows[0].p.notesAr.map((n) => `<p class="note">${n}.</p>`).join("")}`;
     }
+    await ring.finish();
+    reveal(box, out);
   } catch (err) {
+    ring?.cancel();
+    if (ring) box.innerHTML = `<div class="empty">اختر المادة ونوع جهازك ثم اضغط «حلّل واقترح أفضل إعدادات»</div>`;
     $("form-err").textContent = err instanceof Error ? err.message : String(err);
+  } finally {
+    btn.disabled = false;
   }
 });
 
