@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#4688BD"/><path d="M18 40c0-9 6-16 14-20 8 4 14 11 14 20a14 14 0 0 1-28 0z" fill="none" stroke="#F0EFE0" stroke-width="4" stroke-linejoin="round"/><path d="M32 30v14m-6-6 6 6 6-6" fill="none" stroke="#F0EFE0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 4 54 54" fill="none" stroke-linecap="round">
+  <!-- a molecule (hexagon) being taken apart: one bond lifts away, the core stays -->
+  <g stroke="#4688BD" stroke-width="5.2">
+    <path d="M50.19 24.7V39.3" />
+    <path d="M47.42 44.1 34.77 51.4" />
+    <path d="M29.23 51.4 16.58 44.1" />
+    <path d="M13.81 39.3V24.7" />
+    <path d="M16.58 19.9 29.23 12.6" />
+  </g>
+  <path d="M34.77 12.6 47.42 19.9" stroke="#17283a" stroke-width="5.2" transform="translate(3.2 -5.5)" />
+  <circle cx="32" cy="32" r="5.4" fill="#17283a" />
+</svg>

@@ -12,7 +12,7 @@ body { margin: 0; }
 code { background: #eef1ee; padding: 0 4px; border-radius: 4px; }
 
 .top { background: #17283a; color: #fff; padding: 18px 28px 0; }
-.logo { color: #fff; text-decoration: none; }
+.logo { color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
 .back { margin-inline-start: auto; color: #cfe0ee; text-decoration: none; font-size: 14px; border: 1px solid rgba(255,255,255,.25); padding: 6px 14px; border-radius: 99px; transition: background .2s; }
 .back:hover { background: rgba(255,255,255,.08); }
 .brand { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }

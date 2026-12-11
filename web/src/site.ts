@@ -12,7 +12,8 @@ function countUp(el: HTMLElement) {
   const t0 = performance.now(), dur = 1400;
   const tick = (t: number) => {
     const k = Math.min(1, (t - t0) / dur);
-    el.textContent = toAr(Math.round(target * (1 - Math.pow(1 - k, 3))));
+    const v = Math.round(target * (1 - Math.pow(1 - k, 3)));
+    el.textContent = "latin" in el.dataset ? v.toLocaleString("en-US") : toAr(v);
     if (k < 1) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
