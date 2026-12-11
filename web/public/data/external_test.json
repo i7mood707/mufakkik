@@ -66,7 +66,10 @@
     "CH4": 7.619,
     "gas": 0.7035
    },
-   "flags": "HHV from stated LHV + 2.442*9*H"
+   "flags": "HHV from stated LHV + 2.442*9*H",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "p2",
@@ -104,7 +107,10 @@
     "CH4": 6.8695,
     "gas": 0.7689
    },
-   "flags": "HHV from stated LHV + 2.442*9*H"
+   "flags": "HHV from stated LHV + 2.442*9*H",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "p3",
@@ -142,7 +148,10 @@
     "CH4": 6.426,
     "gas": 0.7793
    },
-   "flags": "HHV from stated LHV + 2.442*9*H"
+   "flags": "HHV from stated LHV + 2.442*9*H",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "p4",
@@ -180,7 +189,10 @@
     "CH4": 6.0018,
     "gas": 0.821
    },
-   "flags": "HHV from stated LHV + 2.442*9*H"
+   "flags": "HHV from stated LHV + 2.442*9*H",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "p5",
@@ -218,7 +230,10 @@
     "CH4": 7.3049,
     "gas": 0.692
    },
-   "flags": "HHV from stated LHV + 2.442*9*H; O2-enriched air (25 % O2)"
+   "flags": "HHV from stated LHV + 2.442*9*H; O2-enriched air (25 % O2)",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "p6",
@@ -256,7 +271,10 @@
     "CH4": 6.9437,
     "gas": 0.736
    },
-   "flags": "HHV from stated LHV + 2.442*9*H; O2-enriched air (30 % O2)"
+   "flags": "HHV from stated LHV + 2.442*9*H; O2-enriched air (30 % O2)",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "p7",
@@ -294,7 +312,10 @@
     "CH4": 7.2007,
     "gas": 0.7363
    },
-   "flags": "HHV from stated LHV + 2.442*9*H; O2-enriched air (40 % O2)"
+   "flags": "HHV from stated LHV + 2.442*9*H; O2-enriched air (40 % O2)",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "w1",
@@ -332,7 +353,10 @@
     "CH4": 10.002,
     "gas": null
    },
-   "flags": "analysis as received -> dry; HHV air-dried basis converted with as-received moisture"
+   "flags": "analysis as received -> dry; HHV air-dried basis converted with as-received moisture",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "a2",
@@ -370,7 +394,10 @@
     "CH4": 6.5764,
     "gas": null
    },
-   "flags": ""
+   "flags": "",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "a4",
@@ -408,7 +435,10 @@
     "CH4": 6.6929,
     "gas": null
    },
-   "flags": ""
+   "flags": "",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "a5",
@@ -446,7 +476,10 @@
     "CH4": 6.3158,
     "gas": null
    },
-   "flags": ""
+   "flags": "",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "a7",
@@ -484,7 +517,10 @@
     "CH4": 5.5866,
     "gas": null
    },
-   "flags": ""
+   "flags": "",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "r1",
@@ -522,7 +558,10 @@
     "CH4": 6.6344,
     "gas": null
    },
-   "flags": "analysis as received -> dry"
+   "flags": "analysis as received -> dry",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "r2",
@@ -560,7 +599,10 @@
     "CH4": 7.1803,
     "gas": null
    },
-   "flags": "analysis as received -> dry"
+   "flags": "analysis as received -> dry",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "r3",
@@ -598,7 +640,10 @@
     "CH4": 7.8032,
     "gas": null
    },
-   "flags": "analysis as received -> dry"
+   "flags": "analysis as received -> dry",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "r4",
@@ -636,7 +681,10 @@
     "CH4": 7.3664,
     "gas": null
    },
-   "flags": "analysis as received -> dry"
+   "flags": "analysis as received -> dry",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "r5",
@@ -674,7 +722,10 @@
     "CH4": 7.7421,
     "gas": null
    },
-   "flags": "analysis as received -> dry"
+   "flags": "analysis as received -> dry",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "b1",
@@ -712,7 +763,10 @@
     "CH4": 14.028,
     "gas": null
    },
-   "flags": ""
+   "flags": "",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "b2",
@@ -750,7 +804,10 @@
     "CH4": 8.081,
     "gas": null
    },
-   "flags": ""
+   "flags": "",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "b3",
@@ -788,7 +845,10 @@
     "CH4": 3.422,
     "gas": null
    },
-   "flags": ""
+   "flags": "",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "b4",
@@ -826,7 +886,10 @@
     "CH4": 6.459,
     "gas": null
    },
-   "flags": ""
+   "flags": "",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "b5",
@@ -864,7 +927,10 @@
     "CH4": 6.8481,
     "gas": null
    },
-   "flags": ""
+   "flags": "",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "c1",
@@ -902,7 +968,10 @@
     "CH4": 6.5128,
     "gas": null
    },
-   "flags": ""
+   "flags": "",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "c2",
@@ -940,7 +1009,10 @@
     "CH4": 5.9335,
     "gas": null
    },
-   "flags": ""
+   "flags": "",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "c3",
@@ -978,7 +1050,10 @@
     "CH4": 4.0492,
     "gas": null
    },
-   "flags": ""
+   "flags": "",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "t1",
@@ -1016,7 +1091,10 @@
     "CH4": 9.839,
     "gas": null
    },
-   "flags": ""
+   "flags": "",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.653
+   }
   },
   {
    "id": "t2",
@@ -1054,7 +1132,10 @@
     "CH4": 14.226,
     "gas": null
    },
-   "flags": ""
+   "flags": "",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.653
+   }
   },
   {
    "id": "k1",
@@ -1092,7 +1173,10 @@
     "CH4": 12.4138,
     "gas": null
    },
-   "flags": ""
+   "flags": "",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "k3",
@@ -1130,7 +1214,10 @@
     "CH4": 11.8389,
     "gas": null
    },
-   "flags": ""
+   "flags": "",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "s1",
@@ -1168,7 +1255,10 @@
     "CH4": 7.947,
     "gas": null
    },
-   "flags": ""
+   "flags": "",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "s2",
@@ -1206,7 +1296,10 @@
     "CH4": 6.3457,
     "gas": null
    },
-   "flags": ""
+   "flags": "",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "s3",
@@ -1244,7 +1337,10 @@
     "CH4": 2.4017,
     "gas": null
    },
-   "flags": ""
+   "flags": "",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "pl1",
@@ -1282,7 +1378,10 @@
     "CH4": 7.1593,
     "gas": null
    },
-   "flags": "O2-enriched air (10 % O2)"
+   "flags": "O2-enriched air (10 % O2)",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "pl2",
@@ -1320,7 +1419,10 @@
     "CH4": 7.09,
     "gas": null
    },
-   "flags": "O2-enriched air (12 % O2)"
+   "flags": "O2-enriched air (12 % O2)",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   },
   {
    "id": "pl3",
@@ -1358,7 +1460,10 @@
     "CH4": 6.1794,
     "gas": null
    },
-   "flags": "O2-enriched air (16.7 % O2)"
+   "flags": "O2-enriched air (16.7 % O2)",
+   "held_out_margin": {
+    "CO2_vol_pct": 4.984
+   }
   }
  ]
 }

@@ -217,6 +217,8 @@ $("form").addEventListener("submit", async (e) => {
 interface Run {
   id: string; study: string; feedstock: string; T_C: number; ER: number; SBR: number; flags: string;
   features: (number | null)[]; measured: Record<"H2" | "CO" | "CO2" | "CH4" | "gas", number | null>;
+  /** extra range margin per output, computed without this run's own rig (ml/recalibrate_new_rig.py) */
+  held_out_margin?: Record<string, number>;
 }
 interface Exam { order: string[]; train_mean: Record<string, number>; runs: Run[] }
 type Stat = { mae: number; base: number; inside: number; n: number };
@@ -232,8 +234,11 @@ async function exam() {
   const cols = ex.order.length;
   const x = Float32Array.from(ex.runs.flatMap((r) => r.features.map((v) => (v == null ? NaN : v))));
   const out = await runP(metaP.input.name, x, ex.runs.length, cols);
-  // raw model output, exactly as ml/external_test.py scores it
-  const pred = (i: number, o: string): Range => ({ low: out[o][3 * i], likely: out[o][3 * i + 1], high: out[o][3 * i + 2] });
+  // model output as ml/external_test.py scores it, plus the widened-range margin learned from the OTHER rigs only
+  const pred = (i: number, o: string): Range => {
+    const m = ex.runs[i].held_out_margin?.[o] ?? 0;
+    return { low: m ? Math.max(0, out[o][3 * i] - m) : out[o][3 * i], likely: out[o][3 * i + 1], high: out[o][3 * i + 2] + m };
+  };
 
   examStats = {};
   for (const t of TARGETS) {

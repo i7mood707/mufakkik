@@ -551,10 +551,15 @@
   "reliability": {
     "H2_vol_pct": "not_proven",
     "CO_vol_pct": "better_than_average",
-    "CO2_vol_pct": "better_than_average",
+    "CO2_vol_pct": "not_proven",
     "CH4_vol_pct": "not_proven",
     "gas_yield_m3_per_kg": "not_proven"
   },
   "n_experiments": 62,
-  "n_groups": 21
+  "n_groups": 21,
+  "reliability_note": "better_than_average = beat the average guess with 95 % confidence in leave-one-group-out AND by more than 10 % on the 10 external rigs (ml/recalibrate_new_rig.py)",
+  "extra_margin_new_rig": {
+    "CO2_vol_pct": 4.984
+  },
+  "extra_margin_new_rig_note": "added to both ends of the range (low - m, high + m) for gases whose range was too narrow on 10 gasifiers never used in training; from ml/recalibrate_new_rig.py, held-out-rig coverage in ml/artifacts/recalibration.json"
 }

@@ -26,6 +26,10 @@ export interface ProductsMeta {
   valid_ranges_gas_yield?: Record<string, [number, number]>;
   /** per output: better than predicting the average (bootstrap 95% CI), or not proven */
   reliability?: Record<string, "better_than_average" | "not_proven">;
+  /** extra margin added to both ends of a gas range that was too narrow on gasifiers never seen in training
+   *  (ml/recalibrate_new_rig.py: CO2 was inside its range 40 % of the time on 10 new rigs, 86 % with the margin
+   *  when each rig is held out of the calibration) */
+  extra_margin_new_rig?: Record<string, number>;
   source: string;
 }
 
@@ -105,7 +109,10 @@ export async function predictProducts(
     if (out.length) outOfRange.push(`gas yield: ${out.join(", ")} outside the runs where gas yield was measured`);
   }
   const out = await run(meta.input.name, Float32Array.from(row), 1, order.length);
-  const r = (k: string): Range => ({ low: out[k][0], likely: out[k][1], high: out[k][2] });
+  const r = (k: string): Range => {
+    const m = meta.extra_margin_new_rig?.[k] ?? 0;
+    return m ? { low: Math.max(0, out[k][0] - m), likely: out[k][1], high: out[k][2] + m } : { low: out[k][0], likely: out[k][1], high: out[k][2] };
+  };
   const volPct = { H2: r("H2_vol_pct"), CO: r("CO_vol_pct"), CO2: r("CO2_vol_pct"), CH4: r("CH4_vol_pct") };
   // In the data H2 + CO + CO2 + CH4 = 100 (N2-free dry gas). The four outputs are separate
   // models, so rescale the likely values to sum to 100; low/high stay as predicted.
