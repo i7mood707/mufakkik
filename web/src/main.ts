@@ -8,6 +8,7 @@ import { MEASURED, type MeasuredFeedstock, type Range } from "../lib/feedstock";
 import { predictProducts, type ProductsMeta, type RunModel } from "../lib/products";
 import { predictPyrolysis, type PyrolysisMeta } from "../lib/pyrolysis";
 import { hhvDry } from "../lib/hhv";
+import { feedstockAr } from "../lib/feedstock-ar";
 
 // the .wasm binary is resolved by Vite from the onnxruntime-web bundle (dev and build), so it is served locally
 ort.env.wasm.numThreads = 1; // no SharedArrayBuffer needed, works on any static host
@@ -61,9 +62,16 @@ const FUEL = [
 $("fuel-fields").innerHTML = FUEL.map(([k, ar, u]) => `<label>${ar} <small>(${u})</small><input id="f-${k}" type="number" step="any" /></label>`).join("");
 
 const feedSel = $<HTMLSelectElement>("feed");
-const sorted = [...MEASURED].sort((a, b) => a.name.localeCompare(b.name));
+// Arabic name first (sorted in Arabic order), English name after it; several samples of one material are numbered
+const sorted = [...MEASURED].sort((a, b) => feedstockAr(a.name).localeCompare(feedstockAr(b.name), "ar") || a.id.localeCompare(b.id));
+const sampleNo = new Map<string, number>();
+const total = (n: string) => MEASURED.filter((m) => m.name === n).length;
 feedSel.innerHTML = `<option value="">— إدخال يدوي —</option>` +
-  sorted.map((m) => `<option value="${m.id}">${m.name} (${m.id})</option>`).join("");
+  sorted.map((m) => {
+    const k = (sampleNo.get(m.name) ?? 0) + 1; sampleNo.set(m.name, k);
+    const tag = total(m.name) > 1 ? ` (عيّنة ${k})` : "";
+    return `<option value="${m.id}">${feedstockAr(m.name)}${tag} — ${m.name}</option>`;
+  }).join("");
 const fin = (k: string) => $<HTMLInputElement>(`f-${k}`);
 
 function fillFeed(m: MeasuredFeedstock | undefined) {
@@ -279,7 +287,7 @@ async function exam() {
   const draw = () => {
     $("runs").innerHTML = ex.runs.map((r, i) => ({ r, i })).filter(({ r }) => !sel.value || r.study === sel.value).map(({ r, i }) => `
       <div class="run">
-        <div class="run-head"><b>${r.study}</b><span>${r.feedstock}</span>
+        <div class="run-head"><b>${r.study}</b><span>${feedstockAr(r.feedstock)}</span>
           <span class="cond">${fmt(r.T_C, 0)}°C · ER ${fmt(r.ER, 2)} · بخار ${fmt(r.SBR, 2)}</span></div>
         <div class="run-gases">${TARGETS.filter((t) => r.measured[t.k] != null).map((t) => {
           const p = pred(i, t.out), y = r.measured[t.k]!;
