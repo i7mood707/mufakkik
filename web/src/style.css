@@ -232,3 +232,39 @@ details.analysis input[readonly] { background: #f6f8f7; color: var(--muted); }
   border-radius: 8px; padding: 9px 12px; cursor: pointer; }
 .um-pop a:hover, .um-pop button:hover { background: #f1f5f8; }
 .um-pop [data-out] { color: var(--bad); }
+
+/* ---------- result summary + full details ---------- */
+.sum { margin-bottom: 4px; }
+.sum h2 { margin: 0; font-size: 18px; }
+.sum .hint { margin: 4px 0 12px; }
+.sum-total { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sum-total > div { background: #dff0e7; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; }
+.sum-total span, .sum-gases span { font-size: 13px; color: var(--muted); }
+.sum-total b { font-size: 28px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.sum-total b small { font-size: 14px; color: var(--muted); font-weight: 400; }
+.sum-total em, .sum-gases em { font-style: normal; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sum-total > div > small { font-size: 12px; color: var(--muted); }
+.sum-gases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+.sum-gases > div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; gap: 0; }
+.sum-gases b { font-size: 20px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.sum .note { margin-top: 12px; }
+details.more { margin-top: 16px; border-top: 1px solid var(--line); }
+details.more > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 0 4px; font-size: 14px; color: var(--brand); user-select: none;
+}
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+details.more[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+details.more > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
+details.more .m-hide, details.more[open] .m-show { display: none; }
+details.more[open] .m-hide { display: inline; }
+.more-in { padding-top: 12px; }
+.more-h { font-size: 15px; margin: 0 0 4px; }
+.more-p { font-size: 13px; line-height: 1.8; color: var(--muted); margin: 0 0 8px; }
+.alts-l { font-size: 13px; line-height: 1.8; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin: 8px 0 16px; }
+.alts-l .close { color: var(--muted); margin-top: 4px; }
+@media (max-width: 560px) {
+  .sum-total { grid-template-columns: 1fr; }
+  .sum-gases { grid-template-columns: 1fr 1fr; }
+}

@@ -158,6 +158,32 @@ const airNm3PerKg = (u: MeasuredFeedstock["ultimateDry"], SR: number) => ((SR * 
 const settingText = (c: GasifierConditions) =>
   `حرارة <bdi>${fmt(c.T_K - 273.15, 0)}°C</bdi> · ER <bdi>${fmt(c.SR, 3)}</bdi> · ${c.SBR ? `بخار <bdi>${fmt(c.SBR, 2)}</bdi> كغ/كغ` : "بدون بخار"}`;
 
+/** Short result shown first: totals for the user's quantity and the likely gas mix, each with its range. */
+function renderGasSummary(p: ProductsResult, feed: MeasuredFeedstock, kg: number, dryKg: number, flagged: boolean) {
+  const fuelKWh = feed.hhvMJPerKgDry / 3.6;
+  const kwh: Range = { low: Math.min(p.gasKWhPerKg.low, fuelKWh), likely: Math.min(p.gasKWhPerKg.likely, fuelKWh), high: Math.min(p.gasKWhPerKg.high, fuelKWh) };
+  const span = (lo: number, hi: number, d: number) => `المدى <bdi dir="ltr">${fmt(lo, d)} – ${fmt(hi, d)}</bdi>`;
+  return `
+    <div class="sum">
+      <div class="res-head"><h2>النتيجة لكميتك</h2><span class="conf">مستوى الثقة: مدى ~80٪</span></div>
+      <p class="hint">${fmt(kg, 0)} كغ كما هي = ${fmt(dryKg, 0)} كغ جاف. الرقم الكبير هو المرجّح، وتحته المدى</p>
+      <div class="sum-total">
+        <div><span>الطاقة الكلية في الغاز</span><b><bdi>${fmt(kwh.likely * dryKg, 0)}</bdi> <small>kWh</small></b><em>${span(kwh.low * dryKg, kwh.high * dryKg, 0)}</em><small>طاقة كيميائية قبل كفاءة المحرك أو المولّد</small></div>
+        <div><span>الغاز الكلي</span><b><bdi>${fmt(p.gasNm3PerKg.likely * dryKg, 0)}</bdi> <small>Nm³</small></b><em>${span(p.gasNm3PerKg.low * dryKg, p.gasNm3PerKg.high * dryKg, 0)}</em></div>
+      </div>
+      <div class="sum-gases">
+        ${GASES.map((g) => {
+          const r = p.volPct[g.k];
+          const name = g.ar.split(" ").slice(0, -1).join(" "), sym = g.ar.split(" ").at(-1);
+          return `<div><span>${name} <bdi>${sym}</bdi></span><b><bdi>${fmt(r.likely)}</bdi>٪</b><em>${span(r.low, r.high, 1)}</em></div>`;
+        }).join("")}
+      </div>
+      ${flagged ? `<p class="note warn">بعض القيم تقديرية أو خارج نطاق بيانات التدريب، والتفاصيل في الأسفل</p>` : ""}
+    </div>`;
+}
+/** Collapsible "full details" block under the summary. */
+const more = (inner: string) => `<details class="more"><summary><span class="m-show">إظهار التفاصيل الكاملة</span><span class="m-hide">إخفاء التفاصيل</span></summary><div class="more-in">${inner}</div></details>`;
+
 function renderGas(p: ProductsResult, feed: MeasuredFeedstock, kg: number, dryKg: number, rel: Record<string, string>) {
   const ext = examStats;
   const fuelKWh = feed.hhvMJPerKgDry / 3.6; // chemical energy of 1 kg dry fuel (HHV), kWh
@@ -179,11 +205,6 @@ function renderGas(p: ProductsResult, feed: MeasuredFeedstock, kg: number, dryKg
     <div class="energy">
       <div><span>كمية الغاز</span><b>${fmt(p.gasNm3PerKg.low, 2)} – <em>${fmt(p.gasNm3PerKg.likely, 2)}</em> – ${fmt(p.gasNm3PerKg.high, 2)}</b><small>Nm³ لكل كغ جاف</small></div>
       <div><span>طاقة الغاز</span><b>${fmt(kwh.low, 2)} – <em>${fmt(kwh.likely, 2)}</em> – ${fmt(kwh.high, 2)}</b><small>kWh لكل كغ جاف</small></div>
-    </div>
-    <h3 class="total-h">لكميتك: ${fmt(kg, 0)} كغ كما هي = ${fmt(dryKg, 0)} كغ جاف</h3>
-    <div class="energy total">
-      <div><span>الغاز الكلي</span><b>${fmt(p.gasNm3PerKg.low * dryKg, 0)} – <em>${fmt(p.gasNm3PerKg.likely * dryKg, 0)}</em> – ${fmt(p.gasNm3PerKg.high * dryKg, 0)}</b><small>Nm³</small></div>
-      <div><span>الطاقة الكلية في الغاز</span><b>${fmt(kwh.low * dryKg, 0)} – <em>${fmt(kwh.likely * dryKg, 0)}</em> – ${fmt(kwh.high * dryKg, 0)}</b><small>kWh (طاقة كيميائية قبل كفاءة المحرك أو المولّد)</small></div>
     </div>
     ${capped ? `<p class="note warn">الحد الأعلى لطاقة الغاز تجاوز طاقة الوقود نفسه (${fmt(fuelKWh, 2)} kWh/kg) فحُدّ بها.</p>` : ""}
     ${p.reactorNoteAr ? `<p class="note">${p.reactorNoteAr}.</p>` : ""}
@@ -281,17 +302,22 @@ $("form").addEventListener("submit", async (e) => {
       const goalAr = goal === "energy" ? "أكبر طاقة من الغاز" : "أعلى نسبة هيدروجين";
       const scoreText = (c: { result: ProductsResult }) =>
         goal === "energy" ? `<bdi>${fmt(c.result.gasKWhPerKg.likely, 2)} kWh</bdi> لكل كغ جاف` : `هيدروجين <bdi>${fmt(c.result.volPct.H2.likely, 1)}٪</bdi>`;
+      const flagged = res.best.result.outOfRange.length > 0 || (goal === "energy" && !res.yieldInsideData);
       out = `
         <div class="best">
           <div class="best-head">أفضل إعدادات لـ «${goalAr}»</div>
           <div class="best-grid">
             <div><span>درجة الحرارة</span><b>${fmt(b.T_K - 273.15, 0)}°C</b></div>
-            <div><span>نسبة الهواء ER</span><b>${fmt(b.SR, 3)}</b><small>${fmt(air, 2)} Nm³ هواء لكل كغ جاف · ${fmt(air * dryKg, 0)} Nm³ لكميتك</small></div>
+            <div><span>نسبة الهواء ER</span><b>${fmt(b.SR, 3)}</b><small>${fmt(air * dryKg, 0)} Nm³ هواء لكميتك</small></div>
             <div><span>البخار</span><b>${b.SBR ? fmt(b.SBR, 2) + " كغ/كغ" : "بدون"}</b>${b.SBR ? `<small>${fmt(b.SBR * dryKg, 0)} كغ بخار لكميتك</small>` : ""}</div>
           </div>
-          <p class="best-note">هذه الإعدادات لكل كيلو وقود، فلا تتغير مع الكمية. الكمية تغيّر الإجماليات تحت: الغاز الكلي والطاقة الكلية وكمية الهواء${b.SBR ? " والبخار" : ""} لكميتك.</p>
-          <p class="best-note">جرّب الموديل ${res.tried} إعدادًا، منها ${res.valid} داخل نطاق بياناته، واختار هذا. هذا أفضل تخمين للموديل، وليس ضمانًا: ابدأ منه وجرّب حوله على جهازك.</p>
-          ${res.alternatives.length ? `<div class="alts"><b>بدائل:</b>
+        </div>
+        ${renderGasSummary(res.best.result, feed, kg, dryKg, flagged)}
+        ${more(`
+          <h3 class="more-h">عن الإعدادات</h3>
+          <p class="more-p">هذه الإعدادات لكل كيلو وقود، فلا تتغير مع الكمية. الكمية تغيّر الإجماليات فقط: الغاز الكلي والطاقة الكلية وكمية الهواء${b.SBR ? " والبخار" : ""} لكميتك. الهواء: ${fmt(air, 2)} Nm³ لكل كغ جاف.</p>
+          <p class="more-p">جرّب الموديل ${res.tried} إعدادًا، منها ${res.valid} داخل نطاق بياناته، واختار هذا. هذا أفضل تخمين للموديل، وليس ضمانًا: ابدأ منه وجرّب حوله على جهازك.</p>
+          ${res.alternatives.length ? `<div class="alts-l"><b>بدائل</b>
             <div>الأفضل: ${settingText(b)} ← ${scoreText(res.best)}</div>
             ${res.alternatives.map((a) => `<div>${settingText(a.cond)} ← ${scoreText(a)}</div>`).join("")}
             ${res.alternatives.every((a) => (res.best.score - a.score) / res.best.score < 0.03)
@@ -299,8 +325,7 @@ $("form").addEventListener("submit", async (e) => {
           </div>` : ""}
           ${goal === "energy" && !res.yieldInsideData ? `<p class="note warn">لهذه المادة، كمية الغاز خارج نطاق التجارب التي قيست فيها، فترتيب الطاقة تقريبي أكثر.</p>` : ""}
           ${b.SBR ? `<p class="note">البخار يحتاج طاقة لتوليده، وهي غير محسوبة هنا. وكلما قلّ الهواء قلّت الحرارة التي يولّدها المغوّز بنفسه، فتأكد أن جهازك يحافظ على الحرارة بهذه الإعدادات.</p>` : ""}
-        </div>
-        ${renderGas(res.best.result, feed, kg, dryKg, metaP.reliability)}`;
+          ${renderGas(res.best.result, feed, kg, dryKg, metaP.reliability)}`)}`;
       const pr = res.best.result, cap = feed.hhvMJPerKgDry / 3.6;
       const kpk = { low: Math.min(pr.gasKWhPerKg.low, cap), likely: Math.min(pr.gasKWhPerKg.likely, cap), high: Math.min(pr.gasKWhPerKg.high, cap) };
       lastSnap = {
@@ -322,14 +347,15 @@ $("form").addEventListener("submit", async (e) => {
       const r = (x: Range) => `${fmt(x.low, 0)}–<em>${fmt(x.likely, 0)}</em>–${fmt(x.high, 0)}`;
       out = `
         <div class="best">
-          <div class="best-head">أكثر فحم حيوي عند <b>${bestChar.T}°C</b>: ${fmt((bestChar.p.biochar.likely * kg) / 100, 0)} كغ مرجّح لكميتك</div>
-          <p class="best-note">الحرارة الأقل تعطي فحمًا أكثر لكنه أقل تفحّمًا، والأعلى تعطي فحمًا أقل وأكثر كربونًا (جودة الفحم ليست ضمن الموديل). الموديل جرّب ${Ts.length} درجات حرارة. الفحم الحيوي توقعه مثبت أفضل من المتوسط؛ الزيت الحيوي تقريبي لأنه يعتمد على المكثفات في جهازك.</p>
+          <div class="best-head">أكثر فحم حيوي عند <b><bdi>${bestChar.T}°C</bdi></b>، حوالي <bdi>${fmt((bestChar.p.biochar.likely * kg) / 100, 0)}</bdi> كغ لكميتك</div>
         </div>
         <table class="pyro-table"><thead><tr><th>الحرارة</th><th>فحم حيوي (٪)</th><th>زيت حيوي (٪)</th><th>فحم لكميتك (كغ)</th></tr></thead><tbody>
           ${rows.map((x) => `<tr class="${x === bestChar ? "on" : ""}"><td>${x.T}°C</td><td dir="ltr">${r(x.p.biochar)}</td><td dir="ltr">${r(x.p.bioOil)}</td><td>${fmt((x.p.biochar.likely * kg) / 100, 0)}</td></tr>`).join("")}
         </tbody></table>
         <p class="hint">منخفض–<b>مرجّح</b>–مرتفع، مستوى الثقة: مدى ~80٪. ٪ من وزن المادة كما هي.</p>
-        ${rows[0].p.notesAr.map((n) => `<p class="note">${n}.</p>`).join("")}`;
+        ${more(`
+          <p class="more-p">الحرارة الأقل تعطي فحمًا أكثر لكنه أقل تفحّمًا، والأعلى تعطي فحمًا أقل وأكثر كربونًا (جودة الفحم ليست ضمن الموديل). الموديل جرّب ${Ts.length} درجات حرارة. الفحم الحيوي توقعه مثبت أفضل من المتوسط؛ الزيت الحيوي تقريبي لأنه يعتمد على المكثفات في جهازك.</p>
+          ${rows[0].p.notesAr.map((n) => `<p class="note">${n}.</p>`).join("")}`)}`;
     }
     await ring.finish();
     reveal(box, out);
