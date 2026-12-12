@@ -4,6 +4,7 @@
  * model predicted (in its predicted proportions), dust, ash, the engine and the energy on the screen.
  * The machine is illustrative (a small downdraft unit); its dimensions are not those of a real product.
  */
+import { tr, isEn } from "./i18n";
 import * as THREE from "three";
 import { loadGasifier } from "./gasifier-asset";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -236,13 +237,13 @@ export async function mountViewer(host: HTMLElement, ui: { caption: HTMLElement;
   function drawScreen() {
     const c = scr.getContext("2d")!;
     c.fillStyle = "#06281f"; c.fillRect(0, 0, 512, 330);
-    c.fillStyle = "#7ef0c0"; c.textAlign = "center"; c.direction = "rtl";
-    c.font = "bold 34px -apple-system, Tahoma, sans-serif"; c.fillText("طاقة الغاز", 256, 62);
+    c.fillStyle = "#7ef0c0"; c.textAlign = "center"; c.direction = isEn ? "ltr" : "rtl";
+    c.font = "bold 34px -apple-system, Tahoma, sans-serif"; c.fillText(tr("طاقة الغاز"), 256, 62);
     c.font = "bold 92px -apple-system, Tahoma, sans-serif";
     c.fillText(snap ? f0(snap.kwhTotal.likely) : "—", 256, 175);
     c.font = "bold 36px -apple-system, Tahoma, sans-serif"; c.fillText("kWh", 256, 225);
     c.font = "26px -apple-system, Tahoma, sans-serif"; c.fillStyle = "#b9f5dc";
-    c.fillText(snap ? `${f0(snap.kwhTotal.low)} – ${f0(snap.kwhTotal.high)}  ·  ${f0(snap.kg)} kg` : "شغّل الموديل", 256, 290);
+    c.fillText(snap ? `${f0(snap.kwhTotal.low)} – ${f0(snap.kwhTotal.high)}  ·  ${f0(snap.kg)} kg` : tr("شغّل الموديل"), 256, 290);
     scrTex.needsUpdate = true;
   }
   drawScreen();

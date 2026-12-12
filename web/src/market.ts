@@ -3,6 +3,7 @@
  * Energy comes from each material's published analysis (lib/feedstock); the conversion to electricity and diesel uses
  * stated rough assumptions. Buyers and prices are illustrative examples, not real companies or offers.
  */
+import "./i18n";
 import { MEASURED, type MeasuredFeedstock } from "../lib/feedstock";
 import { feedstockAr } from "../lib/feedstock-ar";
 import { lhvWet, MJ_PER_KWH } from "../lib/hhv";

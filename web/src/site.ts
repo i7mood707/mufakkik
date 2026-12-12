@@ -1,4 +1,5 @@
 /** Landing page: reveal-on-scroll, count-up stats, sticky nav state, active section link, mobile menu, signed-in state. */
+import "./i18n";
 import { getSession, mountUserMenu, HOME } from "./session";
 
 // signed in: the nav shows the account menu and a button to the account's side; start buttons go there too

@@ -6,6 +6,7 @@
  *    value that is not in the data. They carry no phone number, and contacting them sends nothing.
  */
 import { MEASURED } from "../lib/feedstock";
+import { tr, isEn } from "./i18n";
 import { feedstockAr } from "../lib/feedstock-ar";
 import { MATERIAL_GROUPS } from "./picker";
 
@@ -161,6 +162,8 @@ export function offerHead(o: Offer) {
 }
 export function contactNote(o: Offer) {
   if (!o.real) return "أُرسل طلب التواصل. هذا عرض تجريبي، فلم يُرسل شيء فعليًا.";
-  const link = waLink(o.phone, `السلام عليكم، شفت عرضك في مُفكِّك: ${feedstockAr(o.name)}، ${tonsText(o.tons)} في ${o.city}. حاب أتواصل معك بخصوصه.`);
+  const link = waLink(o.phone, isEn
+    ? `Hello, I saw your offer on Mufakkik: ${o.name}, ${o.tons} t in ${tr(o.city)}. I'd like to get in touch about it.`
+    : `السلام عليكم، شفت عرضك في مُفكِّك: ${feedstockAr(o.name)}، ${tonsText(o.tons)} في ${o.city}. حاب أتواصل معك بخصوصه.`);
   return `أُرسل طلب التواصل، ويظهر للعارض في صفحة السوق.${link ? ` <a href="${link}" target="_blank" rel="noopener">راسله على واتساب</a>` : o.phone ? ` رقمه: <bdi dir="ltr">${esc(o.phone)}</bdi>` : ""}`;
 }

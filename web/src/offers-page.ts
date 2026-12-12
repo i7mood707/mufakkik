@@ -1,4 +1,5 @@
 /** Offers page (analyst side): waste offers to analyse in the lab. See offers.ts for where the offers come from. */
+import "./i18n";
 import { requireSession, mountUserMenu } from "./session";
 import { type Offer, makeOffers, savedOffers, offerCard, runnableNames, sendToLab, lastOffer } from "./offers";
 

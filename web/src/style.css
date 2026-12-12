@@ -304,7 +304,10 @@ details.more[open] .m-hide { display: inline; }
 .hdr-link { align-self: center; margin-inline-start: auto; color: #cfe0ee; text-decoration: none; font-size: 14px; border: 1px solid rgba(255,255,255,.25); padding: 6px 14px; border-radius: 99px; transition: background .2s; }
 .hdr-link:hover { background: rgba(255,255,255,.08); }
 .hdr-link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.hdr-link + .um-host { margin-inline-start: 0; }
+.hdr-link + .um-host, .hdr-link + .lang-btn, .lang-btn + .um-host { margin-inline-start: 0; }
+.top .lang-btn { align-self: center; font: inherit; font-size: 14px; color: #cfe0ee; background: none; border: 1px solid rgba(255,255,255,.25); padding: 6px 14px; border-radius: 99px; cursor: pointer; transition: background .2s; }
+.top .lang-btn:hover { background: rgba(255,255,255,.08); }
+.top .lang-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .top.solo { padding-bottom: 18px; }
 @media (max-width: 560px) {
   .tabs { overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }

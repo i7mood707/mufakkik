@@ -3,6 +3,7 @@
  * (public/models), and the prediction code is the app's own (lib/products.ts, lib/pyrolysis.ts).
  * No server, no external AI service.
  */
+import "./i18n";
 import * as ort from "onnxruntime-web/wasm";
 import { MEASURED, type MeasuredFeedstock, type Range } from "../lib/feedstock";
 import { type GasifierConditions, type ProductsMeta, type ProductsResult, type RunModel } from "../lib/products";

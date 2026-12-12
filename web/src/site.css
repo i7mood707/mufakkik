@@ -59,7 +59,9 @@ img { max-width: 100%; display: block; }
 .nav-in { display: flex; align-items: center; gap: 28px; height: 72px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 24px; font-weight: 500; color: var(--ink); }
 .links { display: flex; gap: 24px; margin-inline-start: 16px; }
-.nav .btn-sm { margin-inline-start: auto; }
+.lang-btn { margin-inline-start: auto; font: inherit; font-size: 14px; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; cursor: pointer; transition: color .2s, border-color .2s; }
+.lang-btn:hover { color: var(--ink); border-color: var(--ink); }
+.lang-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .links a { text-decoration: none; color: var(--muted); font-size: 15px; position: relative; padding: 4px 0; transition: color .2s; }
 .links a::after {
   content: ""; position: absolute; inset-inline: 0; bottom: -2px; height: 2px; background: var(--blue);
@@ -275,7 +277,6 @@ h4 { font-size: 17px; }
   .links.open { opacity: 1; pointer-events: auto; transform: none; }
   .links a { padding: 12px 0; border-bottom: 1px solid var(--line); }
   .links a::after { display: none; }
-  .nav .btn-sm { margin-inline-start: auto; }
   .menu { display: block; }
   .two, .matrix { grid-template-columns: 1fr; }
   .palm { flex-direction: column; align-items: flex-start; }
@@ -292,7 +293,6 @@ h4 { font-size: 17px; }
   .panel, .honest, .palm, .layer { padding: 26px; }
   .stat b { font-size: 40px; }
   .nav .btn-sm { display: none; }
-  .menu { margin-inline-start: auto; }
 }
 
 /* ---------- page transition (site <-> lab) ---------- */

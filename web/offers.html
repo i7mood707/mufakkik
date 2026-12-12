@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>مُفكِّك — المعروضات</title>
+    <script>try{if(localStorage.getItem("mufakkik.lang")==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";h.classList.add("i18n-pending");setTimeout(function(){h.classList.remove("i18n-pending")},4000)}}catch(e){}</script>
+    <style>html.i18n-pending body{visibility:hidden}</style>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <style>@view-transition { navigation: auto; }</style>
     <link rel="preload" href="/fonts/RamisArabic.otf" as="font" type="font/otf" crossorigin />
@@ -15,6 +17,7 @@
         <a class="logo" href="/"><img src="/logo-light.svg" alt="" width="34" height="34" />مُفكِّك</a>
         <span class="sub">المعروضات: مخلفات معروضة للتحويل إلى طاقة</span>
         <a class="hdr-link" href="/lab.html">المختبر</a>
+        <span data-lang-spot></span>
         <div class="um-host" id="user"></div>
       </div>
     </header>

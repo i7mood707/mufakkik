@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Mufakkik poster</title>
+<style>
+@font-face { font-family: "Vazirmatn"; src: url("assets/Vazirmatn-Variable.ttf") format("truetype"); font-weight: 100 900; }
+@page { size: 810px 1440px; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Vazirmatn", sans-serif; color: #342f41; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 810px; height: 1440px; position: relative; overflow: hidden; page-break-after: always; background: #fff; }
+.page:last-child { page-break-after: auto; }
+.hdr { position: absolute; top: 35px; left: 0; width: 810px; height: 100px; }
+.ftr { position: absolute; top: 1325px; left: 30px; width: 130px; height: 85px; }
+.body { position: absolute; top: 150px; left: 20px; right: 20px; display: flex; flex-direction: column; gap: 14px; }
+
+/* cover */
+.cover { background: url("assets/cover_bg.png") 0 0 / 810px 1440px no-repeat; }
+.pill { position: absolute; top: 230px; left: 115px; width: 612px; height: 42px; display: grid; place-items: center; font-size: 22px; font-weight: 500; color: #15122a; }
+.title { position: absolute; top: 330px; left: 50px; right: 50px; height: 400px; display: flex; align-items: center; justify-content: center; text-align: center;
+  font-size: 44px; font-weight: 700; line-height: 1.22; color: #15122a; }
+.title small { display: block; font-size: 25px; font-weight: 500; margin-top: 14px; line-height: 1.35; }
+.field { position: absolute; top: 833px; left: 0; right: 0; text-align: center; font-size: 30px; font-weight: 500; color: #15122a; }
+.pid { position: absolute; top: 908px; left: 0; right: 0; text-align: center; font-size: 34px; font-weight: 500; letter-spacing: 6px; color: #15122a; }
+.todo { background: #fff3c4; color: #7a5300; border-radius: 6px; padding: 0 8px; letter-spacing: 0; font-size: .7em; }
+
+/* cards */
+.row { display: flex; gap: 22px; }
+.row > .card { flex: 1; }
+.card { background: #fdfdff; border: 1.5px solid #e4defb; border-radius: 22px; padding: 16px 22px 16px; }
+.card h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid #e3e1ea; font-size: 24px; font-weight: 700; color: #211b3e; }
+.card h2 i { font-style: normal; width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 19px; color: #15122a;
+  background: radial-gradient(circle at 35% 30%, #22c27e, #087a4a); color: #fff; }
+.card p { margin: 0 0 7px; font-size: 16px; line-height: 1.45; }
+.card p:last-child { margin-bottom: 0; }
+b, strong { color: #211b3e; font-weight: 700; }
+.split { display: flex; gap: 18px; align-items: stretch; }
+.split > :first-child { flex: 1.65; }
+.stat { flex: 1; background: #e9f7f0; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; }
+.stat b { font-size: 38px; color: #058352; line-height: 1.15; }
+.stat span { font-size: 14px; line-height: 1.4; }
+ul.dots { margin: 0; padding: 0 0 0 26px; }
+ul.dots li { font-size: 16px; line-height: 1.45; margin-bottom: 5px; }
+ul.dots li::marker { color: #07a869; }
+.gap { background: #e9f7f0; border-radius: 12px; padding: 10px 16px; font-size: 16px; line-height: 1.45; margin-top: 8px; }
+.objs { display: grid; gap: 6px; margin: 8px 0; }
+.objs div { display: flex; align-items: center; gap: 14px; font-size: 15px; line-height: 1.35; }
+.objs em { font-style: normal; flex: none; width: 46px; height: 34px; border-radius: 8px; background: #e9f7f0; color: #058352; font-weight: 700; display: grid; place-items: center; }
+.var h3 { margin: 0 0 4px; font-size: 17px; color: #058352; }
+.var p { font-size: 15.5px; margin-bottom: 10px; }
+.steps { display: grid; gap: 6px; margin: 4px 0 10px; }
+.steps div { display: flex; align-items: center; gap: 12px; font-size: 15.5px; line-height: 1.35; }
+.steps em { font-style: normal; flex: none; width: 28px; height: 28px; border-radius: 50%; background: #08a866; color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 15px; }
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 4px 0 10px; }
+.nums div { background: #f1eefe; border-radius: 12px; padding: 8px 8px; text-align: center; }
+.nums b { display: block; font-size: 28px; color: #5b3fd6; line-height: 1.2; }
+.nums span { font-size: 13.5px; line-height: 1.3; display: block; }
+.nums.g div { background: #e9f7f0; }
+.nums.g b { color: #058352; font-size: 30px; }
+.notes p { font-size: 14.5px; margin-bottom: 4px; line-height: 1.4; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 4px 0 8px; }
+th { background: #08a866; color: #fff; font-weight: 700; padding: 4px 8px; text-align: center; }
+td { padding: 3px 8px; text-align: center; border-bottom: 1px solid #ececf3; }
+tr:nth-child(even) td { background: #f6f6fb; }
+td.l, th.l { text-align: left; }
+.ok { color: #058352; font-weight: 700; }
+.no { color: #c0392b; font-weight: 700; }
+.part { color: #b86e00; font-weight: 700; }
+.cap { font-size: 14px; line-height: 1.4; margin: 0 0 4px; }
+.legend { display: flex; gap: 18px; justify-content: center; font-size: 13px; margin: 2px 0 0; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 6px; }
+.concl td { text-align: left; font-size: 14px; }
+.concl td:first-child { color: #058352; font-weight: 700; width: 40px; }
+.concl td:last-child { text-align: center; width: 120px; }
+.small p { font-size: 14px; line-height: 1.4; margin-bottom: 5px; }
+.refs p { font-size: 11px; line-height: 1.35; margin: 0 0 1px; }
+.refs .ai { color: #6b6680; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<!-- ============ 1. COVER ============ -->
+<section class="page cover">
+  <div class="pill">Sustainable Environment &amp; Essential Needs</div>
+  <div class="title"><div>Mufakkik: Predicting Syngas from Farm Waste with Honest Confidence Ranges<small>A physics + XGBoost engine that runs in the browser, tested on reactors it never saw</small></div></div>
+  <div class="field">Energy</div>
+  <div class="pid"><span class="todo">project ID</span></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="page">
+  <img class="hdr" src="assets/header.png" alt="" />
+  <div class="body">
+    <div class="card">
+      <h2><i>1</i>Problem &amp; Need</h2>
+      <div class="split">
+        <div>
+          <p>Farms, date factories and sawmills produce crop and wood waste that holds energy, but owners can't tell how much. Small-gasifier operators set temperature and air by trial and error.</p>
+          <p>Measuring a fuel's gas output takes reactor time for every material and every setting, and published data are scarce.</p>
+          <p><b>Affects:</b> waste owners, gasifier operators and energy planners.</p>
+        </div>
+        <div class="stat"><b>2,619</b><span>open-access papers screened for data; training still rests on 62 runs from 21 groups</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><i>2</i>Background &amp; Prior Work</h2>
+      <ul class="dots">
+        <li>Gasification turns biomass into a fuel gas (H₂, CO, CO₂, CH₄) by heating it with less air than full burning needs (the air ratio, ER).</li>
+        <li>Equilibrium (physics) models respect mass balance but miss how real reactors behave; data models only know the labs they saw.</li>
+        <li>Open data exist: Gil et al. (30 runs, 10 biomasses) [1], Garrett et al. (32 runs from 8 studies) [2], and a pyrolysis set of 1,674 rows from 126 sources [3].</li>
+      </ul>
+      <div class="gap"><b>Gap:</b> we found no free tool that recommends operating settings with a stated confidence range and reports its accuracy on reactors it never trained on.</div>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <h2><i>3</i>Objectives</h2>
+        <p><b>Aim:</b> predict syngas from a fuel's analysis and recommend settings, in the browser.</p>
+        <p><b>Hypothesis:</b> element-balance features + XGBoost give ~80% ranges that hold on unseen reactors and beat guessing the average.</p>
+        <div class="objs">
+          <div><em>O1</em>~80% of unseen runs inside the range</div>
+          <div><em>O2</em>Beat "guess the average" on unseen rigs</div>
+          <div><em>O3</em>Best settings, only inside the data range</div>
+          <div><em>O4</em>Run fully in the browser, no server</div>
+          <div><em>O5</em>Link waste owners with buyers</div>
+        </div>
+        <p style="font-size:15px"><b>New vs closest work:</b> tested by hiding whole reactors, not random rows; every number is shown as low / likely / high.</p>
+      </div>
+      <div class="card var">
+        <h2><i>4</i>Variables</h2>
+        <h3>Independent</h3>
+        <p>Fuel analysis (C, H, N, S, O, ash, volatiles, fixed carbon, moisture, HHV), temperature, ER, steam per kg</p>
+        <h3>Dependent</h3>
+        <p>H₂, CO, CO₂, CH₄ (vol %, dry, N₂-free), gas yield (Nm³/kg); biochar and bio-oil (wt %)</p>
+        <h3>Controlled</h3>
+        <p>Same units and basis for every study (dry, K, N₂-free); a whole study or rig hidden in each test</p>
+        <h3>Control group</h3>
+        <p>"Guess the average": always predict the training mean</p>
+      </div>
+    </div>
+  </div>
+  <img class="ftr" src="assets/footer.png" alt="" />
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="page">
+  <img class="hdr" src="assets/header.png" alt="" />
+  <div class="body">
+    <div class="card">
+      <h2><i>5</i>Methodology</h2>
+      <p>Published experiments were converted only mechanically (daf → dry, as received → dry, N₂-free) [1–3]. Every excluded row is logged with its reason.</p>
+      <div class="steps">
+        <div><em>1</em>Add 6 element-balance features (H/C, O/C, agent O₂, water, total O and H per carbon)</div>
+        <div><em>2</em>Train XGBoost for low / likely / high, calibrated to ~80% (conformal)</div>
+        <div><em>3</em>Test by hiding a whole study or rig, then on 35 external runs</div>
+        <div><em>4</em>Export to ONNX; the browser searches 700–900 °C and ER 0.10–0.50</div>
+      </div>
+      <div class="nums">
+        <div><b>62</b><span>training runs (21 groups)</span></div>
+        <div><b>35</b><span>external runs (10 rigs)</span></div>
+        <div><b>1,000,000</b><span>random inputs, 0 invalid outputs</span></div>
+      </div>
+      <div class="notes">
+        <p><b>Data rule:</b> a study joins training only if it lowers held-out error with 95% confidence; otherwise it becomes test data (e.g. Pio 2023 [4]).</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><i>6</i>Data and Graphs</h2>
+      <p class="cap">External test: 35 runs from 11 studies on 10 rigs that never entered training. Bars show the share of runs whose measured value fell inside the predicted range.</p>
+      <svg viewBox="0 0 700 140" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Vazirmatn" font-size="13" fill="#342f41"><line x1="50" x2="690" y1="108.0" y2="108.0" stroke="#ececf3"/><text x="42" y="112.0" text-anchor="end">0%</text><line x1="50" x2="690" y1="89.6" y2="89.6" stroke="#ececf3"/><text x="42" y="93.6" text-anchor="end">20%</text><line x1="50" x2="690" y1="71.2" y2="71.2" stroke="#ececf3"/><text x="42" y="75.2" text-anchor="end">40%</text><line x1="50" x2="690" y1="52.8" y2="52.8" stroke="#ececf3"/><text x="42" y="56.8" text-anchor="end">60%</text><line x1="50" x2="690" y1="34.4" y2="34.4" stroke="#ececf3"/><text x="42" y="38.4" text-anchor="end">80%</text><line x1="50" x2="690" y1="16.0" y2="16.0" stroke="#ececf3"/><text x="42" y="20.0" text-anchor="end">100%</text><rect x="82.0" y="31.6" width="64.0" height="76.4" rx="4" fill="#08a866"/><text x="114.0" y="26.6" text-anchor="middle" font-weight="700" fill="#211b3e" stroke="#fdfdff" stroke-width="4" paint-order="stroke">83%</text><text x="114.0" y="130" text-anchor="middle">H₂</text><rect x="210.0" y="26.1" width="64.0" height="81.9" rx="4" fill="#08a866"/><text x="242.0" y="21.1" text-anchor="middle" font-weight="700" fill="#211b3e" stroke="#fdfdff" stroke-width="4" paint-order="stroke">89%</text><text x="242.0" y="130" text-anchor="middle">CO</text><rect x="338.0" y="28.9" width="64.0" height="79.1" rx="4" fill="#08a866"/><text x="370.0" y="23.9" text-anchor="middle" font-weight="700" fill="#211b3e" stroke="#fdfdff" stroke-width="4" paint-order="stroke">86%</text><text x="370.0" y="130" text-anchor="middle">CO₂</text><rect x="466.0" y="37.2" width="64.0" height="70.8" rx="4" fill="#08a866"/><text x="498.0" y="32.2" text-anchor="middle" font-weight="700" fill="#211b3e" stroke="#fdfdff" stroke-width="4" paint-order="stroke">77%</text><text x="498.0" y="130" text-anchor="middle">CH₄</text><rect x="594.0" y="108.0" width="64.0" height="0.0" rx="4" fill="#c0392b"/><text x="626.0" y="103.0" text-anchor="middle" font-weight="700" fill="#211b3e" stroke="#fdfdff" stroke-width="4" paint-order="stroke">0%</text><text x="626.0" y="130" text-anchor="middle">Gas yield*</text><line x1="50" x2="690" y1="34.400000000000006" y2="34.400000000000006" stroke="#5b3fd6" stroke-width="2" stroke-dasharray="6 5"/><text x="688" y="28.400000000000006" text-anchor="end" fill="#5b3fd6" font-weight="700">target ~80%</text></svg>
+      <p class="cap" style="margin-top:6px">CO for each unseen run: light band = predicted range, dot = measured (green inside, red outside; 31 of 35 inside).</p>
+      <svg viewBox="0 0 700 160" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Vazirmatn" font-size="13" fill="#342f41"><line x1="50" x2="690" y1="130.0" y2="130.0" stroke="#ececf3"/><text x="42" y="134.0" text-anchor="end">0%</text><line x1="50" x2="690" y1="90.0" y2="90.0" stroke="#ececf3"/><text x="42" y="94.0" text-anchor="end">20%</text><line x1="50" x2="690" y1="50.0" y2="50.0" stroke="#ececf3"/><text x="42" y="54.0" text-anchor="end">40%</text><line x1="50" x2="690" y1="10.0" y2="10.0" stroke="#ececf3"/><text x="42" y="14.0" text-anchor="end">60%</text><rect x="54.1" y="44.2" width="10" height="37.2" rx="3" fill="#cdeedd"/><circle cx="59.1" cy="90.4" r="4.5" fill="#c0392b" stroke="#fff" stroke-width="1.2"/><rect x="72.4" y="49.6" width="10" height="49.2" rx="3" fill="#cdeedd"/><circle cx="77.4" cy="88.4" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="90.7" y="44.2" width="10" height="36.8" rx="3" fill="#cdeedd"/><circle cx="95.7" cy="84.2" r="4.5" fill="#c0392b" stroke="#fff" stroke-width="1.2"/><rect x="109.0" y="49.8" width="10" height="49.0" rx="3" fill="#cdeedd"/><circle cx="114.0" cy="82.6" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="127.3" y="46.8" width="10" height="53.8" rx="3" fill="#cdeedd"/><circle cx="132.3" cy="81.4" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="145.6" y="43.6" width="10" height="36.8" rx="3" fill="#cdeedd"/><circle cx="150.6" cy="78.2" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="163.9" y="52.8" width="10" height="43.0" rx="3" fill="#cdeedd"/><circle cx="168.9" cy="77.4" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="182.1" y="58.8" width="10" height="39.6" rx="3" fill="#cdeedd"/><circle cx="187.1" cy="67.8" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="200.4" y="43.0" width="10" height="33.4" rx="3" fill="#cdeedd"/><circle cx="205.4" cy="67.0" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="218.7" y="56.4" width="10" height="41.8" rx="3" fill="#cdeedd"/><circle cx="223.7" cy="66.2" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="237.0" y="43.0" width="10" height="33.4" rx="3" fill="#cdeedd"/><circle cx="242.0" cy="65.4" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="255.3" y="59.2" width="10" height="39.0" rx="3" fill="#cdeedd"/><circle cx="260.3" cy="65.4" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="273.6" y="43.0" width="10" height="33.4" rx="3" fill="#cdeedd"/><circle cx="278.6" cy="64.0" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="291.9" y="59.0" width="10" height="38.8" rx="3" fill="#cdeedd"/><circle cx="296.9" cy="63.4" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="310.1" y="41.0" width="10" height="36.4" rx="3" fill="#cdeedd"/><circle cx="315.1" cy="62.0" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="328.4" y="50.6" width="10" height="38.0" rx="3" fill="#cdeedd"/><circle cx="333.4" cy="62.0" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="346.7" y="43.0" width="10" height="33.4" rx="3" fill="#cdeedd"/><circle cx="351.7" cy="60.8" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="365.0" y="42.8" width="10" height="42.8" rx="3" fill="#cdeedd"/><circle cx="370.0" cy="60.4" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="383.3" y="51.0" width="10" height="41.8" rx="3" fill="#cdeedd"/><circle cx="388.3" cy="59.0" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="401.6" y="40.2" width="10" height="39.2" rx="3" fill="#cdeedd"/><circle cx="406.6" cy="58.0" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="419.9" y="36.0" width="10" height="44.6" rx="3" fill="#cdeedd"/><circle cx="424.9" cy="57.6" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="438.1" y="36.4" width="10" height="32.0" rx="3" fill="#cdeedd"/><circle cx="443.1" cy="57.0" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="456.4" y="46.2" width="10" height="47.0" rx="3" fill="#cdeedd"/><circle cx="461.4" cy="56.8" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="474.7" y="43.4" width="10" height="37.6" rx="3" fill="#cdeedd"/><circle cx="479.7" cy="56.4" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="493.0" y="43.8" width="10" height="36.6" rx="3" fill="#cdeedd"/><circle cx="498.0" cy="55.4" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="511.3" y="36.4" width="10" height="32.2" rx="3" fill="#cdeedd"/><circle cx="516.3" cy="55.4" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="529.6" y="48.6" width="10" height="43.6" rx="3" fill="#cdeedd"/><circle cx="534.6" cy="55.0" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="547.9" y="40.2" width="10" height="39.6" rx="3" fill="#cdeedd"/><circle cx="552.9" cy="54.8" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="566.1" y="34.4" width="10" height="32.2" rx="3" fill="#cdeedd"/><circle cx="571.1" cy="54.4" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="584.4" y="40.4" width="10" height="38.8" rx="3" fill="#cdeedd"/><circle cx="589.4" cy="53.2" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="602.7" y="36.0" width="10" height="44.6" rx="3" fill="#cdeedd"/><circle cx="607.7" cy="53.0" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="621.0" y="41.0" width="10" height="36.4" rx="3" fill="#cdeedd"/><circle cx="626.0" cy="52.0" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="639.3" y="33.0" width="10" height="45.4" rx="3" fill="#cdeedd"/><circle cx="644.3" cy="51.8" r="4.5" fill="#08a866" stroke="#fff" stroke-width="1.2"/><rect x="657.6" y="48.4" width="10" height="43.0" rx="3" fill="#cdeedd"/><circle cx="662.6" cy="48.0" r="4.5" fill="#c0392b" stroke="#fff" stroke-width="1.2"/><rect x="675.9" y="48.6" width="10" height="43.6" rx="3" fill="#cdeedd"/><circle cx="680.9" cy="43.2" r="4.5" fill="#c0392b" stroke="#fff" stroke-width="1.2"/><text x="370.0" y="152" text-anchor="middle">35 unseen runs, sorted by measured CO (vol %, dry, N₂-free)</text></svg>
+      <table>
+        <tr><th class="l">Output</th><th>Inside range</th><th>Model error</th><th>Average guess</th><th>Verdict</th></tr>
+        <tr><td class="l">H₂ (vol %)</td><td>83%</td><td>5.1</td><td>5.2</td><td class="part">Close to guess</td></tr>
+        <tr><td class="l">CO (vol %)</td><td>89%</td><td>4.1</td><td>6.9</td><td class="ok">Better</td></tr>
+        <tr><td class="l">CO₂ (vol %)</td><td>86%</td><td>7.5</td><td>7.6</td><td class="part">Close to guess</td></tr>
+        <tr><td class="l">CH₄ (vol %)</td><td>77%</td><td>2.4</td><td>2.0</td><td class="no">Worse</td></tr>
+        <tr><td class="l">Gas yield* (Nm³/kg)</td><td>0%</td><td>0.34</td><td>0.32</td><td class="part">Close to guess</td></tr>
+      </table>
+      <p class="cap" style="margin:0">Error = mean absolute error (vol % points; Nm³/kg for gas yield). *Gas yield: 7 runs, one rig.</p>
+    </div>
+  </div>
+  <img class="ftr" src="assets/footer.png" alt="" />
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="page">
+  <img class="hdr" src="assets/header.png" alt="" />
+  <div class="body" style="gap:12px">
+    <div class="card">
+      <h2><i>7</i>Results</h2>
+      <div class="nums g">
+        <div><b>89%</b><span>of unseen runs had measured CO inside the range (target ~80%)</span></div>
+        <div><b>4.1 vs 6.9</b><span>CO error: model vs guessing the average (points)</span></div>
+        <div><b>5.8 vs 8.6</b><span>biochar error: model vs average (wt %), study held out</span></div>
+      </div>
+      <table>
+        <tr><th class="l">Change tested</th><th>Result on held-out data</th><th>Kept?</th></tr>
+        <tr><td class="l">Downdraft CO offset (+4.99)</td><td>CO error 4.94 → 1.66 (4 rigs)</td><td class="ok">Kept</td></tr>
+        <tr><td class="l">Widen CO₂ range (±4.98)</td><td>Coverage 40% → 86% (rig hidden)</td><td class="ok">Kept</td></tr>
+        <tr><td class="l">Ensembles for H₂ / CO₂</td><td>External H₂ 2.56 → 3.00 (worse)</td><td class="no">Rejected</td></tr>
+        <tr><td class="l">Adding McCaffrey 2019 rows</td><td>Hurt CO and CO₂ (95% CI)</td><td class="no">Rejected</td></tr>
+      </table>
+      <p style="font-size:14px;margin:0"><b>Limits:</b> gas yield comes from one rig, and the model was too high on all 7 runs; CH₄ is worse than the average; only 4 downdraft rigs; bio-oil not better than the average (10.1 vs 9.9).</p>
+    </div>
+
+    <div class="card">
+      <h2><i>8</i>Conclusion</h2>
+      <p style="font-size:16px"><b>Hypothesis partly supported:</b> the ranges held for all four gases on unseen rigs, but only CO clearly beats the average.</p>
+      <table class="concl">
+        <tr><td>O1</td><td>H₂ 83%, CO 89%, CO₂ 86%, CH₄ 77%; gas yield 0%</td><td class="ok">Met (gases)</td></tr>
+        <tr><td>O2</td><td>CO only: 4.1 vs 6.9</td><td class="part">Partly</td></tr>
+        <tr><td>O3</td><td>Grid search inside the data range; 213 full-app runs, 0 problems</td><td class="ok">Met</td></tr>
+        <tr><td>O4</td><td>ONNX models in the browser, no server or external AI</td><td class="ok">Met</td></tr>
+        <tr><td>O5</td><td>Market and offers pages built as a browser-only demo</td><td class="part">Partly</td></tr>
+      </table>
+    </div>
+
+    <div class="row">
+      <div class="card small">
+        <h2><i>9</i>Applications &amp; Impacts</h2>
+        <p><b>Waste owners:</b> energy in kWh and diesel saved per tonne, plus matching buyers.</p>
+        <p><b>Gasifier operators:</b> a starting setting with a range to tune around.</p>
+        <p><b>Saudi Arabia:</b> date-palm and crop residues as distributed energy that can run at night and at peak hours.</p>
+      </div>
+      <div class="card small">
+        <h2><i>10</i>Future Work</h2>
+        <p><b>Next:</b> measure gas yield and date-palm frond moisture on a local gasifier; add downdraft rigs.</p>
+        <p><b>Then:</b> real accounts and messaging for the market.</p>
+        <p><b>Support needed:</b> access to a gasifier for validation runs.</p>
+      </div>
+    </div>
+
+    <div class="card refs">
+      <h2><i>11</i>References</h2>
+      <p>[1] Gil et al. 2022. Biomass gasification dataset, Zenodo 7358117 (CC BY 4.0).</p>
+      <p>[2] Garrett et al. 2026. Biomass 6(6):103, Supplementary S1 (CC BY).</p>
+      <p>[3] Biomass pyrolysis dataset, Zenodo 13645157.</p>
+      <p>[4] Pio et al. 2023. Energies 16:2427.</p>
+      <p>[5] Arena 2015. Energies 8:8052.</p>
+      <p>[6] Moreno &amp; Sanchez 2024. Steam gasification data, Mendeley Data 10.17632/2zc2hw7xvk.</p>
+      <p class="ai">AI use: Claude (Anthropic) helped write the code, run the tests and draft this poster's layout and text.</p>
+    </div>
+  </div>
+  <img class="ftr" src="assets/footer.png" alt="" />
+</section>
+</body>
+</html>

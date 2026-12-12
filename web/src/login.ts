@@ -1,3 +1,4 @@
+import "./i18n";
 import { getSession, signIn, signUp, HOME, type Role } from "./session";
 
 const tabs = document.querySelector<HTMLElement>(".tabs")!;
