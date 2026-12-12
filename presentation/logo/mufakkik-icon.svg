@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- a leaf (organic waste) split by a bolt (energy) -->
+  <rect width="64" height="64" rx="16" fill="#4688BD" />
+  <path d="M48 13C25 13 13.5 27 15.5 50.5 38 52 49.5 38 48 13Z" fill="#F0EFE0" />
+  <path d="M34.5 21.5 24.5 35.5H31L28.5 45 39 30.5H32.5Z" fill="#4688BD" />
+</svg>

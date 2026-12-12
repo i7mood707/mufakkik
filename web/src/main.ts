@@ -16,6 +16,7 @@ import type { GasSnapshot, Viewer } from "./viewer3d";
 import { enhanceSelect, MATERIAL_GROUPS } from "./picker";
 import { requireSession, mountUserMenu } from "./session";
 import { type Offer, lastOffer, offerHead, contact, contactNote } from "./offers";
+import { mountPhoto } from "./photo";
 
 const session = requireSession();
 mountUserMenu(document.getElementById("user")!, session);
@@ -135,6 +136,23 @@ $("mass").addEventListener("input", showDry);
 $("mc-own").addEventListener("input", showDry);
 feedSel.value = "wheat straw";
 chooseMaterial("wheat straw");
+
+// photo: guess the material type and estimate the pile's mass (src/photo.ts), then fill the same form
+mountPhoto($("photo"), {
+  setMaterial: (name) => {
+    if (!groups.has(name)) return;
+    feedSel.value = name;
+    chooseMaterial(name);
+  },
+  setMass: (kg) => {
+    const m = $<HTMLInputElement>("mass");
+    m.value = String(kg);
+    showDry();
+    m.scrollIntoView({ behavior: "smooth", block: "center" });
+    m.classList.add("flash");
+    setTimeout(() => m.classList.remove("flash"), 1200);
+  },
+});
 
 let proc: "gas" | "pyro" = "gas";
 let lastSnap: GasSnapshot | null = null;

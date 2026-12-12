@@ -1,0 +1,76 @@
+{
+ "classes": [
+  "battery",
+  "biological",
+  "cardboard",
+  "clothes",
+  "crop_residue",
+  "glass",
+  "metal",
+  "palm_fronds",
+  "paper",
+  "plastic",
+  "shoes",
+  "straw",
+  "trash",
+  "wood"
+ ],
+ "input": {
+  "name": "image",
+  "layout": "NCHW",
+  "resize_shorter_side": 256,
+  "center_crop": 224,
+  "mean": [
+   0.485,
+   0.456,
+   0.406
+  ],
+  "std": [
+   0.229,
+   0.224,
+   0.225
+  ]
+ },
+ "output": {
+  "name": "probs",
+  "temperature_already_applied": 0.814421534538269
+ },
+ "confidence_threshold": 0.56,
+ "test": {
+  "accuracy": 0.94,
+  "accuracy_farm_piles": 0.679,
+  "per_class_recall": {
+   "battery": 0.991,
+   "biological": 1.0,
+   "cardboard": 0.925,
+   "clothes": 0.996,
+   "crop_residue": 0.0,
+   "glass": 0.943,
+   "metal": 0.914,
+   "palm_fronds": 0.5,
+   "paper": 0.945,
+   "plastic": 0.896,
+   "shoes": 0.986,
+   "straw": 0.933,
+   "trash": 0.824,
+   "wood": 0.5
+  },
+  "per_class_support": {
+   "battery": 114,
+   "biological": 105,
+   "cardboard": 212,
+   "clothes": 284,
+   "crop_residue": 6,
+   "glass": 261,
+   "metal": 140,
+   "palm_fronds": 8,
+   "paper": 201,
+   "plastic": 240,
+   "shoes": 218,
+   "straw": 30,
+   "trash": 68,
+   "wood": 12
+  }
+ },
+ "source": "ml/artifacts/classifier.onnx + labels.json + report.json (EfficientNet-B0, train_classifier.py)"
+}

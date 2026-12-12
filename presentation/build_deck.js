@@ -16,8 +16,8 @@ const APPLY_THEME = process.env.APPLY_THEME; // path to the pptx skill's scripts
 
 const THEME = {
   name: "Mufakkik",
-  headFontFace: "Ramis Arabic",
-  bodyFontFace: "Ramis Arabic",
+  headFontFace: "Ramis Arabic TRIAL Medium",
+  bodyFontFace: "Ramis Arabic TRIAL Medium",
   colors: {
     dk1: "17283A", lt1: "FFFFFF", dk2: "586577", lt2: "F0EFE0",
     accent1: "4688BD", accent2: "2F6C9E", accent3: "DBE6EE",
@@ -242,7 +242,7 @@ async function logoPng() {
     [verdict("أسوأ", "bad"), cell("2.0"), cell("2.4"), cell("77٪"), cell("CH₄ (٪ حجمي)", { align: "right" })],
     [verdict("قريب من التخمين", "mid"), cell("0.32"), cell("0.34"), cell("0٪"), cell("كمية الغاز* (Nm³/kg)", { align: "right" })],
   ];
-  s.addTable(rowsT, { x: M, y: 1.55, w: 8.4, colW: [1.9, 1.75, 1.45, 1.35, 1.95], rowH: 0.62, fontSize: 15, fontFace: "Ramis Arabic", valign: "middle",
+  s.addTable(rowsT, { x: M, y: 1.55, w: 8.4, colW: [1.9, 1.75, 1.45, 1.35, 1.95], rowH: 0.62, fontSize: 15, fontFace: "Ramis Arabic TRIAL Medium", valign: "middle",
     border: { type: "solid", pt: 0.75, color: HEX.line }, fill: { color: "FFFFFF" } });
   txt(s, "الخطأ = متوسط الخطأ المطلق على الأجهزة التي لم يرها المحرك (نقاط ٪ حجمي، و Nm³/kg لكمية الغاز). *جهاز واحد، 7 تجارب.", { x: M, y: 5.55, w: 8.4, h: 0.6, fontSize: 12, color: C.text2 });
   card(s, 9.35, 1.55, W - M - 9.35, 2.4, HEX.okBg, "stat");

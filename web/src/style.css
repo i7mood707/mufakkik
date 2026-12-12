@@ -326,3 +326,33 @@ details.more[open] .m-hide { display: inline; }
   .offer-head { flex-direction: column; align-items: stretch; }
   .oh-act { justify-content: space-between; }
 }
+
+/* ---------- photo: material type + pile quantity (src/photo.ts) ---------- */
+.photo { border: 1px dashed var(--brand); border-radius: 10px; margin: 10px 0 6px; background: #fff; }
+.photo > summary { cursor: pointer; padding: 10px 12px; font-weight: 700; color: var(--brand); font-size: 14px; }
+.photo[open] > summary { border-bottom: 1px solid var(--line); }
+.ph-in { padding: 10px 12px 12px; }
+.ph-pick { display: block; text-align: center; border-radius: 10px; background: var(--brand-2); padding: 14px; cursor: pointer;
+  color: var(--brand) !important; font-weight: 700; font-size: 14px !important; margin-bottom: 6px; }
+.ph-pick input { display: block; margin: 8px auto 0; font-size: 12px; max-width: 100%; }
+.ph-guess { font-size: 15px; margin: 6px 0 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ph-top { display: grid; gap: 5px; margin: 6px 0 10px; }
+.ph-top > div { display: grid; grid-template-columns: 9em 1fr 3.2em; gap: 8px; align-items: center; font-size: 13px; }
+.ph-top i { display: block; height: 8px; border-radius: 99px; background: var(--brand); }
+.ph-top b { font-size: 12.5px; text-align: end; }
+.ph .sample-row, .ph-in .sample-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.ph-qty { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+.ph-qty h3 { margin: 0 0 6px; font-size: 15px; }
+.ph-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.ph-steps .sample { flex-direction: row; align-items: center; gap: 6px; font-size: 13px; }
+.ph-steps .sample i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.ph-steps .sample.done::after { content: "✓"; color: var(--good); font-weight: 700; }
+.ph-canvas { border-radius: 10px; overflow: hidden; background: #e9e8dc; }
+.ph-canvas canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
+.ph-res { display: grid; gap: 8px; margin: 10px 0 4px; }
+.ph-res > div { background: var(--ok-bg); border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; }
+.ph-res span { font-size: 12.5px; color: var(--muted); }
+.ph-res b { font-size: 17px; color: var(--ink); }
+.ph-res small { font-size: 11.5px; color: var(--muted); }
+.ph-use { margin-top: 6px; }
+input.flash { outline: 3px solid var(--good); transition: outline-color .6s; }
