@@ -243,6 +243,7 @@ h4 { font-size: 17px; }
 .foot .brand { font-size: 20px; }
 .foot p { color: var(--muted); font-size: 14px; flex: 1; min-width: 260px; }
 .foot .small { flex: none; min-width: 0; }
+.foot a.small { color: var(--muted); font-size: 14px; }
 
 /* ---------- reveal ---------- */
 .reveal { opacity: 0; transform: translateY(8px); transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: var(--d, 0s); }

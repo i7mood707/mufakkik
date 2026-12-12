@@ -4,7 +4,7 @@
  * model predicted (in its predicted proportions), dust, ash, the engine and the energy on the screen.
  * The machine is illustrative (a small downdraft unit); its dimensions are not those of a real product.
  */
-import { tr, isEn } from "./i18n";
+import { tr, isEn, localDigits } from "./i18n";
 import * as THREE from "three";
 import { loadGasifier } from "./gasifier-asset";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -110,7 +110,7 @@ const STEPS: Step[] = [
   },
   {
     title: "4. الاختزال: هنا يتكوّن الغاز", cam: [-1.4, -2.3, 1.0], target: [0, 0, 0.55], focus: ["z-red", "ash"], span: 1.5,
-    body: (s) => `الفحم الساخن يتفاعل مع CO₂ وبخار الماء:<span class="eq" dir="ltr">C + CO₂ → 2 CO</span><span class="eq" dir="ltr">C + H₂O → CO + H₂</span>
+    body: (s) => `الفحم الساخن يتفاعل مع CO₂ وبخار الماء:<span class="eq" dir="ltr" translate="no">C + CO₂ → 2 CO</span><span class="eq" dir="ltr" translate="no">C + H₂O → CO + H₂</span>
       ${s ? `الغاز حسب الموديل: H₂ <b>${f1(s.vol.H2)}٪</b> · CO <b>${f1(s.vol.CO)}٪</b> · CO₂ <b>${f1(s.vol.CO2)}٪</b> · CH₄ <b>${f1(s.vol.CH4)}٪</b> (القيم المرجّحة، غاز جاف بدون N₂). ألوان الجزيئات في الأنابيب بنفس هذه النسب.` : ""}
       ما يتبقى من فحم ورماد يخرج من الفتحة السفلية.`,
   },
@@ -240,10 +240,10 @@ export async function mountViewer(host: HTMLElement, ui: { caption: HTMLElement;
     c.fillStyle = "#7ef0c0"; c.textAlign = "center"; c.direction = isEn ? "ltr" : "rtl";
     c.font = "bold 34px -apple-system, Tahoma, sans-serif"; c.fillText(tr("طاقة الغاز"), 256, 62);
     c.font = "bold 92px -apple-system, Tahoma, sans-serif";
-    c.fillText(snap ? f0(snap.kwhTotal.likely) : "—", 256, 175);
+    c.fillText(snap ? localDigits(f0(snap.kwhTotal.likely)) : "—", 256, 175);
     c.font = "bold 36px -apple-system, Tahoma, sans-serif"; c.fillText("kWh", 256, 225);
     c.font = "26px -apple-system, Tahoma, sans-serif"; c.fillStyle = "#b9f5dc";
-    c.fillText(snap ? `${f0(snap.kwhTotal.low)} – ${f0(snap.kwhTotal.high)}  ·  ${f0(snap.kg)} kg` : tr("شغّل الموديل"), 256, 290);
+    c.fillText(snap ? localDigits(`${f0(snap.kwhTotal.low)} – ${f0(snap.kwhTotal.high)}  ·  ${f0(snap.kg)} kg`) : tr("شغّل الموديل"), 256, 290);
     scrTex.needsUpdate = true;
   }
   drawScreen();

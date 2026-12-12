@@ -104,6 +104,7 @@ input[dir="ltr"]:placeholder-shown { text-align: right; }
 .empty-steps { list-style: none; counter-reset: s; padding: 0; margin: 22px auto 0; max-width: 520px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: start; }
 .empty-steps li { counter-increment: s; background: var(--paper); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; }
 .empty-steps li::before { content: counter(s, arabic-indic); color: var(--blue); font-weight: 700; font-size: 18px; }
+html[lang="en"] .empty-steps li::before { content: counter(s); }
 .empty-steps b { font-size: 14px; }
 .empty-steps span { font-size: 12.5px; color: var(--muted); }
 

@@ -40,7 +40,7 @@
             </label>
             <div class="samples hidden" id="samples"></div>
             <label class="full hidden" id="mc-ask">رطوبة مادتك (٪) — المصدر لم ينشرها، أدخلها من قياسك
-              <input id="mc-own" type="number" step="any" min="0" max="89" placeholder="مثلًا من فرن التجفيف" />
+              <input id="mc-own" type="text" inputmode="decimal" data-num placeholder="مثلًا من فرن التجفيف" />
             </label>
             <details class="analysis">
               <summary>عرض تحليل الوقود (للاطلاع)</summary>
@@ -75,7 +75,7 @@
 
             <h2>3. الكمية</h2>
             <label class="full">كمية المادة عندك كما هي (كغ، برطوبتها)
-              <input id="mass" type="number" step="any" min="0" value="1000" />
+              <input id="mass" type="text" inputmode="decimal" data-num value="1000" />
             </label>
             <p class="ref" id="mass-dry"></p>
             <button type="submit" class="run" id="run">حلّل واقترح أفضل إعدادات</button>

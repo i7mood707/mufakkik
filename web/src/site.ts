@@ -30,7 +30,7 @@ function countUp(el: HTMLElement) {
   const tick = (t: number) => {
     const k = Math.min(1, (t - t0) / dur);
     const v = Math.round(target * (1 - Math.pow(1 - k, 3)));
-    el.textContent = v.toLocaleString("en-US"); // one digit system across the site: Western digits
+    el.textContent = v.toLocaleString("en-US"); // i18n.ts shows it in the page language's digits
     if (k < 1) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);

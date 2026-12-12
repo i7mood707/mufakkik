@@ -62,7 +62,7 @@ function outlineGeometry(): THREE.BufferGeometry {
 }
 
 const ease = (t: number) => 1 - Math.pow(1 - Math.min(Math.max(t, 0), 1), 3);
-const toAr = (n: number) => String(n); // Western digits, same as the rest of the site
+const toAr = (n: number) => String(n); // i18n.ts shows it in the page language's digits
 
 /** A canvas showing the blueprint outline (fills with `progress`) and the real device building up through it (`build`). */
 export interface Stage {

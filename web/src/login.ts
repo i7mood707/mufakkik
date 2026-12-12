@@ -1,5 +1,5 @@
 import "./i18n";
-import { getSession, signIn, signUp, HOME, type Role } from "./session";
+import { getSession, signIn, signUp, type Role } from "./session";
 
 const tabs = document.querySelector<HTMLElement>(".tabs")!;
 const fIn = document.getElementById("f-in") as HTMLFormElement;
@@ -66,7 +66,8 @@ const busy = (f: HTMLFormElement, on: boolean) => f.querySelector(".go")!.classL
 // a short pause so the button's loading state reads like a real request
 const pause = () => new Promise((r) => setTimeout(r, 650));
 // back to the page that asked for sign-in when it fits the account's side, otherwise to the main page
-const go = (role: Role) => { location.href = next && next === HOME[role] ? next : "/"; };
+const PAGES: Record<Role, string[]> = { analyst: ["/lab.html", "/offers.html"], seller: ["/market.html"] };
+const go = (role: Role) => { location.href = next && PAGES[role].includes(next) ? next : "/"; };
 
 /* ---------- sign in ---------- */
 fIn.addEventListener("submit", async (e) => {

@@ -74,8 +74,8 @@ export function mountUserMenu(host: HTMLElement, s: Session) {
   host.innerHTML = `
     <div class="um">
       <button type="button" class="um-btn" aria-haspopup="menu" aria-expanded="false">
-        <span class="um-av">${esc(s.name.trim().charAt(0) || "؟")}</span>
-        <span class="um-txt"><b>${esc(s.name)}</b><small>${ROLE_AR[s.role]}</small></span>
+        <span class="um-av" translate="no">${esc(s.name.trim().charAt(0) || "؟")}</span>
+        <span class="um-txt"><b translate="no">${esc(s.name)}</b><small>${ROLE_AR[s.role]}</small></span>
       </button>
       <div class="um-pop" role="menu" hidden>
         <a role="menuitem" href="${HOME[other]}" data-switch="${other}">التبديل إلى: ${ROLE_AR[other]}</a>

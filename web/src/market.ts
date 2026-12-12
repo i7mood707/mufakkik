@@ -3,12 +3,13 @@
  * Energy comes from each material's published analysis (lib/feedstock); the conversion to electricity and diesel uses
  * stated rough assumptions. Buyers and prices are illustrative examples, not real companies or offers.
  */
-import "./i18n";
+import { readNum } from "./i18n";
 import { MEASURED, type MeasuredFeedstock } from "../lib/feedstock";
 import { feedstockAr } from "../lib/feedstock-ar";
 import { lhvWet, MJ_PER_KWH } from "../lib/hhv";
 import { enhanceSelect, MATERIAL_GROUPS } from "./picker";
 import { requireSession, mountUserMenu } from "./session";
+import { waLink } from "./offers";
 
 const session = requireSession();
 mountUserMenu(document.getElementById("user")!, session);
@@ -82,13 +83,14 @@ const hour = new Date().getHours();
 $("greet").textContent = `${hour < 12 ? "صباح الخير" : "مساء الخير"}، ${session.name.split(/\s+/)[0]}`;
 const tonsIn = $<HTMLInputElement>("m-tons");
 const chips = $("qty-chips");
-const syncChips = () => chips.querySelectorAll<HTMLButtonElement>("button").forEach((b) => b.classList.toggle("on", Number(b.dataset.v) === Number(tonsIn.value)));
+const syncChips = () => chips.querySelectorAll<HTMLButtonElement>("button").forEach((b) => b.classList.toggle("on", Number(b.dataset.v) === readNum(tonsIn.value)));
 chips.addEventListener("click", (e) => {
   const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button");
   if (b) { tonsIn.value = b.dataset.v!; syncChips(); }
 });
 document.querySelectorAll<HTMLButtonElement>(".qty-b").forEach((b) => b.addEventListener("click", () => {
-  const v = Math.max(1, Math.round((Number(tonsIn.value) || 0) + Number(b.dataset.d)));
+  const v = Math.round(((readNum(tonsIn.value) || 0) + Number(b.dataset.d)) * 10) / 10;
+  if (v < 0.1) return;
   tonsIn.value = String(v); syncChips();
 }));
 tonsIn.addEventListener("input", syncChips);
@@ -229,13 +231,16 @@ $("m-results").addEventListener("click", (e) => {
 
 $("listing").addEventListener("submit", (e) => {
   e.preventDefault();
-  const tons = Number(tonsIn.value);
+  const tons = readNum(tonsIn.value);
   const err = $("m-err");
   err.textContent = !(tons > 0) ? "أدخل الكمية بالطن." : tons > 100000 ? "الكمية كبيرة جدًا." : "";
   if (err.textContent) return;
+  // Arabic-Indic and Persian digits → 0-9
+  const phone = $<HTMLInputElement>("m-phone").value.trim().replace(/[٠-٩۰-۹]/g, (d) => String(d.charCodeAt(0) % 16));
+  if (phone && !waLink(phone, "")) { err.textContent = "رقم التواصل غير صحيح: اكتبه بصيغة 05xxxxxxxx أو اتركه فارغًا."; return; }
   const l: Listing = {
     id: Math.random().toString(36).slice(2, 9), name: feedSel.value, tons, city: citySel.value,
-    phone: $<HTMLInputElement>("m-phone").value.trim(), at: Date.now(), asked: [],
+    phone, at: Date.now(), asked: [],
   };
   save([l, ...load()]);
   current = l;

@@ -3,6 +3,11 @@
  * key stand for any number (filled into the English in the same order), so "975 Nm³ هواء لكميتك" covers every amount.
  */
 export const EN: Record<string, string> = {
+  "رقم التواصل غير صحيح: اكتبه بصيغة 05xxxxxxxx أو اتركه فارغًا.": "Wrong contact number: write it as 05xxxxxxxx or leave it empty.",
+  "أوافق على": "I agree to the",
+  "شروط الاستخدام وسياسة الخصوصية": "terms of use and privacy policy",
+  "ملاحظة التحويل:": "Conversion note:",
+  "مُفكِّك — الشروط والخصوصية": "Mufakkik | Terms and privacy",
   /* ---------- shared ---------- */
   "مُفكِّك": "Mufakkik",
   "مُفكِّك من النفايات إلى طاقة": "Mufakkik | Waste to energy",

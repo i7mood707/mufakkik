@@ -11,6 +11,7 @@ export default defineConfig({
         login: resolve(__dirname, "login.html"),
         market: resolve(__dirname, "market.html"),
         offers: resolve(__dirname, "offers.html"),
+        terms: resolve(__dirname, "terms.html"),
       },
     },
   },

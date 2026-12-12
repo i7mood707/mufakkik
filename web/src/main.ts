@@ -3,7 +3,7 @@
  * (public/models), and the prediction code is the app's own (lib/products.ts, lib/pyrolysis.ts).
  * No server, no external AI service.
  */
-import "./i18n";
+import { readNum, localDigits } from "./i18n";
 import * as ort from "onnxruntime-web/wasm";
 import { MEASURED, type MeasuredFeedstock, type Range } from "../lib/feedstock";
 import { type GasifierConditions, type ProductsMeta, type ProductsResult, type RunModel } from "../lib/products";
@@ -100,8 +100,8 @@ function showSamples(name: string) {
 function fillFeed(m: MeasuredFeedstock) {
   current = m;
   const v: Record<string, number | null> = { ...m.ultimateDry, VM: m.proximateDry.VM, FC: m.proximateDry.FC, MC: m.moisturePct, HHV: m.hhvMJPerKgDry };
-  for (const [k] of FUEL) fin(k).value = v[k] == null ? "غير منشورة" : String(v[k]);
-  $("feed-ref").innerHTML = `المصدر: <a href="${m.reference}" target="_blank" rel="noopener">${m.reference}</a>`;
+  for (const [k] of FUEL) fin(k).value = v[k] == null ? "غير منشورة" : localDigits(String(v[k]));
+  $("feed-ref").innerHTML = `المصدر: <a href="${m.reference}" target="_blank" rel="noopener" translate="no">${m.reference}</a>`;
   const s = m.ultimateDry.C + m.ultimateDry.H + m.ultimateDry.O + m.ultimateDry.N + m.ultimateDry.S + m.ultimateDry.ash;
   $("sum-check").className = "sum good";
   $("sum-check").textContent = `✓ مجموع التحليل العنصري = ${fmt(s, 1)}٪`;
@@ -117,16 +117,17 @@ feedSel.addEventListener("change", () => chooseMaterial(feedSel.value));
 
 function moisture(): number | null {
   if (current.moisturePct != null) return current.moisturePct;
-  const v = parseFloat($<HTMLInputElement>("mc-own").value);
+  const v = readNum($<HTMLInputElement>("mc-own").value);
   return Number.isFinite(v) ? v : null;
 }
 function readMass(mc: number): { kg: number; dryKg: number } {
-  const kg = parseFloat($<HTMLInputElement>("mass").value);
+  const kg = readNum($<HTMLInputElement>("mass").value);
   if (!Number.isFinite(kg) || kg <= 0) throw new Error("أدخل الكمية بالكيلوغرام");
+  if (kg > 1e8) throw new Error("الكمية كبيرة جدًا.");
   return { kg, dryKg: kg * (1 - mc / 100) };
 }
 function showDry() {
-  const mc = moisture(), kg = parseFloat($<HTMLInputElement>("mass").value);
+  const mc = moisture(), kg = readNum($<HTMLInputElement>("mass").value);
   $("mass-dry").textContent = mc != null && Number.isFinite(kg) ? `= ${fmt(kg * (1 - mc / 100), 0)} كغ جاف بعد طرح الرطوبة (${fmt(mc, 1)}٪)` : "";
 }
 $("mass").addEventListener("input", showDry);
@@ -288,10 +289,11 @@ $("form").addEventListener("submit", async (e) => {
     ring = progressRing(box, proc === "gas"
       ? ["قراءة تحليل الوقود", "التوازن الكيميائي وموازنة العناصر", "تجربة مئات إعدادات التشغيل", "حساب نطاقات الثقة"]
       : ["قراءة تحليل الوقود", "تجربة درجات الحرارة", "مقارنة الفحم والزيت الحيوي", "حساب نطاقات الثقة"]);
+    if (matchMedia("(max-width: 900px)").matches) box.scrollIntoView({ behavior: "smooth", block: "start" });
     const [runP, metaP, runY, metaY] = await ready;
     let out = "";
     // results that belong to an offer from the offers page get its strip on top (contact the seller)
-    const top = activeOffer && feedSel.value === activeOffer.name && Number($<HTMLInputElement>("mass").value) === activeOffer.tons * 1000 ? offerHead(activeOffer) : "";
+    const top = activeOffer && feedSel.value === activeOffer.name && readNum($<HTMLInputElement>("mass").value) === activeOffer.tons * 1000 ? offerHead(activeOffer) : "";
     if (proc === "gas") {
       const reactor = $<HTMLSelectElement>("reactor").value as GasifierConditions["reactor"];
       const goal = $<HTMLSelectElement>("goal").value as Goal;
@@ -438,18 +440,18 @@ async function exam() {
 
   const sel = $<HTMLSelectElement>("study");
   sel.innerHTML = `<option value="">كل الدراسات (${ex.runs.length})</option>` +
-    studies.map((s) => `<option value="${s}">${s} (${ex.runs.filter((r) => r.study === s).length})</option>`).join("");
+    studies.map((s) => `<option value="${s}" translate="no">${s} (${localDigits(String(ex.runs.filter((r) => r.study === s).length))})</option>`).join("");
   const draw = () => {
     $("runs").innerHTML = ex.runs.map((r, i) => ({ r, i })).filter(({ r }) => !sel.value || r.study === sel.value).map(({ r, i }) => `
       <div class="run">
-        <div class="run-head"><b>${r.study}</b><span>${feedstockAr(r.feedstock)}</span><span class="rtype">${r.reactor === "downdraft" ? "سفلي السحب" : "طبقة مميعة"}</span>
+        <div class="run-head"><b translate="no">${r.study}</b><span>${feedstockAr(r.feedstock)}</span><span class="rtype">${r.reactor === "downdraft" ? "سفلي السحب" : "طبقة مميعة"}</span>
           <span class="cond">${fmt(r.T_C, 0)}°C · ER ${fmt(r.ER, 2)} · بخار ${fmt(r.SBR, 2)}</span></div>
         <div class="run-gases">${TARGETS.filter((t) => r.measured[t.k] != null).map((t) => {
           const p = pred(i, t.out), y = r.measured[t.k]!;
           const inside = y >= p.low && y <= p.high;
           return `<div class="mini"><div class="mini-top"><span>${t.ar}</span><span class="${inside ? "in" : "out"}">حقيقي ${fmt(y, t.d)} · توقع من ${fmt(p.low, t.d)} إلى ${fmt(p.high, t.d)}</span></div>${bar(p, t.max, y)}</div>`;
         }).join("")}</div>
-        ${r.flags ? `<div class="flags">ملاحظة التحويل: ${r.flags}</div>` : ""}
+        ${r.flags ? `<div class="flags">ملاحظة التحويل: <span translate="no">${r.flags}</span></div>` : ""}
       </div>`).join("");
   };
   sel.onchange = draw;
