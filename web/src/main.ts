@@ -4,6 +4,7 @@
  * No server, no external AI service.
  */
 import { readNum, localDigits } from "./i18n";
+import { notify, SENT_AR, FAILED_AR } from "./notify";
 import * as ort from "onnxruntime-web/wasm";
 import { MEASURED, type MeasuredFeedstock, type Range } from "../lib/feedstock";
 import { type GasifierConditions, type ProductsMeta, type ProductsResult, type RunModel } from "../lib/products";
@@ -500,6 +501,8 @@ $("results").addEventListener("click", (e) => {
   const note = head.nextElementSibling as HTMLElement;
   note.innerHTML = contactNote(o);
   note.hidden = false;
+  notify({ type: "offer-contact", material: feedstockAr(o.name), tons: o.tons, city: o.city, seller: o.seller, demo: !o.real, phone: o.phone.replace(/\D/g, ""), by: session.name })
+    .then((ok) => note.insertAdjacentHTML("beforeend", ` <b>${ok ? SENT_AR : FAILED_AR}</b>`));
 });
 
 /* ---------------- 3D tab ---------------- */

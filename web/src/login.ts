@@ -1,5 +1,5 @@
 import "./i18n";
-import { getSession, signIn, signUp, type Role } from "./session";
+import { getSession, signIn, signInGuest, signUp, type Role } from "./session";
 
 const tabs = document.querySelector<HTMLElement>(".tabs")!;
 const fIn = document.getElementById("f-in") as HTMLFormElement;
@@ -68,6 +68,10 @@ const pause = () => new Promise((r) => setTimeout(r, 650));
 // back to the page that asked for sign-in when it fits the account's side, otherwise to the main page
 const PAGES: Record<Role, string[]> = { analyst: ["/lab.html", "/offers.html"], seller: ["/market.html"] };
 const go = (role: Role) => { location.href = next && PAGES[role].includes(next) ? next : "/"; };
+
+/* ---------- guest ---------- */
+// one press, no form: the side follows the page that asked for sign-in; the account menu switches sides later
+document.getElementById("guest")!.addEventListener("click", () => go(signInGuest(next === "/market.html" ? "seller" : "analyst")));
 
 /* ---------- sign in ---------- */
 fIn.addEventListener("submit", async (e) => {

@@ -5,7 +5,7 @@
  * "Remember me" keeps the session in localStorage; otherwise it lasts until the browser tab closes (sessionStorage).
  */
 export type Role = "analyst" | "seller";
-export interface Session { name: string; email: string; role: Role; since: number }
+export interface Session { name: string; email: string; role: Role; since: number; guest?: boolean }
 interface Account { name: string; email: string; role: Role; salt: string; hash: string; created: number }
 
 const KEY = "mufakkik.session";
@@ -56,6 +56,12 @@ export async function signIn(email: string, password: string, remember: boolean)
   return a.role;
 }
 
+/** Entry without an account, for a quick look: nothing is stored beyond this tab's session. */
+export function signInGuest(role: Role) {
+  store({ name: "ضيف", email: "", role, since: Date.now(), guest: true }, false);
+  return role;
+}
+
 /** Send visitors without a session to the sign-in page, remembering where they wanted to go. */
 export function requireSession(): Session {
   const s = getSession();
@@ -74,8 +80,8 @@ export function mountUserMenu(host: HTMLElement, s: Session) {
   host.innerHTML = `
     <div class="um">
       <button type="button" class="um-btn" aria-haspopup="menu" aria-expanded="false">
-        <span class="um-av" translate="no">${esc(s.name.trim().charAt(0) || "؟")}</span>
-        <span class="um-txt"><b translate="no">${esc(s.name)}</b><small>${ROLE_AR[s.role]}</small></span>
+        <span class="um-av"${s.guest ? "" : ' translate="no"'}>${esc(s.name.trim().charAt(0) || "؟")}</span>
+        <span class="um-txt"><b${s.guest ? "" : ' translate="no"'}>${esc(s.name)}</b><small>${ROLE_AR[s.role]}</small></span>
       </button>
       <div class="um-pop" role="menu" hidden>
         <a role="menuitem" href="${HOME[other]}" data-switch="${other}">التبديل إلى: ${ROLE_AR[other]}</a>

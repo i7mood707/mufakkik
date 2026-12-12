@@ -3,7 +3,7 @@
  *  - listings a seller saved in the market page of this browser (localStorage "mufakkik.listings"), and
  *  - generated example offers, new on every visit. These are made-up sellers, quantities and cities only:
  *    the material is always one with a published analysis AND published moisture, so the model never needs a
- *    value that is not in the data. They carry no phone number, and contacting them sends nothing.
+ *    value that is not in the data. They carry no phone number; contacting them only notifies the team.
  */
 import { MEASURED } from "../lib/feedstock";
 import { tr, isEn, localDigits } from "./i18n";
@@ -161,7 +161,7 @@ export function offerHead(o: Offer) {
     <div class="oh-sent"${done ? "" : " hidden"}>${contactNote(o)}</div>`;
 }
 export function contactNote(o: Offer) {
-  if (!o.real) return "أُرسل طلب التواصل. هذا عرض تجريبي، فلم يُرسل شيء فعليًا.";
+  if (!o.real) return "أُرسل طلب التواصل. هذا عرض تجريبي، فما وراه عارض حقيقي.";
   const link = waLink(o.phone, isEn
     ? `Hello, I saw your offer on Mufakkik: ${o.name}, ${o.tons} t in ${tr(o.city)}. I'd like to get in touch about it.`
     : `السلام عليكم، شفت عرضك في مُفكِّك: ${feedstockAr(o.name)}، ${localDigits(tonsText(o.tons))} في ${o.city}. حاب أتواصل معك بخصوصه.`);

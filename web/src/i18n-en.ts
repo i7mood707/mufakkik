@@ -3,6 +3,16 @@
  * key stand for any number (filled into the English in the same order), so "975 Nm³ هواء لكميتك" covers every amount.
  */
 export const EN: Record<string, string> = {
+  "الدخول كضيف": "Continue as guest",
+  "بدون حساب ولا كلمة مرور": "No account or password needed",
+  "أو بحساب": "or use an account",
+  "ضيف": "Guest",
+  "ض": "G",
+  "وصل إشعار لفريق مُفكِّك على تليجرام ✓": "The Mufakkik team was notified on Telegram ✓",
+  "تعذّر إرسال الإشعار على تليجرام.": "Couldn't send the Telegram notification.",
+  "أُرسل طلب التواصل. هذا عرض تجريبي، فما وراه عارض حقيقي.": "Contact request sent. This is a demo offer, so there is no real seller behind it.",
+  "نسخة تجريبية: المشترون والأسعار أمثلة توضيحية. تفاصيل إعلانك وطلباتك تصل لفريق مُفكِّك على تليجرام.": "Demo version: buyers and prices are illustrative examples. Your listing and requests are sent to the Mufakkik team on Telegram.",
+  "نسخة تجريبية: الحسابات محفوظة في هذا المتصفح فقط. عند نشر إعلان أو طلب تواصل تصل تفاصيله لفريق مُفكِّك على تليجرام.": "Demo version: accounts are stored in this browser only. When you post a listing or ask to get in touch, its details are sent to the Mufakkik team on Telegram.",
   "رقم التواصل غير صحيح: اكتبه بصيغة 05xxxxxxxx أو اتركه فارغًا.": "Wrong contact number: write it as 05xxxxxxxx or leave it empty.",
   "أوافق على": "I agree to the",
   "شروط الاستخدام وسياسة الخصوصية": "terms of use and privacy policy",
@@ -171,7 +181,6 @@ export const EN: Record<string, string> = {
   "إنشاء الحساب": "Create account",
   "لديك حساب؟": "Have an account?",
   "سجّل الدخول": "Sign in",
-  "نسخة تجريبية: الحسابات محفوظة في هذا المتصفح فقط، ولا تُرسل بياناتك إلى أي خادم.": "Demo version: accounts are stored in this browser only, and your data is not sent to any server.",
   "منصة تحويل النفايات إلى طاقة": "A waste-to-energy platform",
   "محرّك هجين": "Hybrid engine",
   "كيمياء وفيزياء مع نموذج XGBoost مدرَّب على تجارب منشورة": "Chemistry and physics with an XGBoost model trained on published experiments",
@@ -427,8 +436,8 @@ export const EN: Record<string, string> = {
   "800°C · ER 0.25 · بخار 0.00": "{1}°C · ER {2} · steam {3}",
   "حقيقي 21.3 · توقع من 16.7 إلى 37.0": "measured {1} · predicted {2} to {3}",
   "القياس الحقيقي 21.29": "Real measurement {1}",
-  "الموديل: XGBoost بثلاثة مستويات + معايرة conformal لمدى ثقة ~80%، مُشغّل بـ onnxruntime-web. لا يوجد خادم ولا أي ذكاء اصطناعي خارجي. التفاصيل والمصادر في":
-    "Model: three-level XGBoost + conformal calibration for a ~80% confidence range, running on onnxruntime-web. No server and no external AI. Details and sources in",
+  "الموديل: XGBoost بثلاثة مستويات + معايرة conformal لمدى ثقة ~80%، مُشغّل بـ onnxruntime-web. الحساب لا يمر بأي خادم ولا بأي ذكاء اصطناعي خارجي. التفاصيل والمصادر في":
+    "Model: three-level XGBoost + conformal calibration for a ~80% confidence range, running on onnxruntime-web. The calculation goes through no server and no external AI. Details and sources in",
 
   /* ---------- offers ---------- */
   "المعروضات: مخلفات معروضة للتحويل إلى طاقة": "Offers: waste on offer for conversion to energy",
@@ -454,7 +463,6 @@ export const EN: Record<string, string> = {
   "كل المعروضات": "All offers",
   "تواصل مع العارض": "Contact the seller",
   "تم طلب التواصل": "Contact requested",
-  "أُرسل طلب التواصل. هذا عرض تجريبي، فلم يُرسل شيء فعليًا.": "Contact request sent. This is a demo offer, so nothing was actually sent.",
   "أُرسل طلب التواصل، ويظهر للعارض في صفحة السوق.": "Contact request sent; the seller sees it on the market page.",
   "راسله على واتساب": "Message on WhatsApp",
   "رقمه:": "Number:",
@@ -472,7 +480,6 @@ export const EN: Record<string, string> = {
   "رقم التواصل": "Contact number",
   "اختياري، يظهر للمشتري عند قبول طلبك": "Optional; shown to the buyer when they accept your request",
   "احسب القيمة واعرض المشترين": "Work out the value and show buyers",
-  "نسخة تجريبية: المشترون والأسعار أمثلة توضيحية، ولا يُرسل أي طلب فعليًا.": "Demo version: buyers and prices are illustrative examples, and no request is actually sent.",
   "مخلفاتك لها قيمة": "Your waste has value",
   "املأ الإعلان على اليمين، وسنعرض لك:": "Fill in the listing on the left and we'll show you:",
   "كم تساوي من طاقة": "How much energy it is worth",
@@ -482,8 +489,8 @@ export const EN: Record<string, string> = {
   "قيمة تقديرية لكميتك": "An estimated value for your amount",
   "حسب سعر كل مشترٍ.": "At each buyer's price.",
   "إعلاناتي": "My listings",
-  "الطاقة محسوبة من التحليل المنشور لكل مادة (القيمة الحرارية والرطوبة). تحويلها إلى كهرباء وديزل تقديري، بافتراض كفاءة مغوّز صغير مع مولّد 20–30%، ونحو 3.3 كيلوواط ساعة لكل لتر ديزل في مولّد الديزل.":
-    "Energy is computed from each material's published analysis (heating value and moisture). Converting it to electricity and diesel is an estimate, assuming a small gasifier with a generator at {1}–{2}% efficiency, and about {3} kWh per litre of diesel in a diesel generator.",
+  "الطاقة محسوبة من التحليل المنشور لكل مادة (القيمة الحرارية والرطوبة). تحويلها إلى كهرباء وديزل تقديري، بافتراض أن 50–60% من طاقة المادة تصل إلى الغاز في مغوّز صغير، وأن المولّد يحوّل 20–30% منها إلى كهرباء، ونحو 3.3 كيلوواط ساعة لكل لتر ديزل في مولّد الديزل.":
+    "Energy is computed from each material's published analysis (heating value and moisture). Converting it to electricity and diesel is an estimate, assuming that {1}–{2}% of the material's energy reaches the gas in a small gasifier, that the generator turns {3}–{4}% of that into electricity, and about {5} kWh per litre of diesel in a diesel generator.",
   "زيادة": "Increase",
   "إنقاص": "Decrease",
   "الكمية بالطن": "Amount in tonnes",
@@ -514,7 +521,6 @@ export const EN: Record<string, string> = {
   "200–400 ريال": "{1}–{2} SAR",
   "اطلب التواصل": "Request contact",
   "أُرسل الطلب ✓": "Request sent ✓",
-  "تجريبي: لم يُرسل شيء فعليًا": "Demo: nothing was actually sent",
   "كميتك أكبر مما يستقبله شهريًا، ويمكن البيع على دفعات.": "Your amount is more than it takes in a month; you can sell in batches.",
   "لا يوجد مشترٍ تجريبي لهذا النوع حاليًا.": "No demo buyer for this type right now.",
   "لا طلبات بعد": "No requests yet",

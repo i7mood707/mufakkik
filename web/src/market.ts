@@ -3,7 +3,8 @@
  * Energy comes from each material's published analysis (lib/feedstock); the conversion to electricity and diesel uses
  * stated rough assumptions. Buyers and prices are illustrative examples, not real companies or offers.
  */
-import { readNum } from "./i18n";
+import { readNum, isEn } from "./i18n";
+import { notify, SENT_AR, FAILED_AR } from "./notify";
 import { MEASURED, type MeasuredFeedstock } from "../lib/feedstock";
 import { feedstockAr } from "../lib/feedstock-ar";
 import { lhvWet, MJ_PER_KWH } from "../lib/hhv";
@@ -20,7 +21,9 @@ const esc = (t: string) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 
 /* ---------- assumptions (shown in the footer and under the numbers) ---------- */
 const ASSUMED_MC = 10;                       // % moisture when the source did not publish one
-const ELEC_EFF = { low: 0.2, likely: 0.25, high: 0.3 }; // small gasifier + engine-generator, fuel to electricity
+// share of the material's energy that ends up in the gas: about what the lab's model predicts for most materials
+const GAS_SHARE = { low: 0.5, likely: 0.55, high: 0.6 };
+const ENGINE_EFF = { low: 0.2, likely: 0.25, high: 0.3 }; // small engine-generator, gas to electricity
 const KWH_PER_L_DIESEL = 3.3;                // electricity a small diesel generator makes per litre
 
 /* ---------- materials ---------- */
@@ -66,7 +69,8 @@ function value(name: string, tons: number) {
   const mc = s.moisturePct ?? ASSUMED_MC;
   const lhv = lhvWet(s.ultimateDry, mc, s.hhvMJPerKgDry); // MJ per kg as received
   const fuelKWh = (tons * 1000 * lhv) / MJ_PER_KWH;
-  const elec = { low: fuelKWh * ELEC_EFF.low, likely: fuelKWh * ELEC_EFF.likely, high: fuelKWh * ELEC_EFF.high };
+  const elecFrom = (k: "low" | "likely" | "high") => fuelKWh * GAS_SHARE[k] * ENGINE_EFF[k];
+  const elec = { low: elecFrom("low"), likely: elecFrom("likely"), high: elecFrom("high") };
   const diesel = { low: elec.low / KWH_PER_L_DIESEL, likely: elec.likely / KWH_PER_L_DIESEL, high: elec.high / KWH_PER_L_DIESEL };
   return { mc, assumed, lhv, fuelKWh, elec, diesel };
 }
@@ -80,7 +84,7 @@ function matches(name: string, city: string, tons: number) {
 
 /* ---------- greeting, quantity controls ---------- */
 const hour = new Date().getHours();
-$("greet").textContent = `${hour < 12 ? "صباح الخير" : "مساء الخير"}، ${session.name.split(/\s+/)[0]}`;
+$("greet").textContent = `${hour < 12 ? "صباح الخير" : "مساء الخير"}، ${session.guest && isEn ? "Guest" : session.name.split(/\s+/)[0]}`;
 const tonsIn = $<HTMLInputElement>("m-tons");
 const chips = $("qty-chips");
 const syncChips = () => chips.querySelectorAll<HTMLButtonElement>("button").forEach((b) => b.classList.toggle("on", Number(b.dataset.v) === readNum(tonsIn.value)));
@@ -225,8 +229,8 @@ $("m-results").addEventListener("click", (e) => {
   current = l;
   btn.classList.add("sent");
   btn.textContent = "أُرسل الطلب ✓";
-  btn.title = "تجريبي: لم يُرسل شيء فعليًا";
   drawMine();
+  tell(notify({ type: "buyer-contact", buyer: btn.dataset.b!, demo: true, material: feedstockAr(l.name), tons: l.tons, city: l.city, phone: intlFree(l.phone), by: session.name }));
 });
 
 $("listing").addEventListener("submit", (e) => {
@@ -247,6 +251,22 @@ $("listing").addEventListener("submit", (e) => {
   sortBy = "near";
   show(l);
   if (innerWidth <= 1000) $("m-results").scrollIntoView({ behavior: "smooth", block: "start" });
+  const { low, likely, high } = value(l.name, l.tons).elec;
+  tell(notify({ type: "listing", material: feedstockAr(l.name), tons: l.tons, city: l.city, phone: intlFree(l.phone), by: session.name, kwh: { low, likely, high } }));
 });
+
+/** the phone as the message wants it: digits only */
+const intlFree = (phone: string) => phone.replace(/\D/g, "");
+/** say whether the team really got the message */
+let hideNote = 0;
+async function tell(sending: Promise<boolean>) {
+  const note = $("m-sent");
+  note.textContent = "";
+  const ok = await sending;
+  note.textContent = ok ? SENT_AR : FAILED_AR;
+  note.classList.toggle("bad", !ok);
+  clearTimeout(hideNote);
+  hideNote = window.setTimeout(() => { note.textContent = ""; }, 5000);
+}
 
 drawMine();
