@@ -209,13 +209,13 @@ async function logoPng() {
   card(s, M, 1.45, 8.2, 5.4);
   s.addChart([
     { type: pres.charts.BAR, data: [{ name: "داخل المدى", labels: ["H₂", "CO", "CO₂", "CH₄", "كمية الغاز*"], values: [83, 89, 86, 77, 0] }],
-      options: { chartColors: [HEX.blue], barGapWidthPct: 70, showValue: true } },
+      options: { chartColors: [HEX.blue], barGapWidthPct: 70, showValue: true, dataLabelPosition: "outEnd" } },
     { type: pres.charts.LINE, data: [{ name: "الهدف ~80٪", labels: ["H₂", "CO", "CO₂", "CH₄", "كمية الغاز*"], values: [80, 80, 80, 80, 80] }],
-      options: { chartColors: [HEX.mid], lineSize: 2, lineDash: "dash", lineDataSymbol: "none", showValue: false } },
+      options: { chartColors: [HEX.mid], lineSize: 2, lineDash: "dash", lineDataSymbol: "none", showValue: false, dataLabelPosition: "t" } },
   ], {
     x: M + 0.25, y: 1.65, w: 7.7, h: 5.0,
     showTitle: true, title: "نسبة التجارب التي وقع قياسها داخل المدى المتوقع (٪)", titleFontSize: 14, titleColor: HEX.ink, titleFontFace: "+mn-lt",
-    showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 13, dataLabelColor: HEX.ink, dataLabelFontFace: "+mn-lt", dataLabelFormatCode: "0",
+    showValue: true, dataLabelFontSize: 13, dataLabelColor: HEX.ink, dataLabelFontFace: "+mn-lt", dataLabelFormatCode: "0",
     valAxisMinVal: 0, valAxisMaxVal: 100, valAxisMajorUnit: 20, valAxisLabelColor: HEX.muted, valAxisLabelFontSize: 12, valAxisLabelFontFace: "+mn-lt",
     catAxisLabelColor: HEX.ink, catAxisLabelFontSize: 14, catAxisLabelFontFace: "+mn-lt",
     valGridLine: { color: "E6E4D4", size: 0.75 }, catGridLine: { style: "none" },
